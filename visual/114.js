@@ -1,6 +1,6 @@
 /* Surah 114 — An-Nas (its own Visual; independent of every other surah) */
 (function () {
-  var K = window.QMVisual.kit, stars = K.stars, person = K.person, wisp = K.wisp, lantern = K.lantern, skyline = K.skyline, DEFS = K.DEFS, NIGHT = K.NIGHT, DAWN = K.DAWN, svg = K.svg;
+  var K = window.QMVisual.kit, stars = K.stars, person = K.person, wisp = K.wisp, lantern = K.lantern, skyline = K.skyline, DEFS = K.DEFS, NIGHT = K.NIGHT, DAWN = K.DAWN, svg = K.svg, allah = K.allah;
   var AYAHS = [
     {
       "n": 1,
@@ -40,39 +40,17 @@
     }
   ];
 
+  var GROUND = '<rect y="330" width="640" height="30" fill="#15152e"/>';
   var SC = {
-    /* 1 — seeking refuge: a person walks toward a lit doorway */
-    1: function () {
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(46, 11, 180) +
-        '<rect y="296" width="640" height="64" fill="#15152e"/>' +
-        '<rect x="430" y="140" width="210" height="220" fill="#2a2850"/>' +
-        '<rect x="496" y="206" width="70" height="90" rx="4" fill="#ffcf7a"/>' +
-        '<path d="M496 296 L420 360 L650 360 L566 296 Z" fill="url(#qvBeam)"/>' +
-        lantern(462, 190, 1) +
-        '<g class="qv-walk">' + person(0, 296, 104, 'walking') + '</g></svg>';
-    },
-    /* 2 — The Sovereign: a sun rises over the whole town */
-    2: function () {
-      var rays = '';
-      for (var i = 0; i < 14; i++) rays += '<line x1="0" y1="-96" x2="0" y2="-150" stroke="#ffe0a0" stroke-width="4" stroke-linecap="round" transform="rotate(' + (i * (360 / 14)) + ')"/>';
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvDawn)"/>' + stars(14, 5, 110) +
-        '<g class="qv-sunrise"><g class="qv-spin">' + rays + '</g><circle r="80" fill="#ffd27a"/></g>' +
-        '<rect y="300" width="640" height="60" fill="#1b1836"/>' + skyline(304, '#1b1836') + '</svg>';
-    },
-    /* 3 — The God of mankind: a glowing scroll, light falling on the gathered people */
+    /* 1 — Lord of mankind: only the word */
+    1: function () { return svg(NIGHT + stars(46, 11, 190) + GROUND + allah(320, 228, 116)); },
+    /* 2 — King of mankind: the town below, only the word above */
+    2: function () { return svg(NIGHT + stars(40, 5, 150) + '<rect y="300" width="640" height="60" fill="#1b1836"/>' + skyline(304, '#1b1836') + allah(320, 205, 108)); },
+    /* 3 — God of mankind: the people gathered below, only the word above */
     3: function () {
       var crowd = '';
       for (var i = 0; i < 12; i++) crowd += person(48 + i * 49, 336, 64, 'idle');
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(60, 23, 200) +
-        '<path d="M290 160 L350 160 L600 340 L40 340 Z" fill="url(#qvBeam)" class="qv-pulse"/>' +
-        '<g transform="translate(320 150)"><circle class="qv-pulse" r="80" fill="url(#qvGlow)"/>' +
-        '<rect x="-44" y="-28" width="88" height="56" rx="4" fill="#f3e2b8"/>' +
-        '<ellipse cx="-44" cy="0" rx="9" ry="28" fill="#d9bf84"/><ellipse cx="44" cy="0" rx="9" ry="28" fill="#d9bf84"/>' +
-        '<g stroke="#a98a4c" stroke-width="2.4" stroke-linecap="round"><line x1="-28" y1="-12" x2="28" y2="-12"/><line x1="-28" y1="0" x2="28" y2="0"/><line x1="-28" y1="12" x2="10" y2="12"/></g></g>' +
-        '<rect y="336" width="640" height="24" fill="#15152e"/>' + crowd + '</svg>';
+      return svg(NIGHT + stars(50, 23, 190) + GROUND + crowd + allah(320, 200, 108));
     },
     /* 4 — the retreating whisperer: shadows creep in, the light grows, they retreat */
     4: function () {

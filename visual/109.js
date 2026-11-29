@@ -1,6 +1,6 @@
 /* Surah 109 — Al-Kafirun (its own Visual; independent of every other surah) */
 (function () {
-  var K = window.QMVisual.kit, stars = K.stars, person = K.person, wisp = K.wisp, lantern = K.lantern, skyline = K.skyline, DEFS = K.DEFS, NIGHT = K.NIGHT, DAWN = K.DAWN, svg = K.svg;
+  var K = window.QMVisual.kit, stars = K.stars, person = K.person, wisp = K.wisp, lantern = K.lantern, skyline = K.skyline, DEFS = K.DEFS, NIGHT = K.NIGHT, DAWN = K.DAWN, svg = K.svg, allah = K.allah;
   var AYAHS = [
     {
       "n": 1,
@@ -47,7 +47,8 @@
     return svg(NIGHT + stars(46, 61, 180) + '<rect y="318" width="640" height="42" fill="#15152e"/>' +
       '<path d="M300 360 L196 222 L218 222 L336 360Z" fill="#2a2850"/><path d="M344 360 L430 222 L452 222 L384 360Z" fill="#2a2850"/>' +
       (line ? '<line x1="320" y1="150" x2="320" y2="344" stroke="#ffd98a" stroke-width="2" stroke-dasharray="6 9" opacity=".7"/>' : '') +
-      '<g opacity="' + (L ? (L === 2 ? 1 : .8) : .3) + '">' + lantern(190, 205, 1.3) + '</g><g opacity="' + (R ? (R === 2 ? 1 : .8) : .3) + '">' + lantern(450, 205, 1.3) + '</g>' + ringL + ringR);
+      '<circle cx="190" cy="205" r="20" fill="#1d1b3a" stroke="#6a67a8" stroke-width="4" opacity="' + (L === 2 ? 1 : .7) + '"/>' +
+      allah(450, 205, 56) + ringL + ringR);
   }
   var SC = {
     1: function () { return roads(1, 1, false); },

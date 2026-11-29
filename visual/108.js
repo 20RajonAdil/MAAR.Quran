@@ -1,6 +1,6 @@
 /* Surah 108 — Al-Kawthar (its own Visual; independent of every other surah) */
 (function () {
-  var K = window.QMVisual.kit, stars = K.stars, person = K.person, wisp = K.wisp, lantern = K.lantern, skyline = K.skyline, DEFS = K.DEFS, NIGHT = K.NIGHT, DAWN = K.DAWN, svg = K.svg;
+  var K = window.QMVisual.kit, stars = K.stars, person = K.person, wisp = K.wisp, lantern = K.lantern, skyline = K.skyline, DEFS = K.DEFS, NIGHT = K.NIGHT, DAWN = K.DAWN, svg = K.svg, allah = K.allah;
   var AYAHS = [
     {
       "n": 1,
@@ -37,7 +37,7 @@
       return svg(NIGHT + stars(40, 27, 170) + '<rect y="336" width="640" height="24" fill="#15152e"/>' +
         '<path d="M200 205 L440 205 L530 332 L110 332Z" fill="#2c3f7a" stroke="#e8b04a" stroke-width="3"/>' +
         '<path d="M268 322 V258 a52 52 0 0 1 104 0 V322Z" fill="none" stroke="#e8b04a" stroke-width="3"/>' +
-        lantern(70, 260, 1.4) + lantern(570, 260, 1.4));
+        allah(320, 150, 74));
     },
     /* the one cut off: a bare branch letting go its leaves, while the light still flows */
     3: function () {

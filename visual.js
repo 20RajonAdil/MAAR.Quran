@@ -28,7 +28,7 @@
      QMVisual.register(number, {nameEn, ayahs, scenes}). A surah is loaded only when its Visual
      is opened, and one surah can never break another. To add a surah: create its file and add its
      number to AVAILABLE. */
-  var VER = 5;
+  var VER = 6;
   var AVAILABLE = [108, 109, 110, 111, 112, 113, 114];
   var REG = {};
   function register(n, def) { REG[n] = def; }
@@ -71,11 +71,17 @@
   }
   var DEFS = '<defs>' +
     '<filter id="qvBlur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>' +
+    '<filter id="qvTextGlow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
     '<radialGradient id="qvGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>' +
     '<linearGradient id="qvNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset="1" stop-color="#2b2f63"/></linearGradient>' +
     '<linearGradient id="qvDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232f66"/><stop offset=".6" stop-color="#b86b6b"/><stop offset="1" stop-color="#f0a860"/></linearGradient>' +
     '<linearGradient id="qvBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></linearGradient>' +
     '</defs>';
+  /* RULE: whenever an ayah names or describes Allah (Allah, Ilah, Rabb, His attributes...), NOTHING is drawn for Him —
+     no light, sun, orb or object, which could be mistaken for sun-worship. Only the Arabic word, glowing. */
+  function allah(cx, cy, size) {
+    return '<g transform="translate(' + cx + ' ' + cy + ')"><text class="qv-allah" x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="' + (size || 110) + '" fill="#ffe7a8" filter="url(#qvTextGlow)" style="font-family:\'Amiri Quran\',\'MAAR-IndoPak\',\'Scheherazade New\',serif">\u0671\u0644\u0644\u0651\u064E\u0647</text></g>';
+  }
   function lantern(x, y, s) {
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')">' +
       '<circle class="qv-pulse" r="46" fill="url(#qvGlow)"/>' +
@@ -97,8 +103,7 @@
   function sceneBismillah() {
     return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
       '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(60, 17, 220) +
-      '<rect y="318" width="640" height="42" fill="#15152e"/>' +
-      '<g class="qv-flare">' + lantern(320, 250, 3) + '</g></svg>';
+      '<rect y="318" width="640" height="42" fill="#15152e"/>' + allah(320, 235, 118) + '</svg>';
   }
 
   /* ---------------- styles (all scoped to .qv-*) ---------------- */
@@ -109,12 +114,12 @@
     '.qv-scene{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}.qv-scene.on{opacity:1}.qv-scene svg{width:100%;height:100%;display:block}' +
     '.qv-scrim{position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(to bottom,rgba(5,6,20,.72),rgba(5,6,20,0));pointer-events:none;z-index:1}' +
     '.qv-text{position:absolute;left:4cqw;right:4cqw;top:5cqh;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.6cqh}' +
-    '.qv-ar{font-family:"Amiri Quran","MAAR-IndoPak","Scheherazade New",serif;direction:rtl;font-size:clamp(18px,6.2cqw,64px);line-height:1.5;color:#ffd98a;text-shadow:0 2px 14px rgba(0,0,0,.65);transition:opacity .45s}' +
+    '.qv-ar{font-family:var(--arabic-font,"Amiri Quran","Scheherazade New","Noto Naskh Arabic",serif);direction:rtl;font-size:clamp(18px,6.2cqw,64px);line-height:1.5;color:#ffd98a;text-shadow:0 2px 14px rgba(0,0,0,.65);transition:opacity .45s}' +
     '.qv-en{font-weight:600;font-size:clamp(11px,2.7cqw,28px);line-height:1.3;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);max-width:88%;transition:opacity .45s}' +
     '.qv-text{transition:opacity .45s}.qv-text.out{opacity:0}' +
     '.qv-all{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqh;background:rgba(5,6,20,.62);padding:3cqh 5cqw}' +
     '.qv-all.on{display:flex}' +
-    '.qv-all .l{font-family:"Amiri Quran","MAAR-IndoPak","Scheherazade New",serif;direction:rtl;text-align:center;font-size:clamp(12px,3.6cqw,40px);line-height:1.5;color:#ffd98a}' +
+    '.qv-all .l{font-family:var(--arabic-font,"Amiri Quran","Scheherazade New","Noto Naskh Arabic",serif);direction:rtl;text-align:center;font-size:clamp(12px,3.6cqw,40px);line-height:1.5;color:#ffd98a}' +
     '.qv-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:6px;padding:0 2.2cqw 1.8cqh;background:linear-gradient(to top,rgba(5,6,20,.75),rgba(5,6,20,0))}' +
     '.qv-segs{position:absolute;left:2.2cqw;right:2.2cqw;bottom:0;display:flex;gap:3px;height:4px}' +
     '.qv-seg{flex:1;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}.qv-seg.on{background:#ffd98a}.qv-seg.done{background:rgba(255,255,255,.85)}' +
@@ -123,6 +128,7 @@
     '.qv-btn:hover{background:rgba(255,255,255,.22)}.qv-btn:active{transform:scale(.94)}' +
     '.qv-msg{position:absolute;left:3cqw;right:3cqw;bottom:12cqh;text-align:center;font-size:clamp(11px,2.6cqw,16px);font-weight:600;background:rgba(120,20,30,.92);border-radius:10px;padding:6px 10px;z-index:4}' +
     /* motion */
+    '.qv-allah{transform-box:fill-box;transform-origin:center;animation:qvAllah 3.4s ease-in-out infinite}@keyframes qvAllah{50%{opacity:.8;transform:scale(1.05)}}' +
     '.qv-star{fill:#fff;opacity:.35;animation:qvTw 3s ease-in-out infinite}@keyframes qvTw{50%{opacity:1}}' +
     '.qv-pulse{animation:qvPulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes qvPulse{50%{opacity:.6;transform:scale(1.12)}}' +
     '.qv-spin{animation:qvSpin 40s linear infinite}@keyframes qvSpin{to{transform:rotate(360deg)}}' +
@@ -314,7 +320,7 @@
 
   /* drawing kit shared by the surah files */
   var kit = {
-    stars: stars, person: person, wisp: wisp, lantern: lantern, skyline: skyline, DEFS: DEFS,
+    allah: allah, stars: stars, person: person, wisp: wisp, lantern: lantern, skyline: skyline, DEFS: DEFS,
     NIGHT: '<rect width="640" height="360" fill="url(#qvNight)"/>',
     DAWN: '<rect width="640" height="360" fill="url(#qvDawn)"/>',
     svg: function (inner) { return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS + inner + '</svg>'; }

@@ -1,6 +1,6 @@
 /* Surah 113 — Al-Falaq (its own Visual; independent of every other surah) */
 (function () {
-  var K = window.QMVisual.kit, stars = K.stars, person = K.person, wisp = K.wisp, lantern = K.lantern, skyline = K.skyline, DEFS = K.DEFS, NIGHT = K.NIGHT, DAWN = K.DAWN, svg = K.svg;
+  var K = window.QMVisual.kit, stars = K.stars, person = K.person, wisp = K.wisp, lantern = K.lantern, skyline = K.skyline, DEFS = K.DEFS, NIGHT = K.NIGHT, DAWN = K.DAWN, svg = K.svg, allah = K.allah;
   var AYAHS = [
     {
       "n": 1,
@@ -35,26 +35,18 @@
   ];
 
   var SC = {
-    /* 1 — Lord of daybreak: the night splits and the first light rises over the town */
+    /* 1 — Lord of daybreak: the sky only (no sun), the word only for Him */
     1: function () {
-      var rays = '';
-      for (var i = 0; i < 14; i++) rays += '<line x1="0" y1="-96" x2="0" y2="-150" stroke="#ffe0a0" stroke-width="4" stroke-linecap="round" transform="rotate(' + (i * (360 / 14)) + ')"/>';
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvDawn)"/>' +
-        '<g class="qv-sunrise"><g class="qv-spin">' + rays + '</g><circle r="80" fill="#ffd27a"/></g>' +
-        '<rect y="300" width="640" height="60" fill="#1b1836"/>' + skyline(304, '#1b1836') +
-        '<rect class="qv-dayfade" width="640" height="360" fill="#0b1030"/>' + '</svg>';
+      return svg(DAWN + '<rect y="300" width="640" height="60" fill="#1b1836"/>' + skyline(304, '#1b1836') +
+        '<rect class="qv-dayfade" width="640" height="360" fill="#0b1030"/>' + allah(320, 205, 112));
     },
-    /* 2 — the evil of what He created: unseen shadows around, people gathered in one light */
+    /* 2 — from the evil of that which He created: people gathered, shadows outside, the word only for Him */
     2: function () {
       var crowd = '';
       for (var i = 0; i < 5; i++) crowd += person(250 + i * 36, 330, 62, 'idle');
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(44, 31, 200) +
-        '<rect y="330" width="640" height="30" fill="#15152e"/>' +
-        lantern(320, 250, 2.4) +
+      return svg(NIGHT + stars(44, 31, 200) + '<rect y="330" width="640" height="30" fill="#15152e"/>' +
         wisp(40, 160, 1.3, 'qv-orbit', 0) + wisp(470, 150, 1.3, 'qv-orbit', 1.2) + wisp(60, 280, 1.1, 'qv-orbit', .6) + wisp(500, 270, 1.1, 'qv-orbit', 1.8) +
-        crowd + '</svg>';
+        allah(320, 215, 104) + crowd);
     },
     /* 3 — the evil of darkness when it settles: night comes down over the town */
     3: function () {

@@ -18,7 +18,7 @@
    the Qur'an text either.
    ============================================================ */
 
-const SHELL_VERSION = 'v95';
+const SHELL_VERSION = 'v96';
 const DATA_VERSION  = 'v1';
 
 /* Inside the Android app (served from https://localhost) every page and script is already packaged in the APK and is
@@ -43,14 +43,14 @@ const SHELL_ASSETS = [
   './features.js?v=5',
   './customise.js?v=9',
   './update.js?v=1',
-  './visual.js?v=5',
-  './visual/108.js?v=5',
-  './visual/109.js?v=5',
-  './visual/110.js?v=5',
-  './visual/111.js?v=5',
-  './visual/112.js?v=5',
-  './visual/113.js?v=5',
-  './visual/114.js?v=5',
+  './visual.js?v=6',
+  './visual/108.js?v=6',
+  './visual/109.js?v=6',
+  './visual/110.js?v=6',
+  './visual/111.js?v=6',
+  './visual/112.js?v=6',
+  './visual/113.js?v=6',
+  './visual/114.js?v=6',
   './app.js?v=77',
   './imagedl.js?v=1',
   './i18n.js?v=3',

@@ -1,6 +1,6 @@
 /* Surah 112 — Al-Ikhlas (its own Visual; independent of every other surah) */
 (function () {
-  var K = window.QMVisual.kit, stars = K.stars, person = K.person, wisp = K.wisp, lantern = K.lantern, skyline = K.skyline, DEFS = K.DEFS, NIGHT = K.NIGHT, DAWN = K.DAWN, svg = K.svg;
+  var K = window.QMVisual.kit, stars = K.stars, person = K.person, wisp = K.wisp, lantern = K.lantern, skyline = K.skyline, DEFS = K.DEFS, NIGHT = K.NIGHT, DAWN = K.DAWN, svg = K.svg, allah = K.allah;
   var AYAHS = [
     {
       "n": 1,
@@ -29,29 +29,20 @@
   ];
 
 
-  function orb(cx, cy, s) { return '<g transform="translate(' + cx + ' ' + cy + ') scale(' + s + ')"><circle class="qv-pulse" r="110" fill="url(#qvGlow)"/><circle r="26" fill="#fff1c4"/></g>'; }
   var GROUND = '<rect y="330" width="640" height="30" fill="#15152e"/>';
   var SC = {
-    /* One */
-    1: function () { return svg(NIGHT + stars(50, 5, 200) + GROUND + orb(320, 235, 1)); },
-    /* the Eternal Refuge: people gather toward the one light */
+    /* Allah, One */
+    1: function () { return svg(NIGHT + stars(50, 5, 200) + GROUND + allah(320, 232, 120)); },
+    /* the Eternal Refuge: people gather, only the word above */
     2: function () {
       var crowd = '';
       for (var i = 0; i < 9; i++) crowd += person(60 + i * 65, 336, 62, 'idle');
-      return svg(NIGHT + stars(40, 9, 190) + '<path d="M300 220 L340 220 L580 340 L60 340Z" fill="url(#qvBeam)" class="qv-pulse"/>' + GROUND + orb(320, 200, 1.1) + crowd);
+      return svg(NIGHT + stars(40, 9, 190) + GROUND + crowd + allah(320, 205, 112));
     },
-    /* neither begets nor is born: alone, standing apart from any line of descent */
-    3: function () {
-      var dots = '';
-      for (var i = 0; i < 12; i++) dots += '<circle cx="' + (96 * Math.cos(i * Math.PI / 6)).toFixed(1) + '" cy="' + (96 * Math.sin(i * Math.PI / 6)).toFixed(1) + '" r="3.2" fill="#ffe3a0"/>';
-      return svg(NIGHT + stars(46, 21, 200) + GROUND + orb(320, 225, 1.2) + '<g transform="translate(320 225)"><g class="qv-spin">' + dots + '</g></g>');
-    },
-    /* none comparable: one great light, a row of small lanterns far below it */
-    4: function () {
-      var row = '';
-      for (var i = 0; i < 7; i++) row += lantern(70 + i * 83, 312, .55);
-      return svg(NIGHT + stars(46, 33, 190) + GROUND + orb(320, 170, 1.5) + '<g opacity=".5">' + row + '</g>');
-    }
+    /* neither begets nor is born */
+    3: function () { return svg(NIGHT + stars(70, 21, 210) + GROUND + allah(320, 232, 120)); },
+    /* none comparable to Him */
+    4: function () { return svg(NIGHT + stars(46, 33, 200) + GROUND + allah(320, 232, 120)); }
   };
 
   window.QMVisual.register(112, { nameEn: "Al-Ikhlas", ayahs: AYAHS, scenes: SC });
