@@ -21,6 +21,10 @@
 
   var AUDIO = function (g) { return 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/' + g + '.mp3'; };
 
+  /* Bismillah opens every Visual. Audio = Alafasy's own recording of it (the first ayah file, number 1);
+     text = the same Uthmani source as every other ayah. */
+  var BISM = { n: 0, g: 1, ar: "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ", en: "In the name of Allah, the Most Gracious, the Most Merciful" };
+
   var SURAHS = {
     113: {
       nameEn: 'Al-Falaq',
@@ -218,6 +222,14 @@
     }
   };
 
+  /* calm opening scene for the Bismillah: a single lantern under the stars */
+  function sceneBismillah() {
+    return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+      '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(60, 17, 220) +
+      '<rect y="318" width="640" height="42" fill="#15152e"/>' +
+      '<g class="qv-flare">' + lantern(320, 250, 3) + '</g></svg>';
+  }
+
   /* ---------------- Surah 113 — Al-Falaq ---------------- */
   var SCENES_113 = {
     /* 1 — Lord of daybreak: the night splits and the first light rises over the town */
@@ -289,7 +301,7 @@
     '.qv-text{transition:opacity .45s}.qv-text.out{opacity:0}' +
     '.qv-all{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqh;background:rgba(5,6,20,.62);padding:3cqh 5cqw}' +
     '.qv-all.on{display:flex}' +
-    '.qv-all .l{font-family:"Amiri Quran","MAAR-IndoPak","Scheherazade New",serif;direction:rtl;text-align:center;font-size:clamp(14px,4.2cqw,44px);line-height:1.5;color:#ffd98a}' +
+    '.qv-all .l{font-family:"Amiri Quran","MAAR-IndoPak","Scheherazade New",serif;direction:rtl;text-align:center;font-size:clamp(12px,3.6cqw,40px);line-height:1.5;color:#ffd98a}' +
     '.qv-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:6px;padding:0 2.2cqw 1.8cqh;background:linear-gradient(to top,rgba(5,6,20,.75),rgba(5,6,20,0))}' +
     '.qv-segs{position:absolute;left:2.2cqw;right:2.2cqw;bottom:0;display:flex;gap:3px;height:4px}' +
     '.qv-seg{flex:1;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}.qv-seg.on{background:#ffd98a}.qv-seg.done{background:rgba(255,255,255,.85)}' +
@@ -340,11 +352,11 @@
     if (current) current.destroy();
     ensureStyle();
 
-    var ay = S.ayahs;
+    var ay = [BISM].concat(S.ayahs);   /* index 0 = Bismillah, index n = ayah n */
     host.classList.add('qv-slot');
     host.innerHTML =
       '<div class="qv-frame" tabindex="-1">' +
-        ay.map(function (a) { return '<div class="qv-scene">' + (S.scenes && S.scenes[a.n] ? S.scenes[a.n]() : '') + '</div>'; }).join('') +
+        ay.map(function (a) { return '<div class="qv-scene">' + (a.n === 0 ? sceneBismillah() : (S.scenes && S.scenes[a.n] ? S.scenes[a.n]() : '')) + '</div>'; }).join('') +
         '<div class="qv-scrim"></div>' +
         '<div class="qv-text"><div class="qv-ar" lang="ar" dir="rtl"></div><div class="qv-en"></div></div>' +
         '<div class="qv-all">' + ay.map(function (a) { return '<div class="l" lang="ar" dir="rtl">' + a.ar + '</div>'; }).join('') + '</div>' +
@@ -448,7 +460,8 @@
 
     var handle = { destroy: destroy, pauseForOther: function () { if (!userPaused && !finished) { userPaused = true; if (audio) audio.pause(); syncToggle(); } } };
     current = handle;
-    playIdx(Math.min(Math.max((startAyah || 1) - 1, 0), ay.length - 1));
+    /* from the Visual button on ayah N: start at ayah N (no Bismillah); otherwise begin with the Bismillah */
+    playIdx(startAyah > 1 ? Math.min(startAyah, ay.length - 1) : 0);
     return handle;
   }
 
