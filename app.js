@@ -2246,6 +2246,16 @@ function ReaderOverlay({ surah, onClose, reciterId, langEdition, bookmarks, togg
   });
   const [noteAyah, setNoteAyah] = useState(null);
   const [reciteAyah, setReciteAyah] = useState(null);
+  /* Visual: YouTube-size animated recitation, shown inside the reader (not a separate screen) */
+  const [visualAt, setVisualAt] = useState(null);
+  const visualSlot = useRef(null);
+  useEffect(() => {
+    if (!visualAt || !visualSlot.current || !window.QMVisual) return undefined;
+    const slot = visualSlot.current;
+    const h = window.QMVisual.mount(slot, surah.number, visualAt, () => setVisualAt(null));
+    try { slot.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
+    return () => h.destroy();
+  }, [visualAt, surah.number]);
   /* Read along: hands-free mode, the mic follows the person reciting and the page scrolls on its own */
   const [raOn, setRaOn] = useState(false);
   const [raStart, setRaStart] = useState(0);
@@ -2517,6 +2527,7 @@ function ReaderOverlay({ surah, onClose, reciterId, langEdition, bookmarks, togg
           <button class="icon-btn" onClick=${onClose} aria-label="Close"><${Icon} name="close" size=${16} /></button>
         </div>
         <div class="reader-body" onScroll=${onBodyScroll}>
+          ${visualAt ? html`<div ref=${visualSlot} class="qv-slot"></div>` : null}
           ${status === 'loading' ? html`<div class="center-msg"><div class="spinner"></div></div>` : null}
           ${status === 'error' ? html`<div class="center-msg">Couldn't load this surah.<div style=${{ marginTop:'14px' }}><button class="qmx-pillbtn on" onClick=${() => setReloadTick((t) => t + 1)}>Try again</button></div></div>` : null}
           ${status === 'ready' && surah.number !== 1 && surah.number !== 9 ? html`
@@ -2545,7 +2556,7 @@ function ReaderOverlay({ surah, onClose, reciterId, langEdition, bookmarks, togg
                     <${Icon} name="mic" size=${13} />
                   </button>
                   ${surah.number === 114 && window.QMVisual ? html`
-                    <button class="mini-btn mini-visual" onClick=${() => { stopAudio(); window.QMVisual.open(surah.number, a.numberInSurah); }} aria-label="Watch the visual of this surah" title="Visual — watch this surah with Mishary Alafasy's recitation">
+                    <button class="mini-btn mini-visual" onClick=${() => { stopAudio(); setVisualAt(a.numberInSurah); }} aria-label="Watch the visual of this surah" title="Visual — watch this surah with Mishary Alafasy's recitation">
                       <${Icon} name="play" size=${12} /><span>Visual</span>
                     </button>
                   ` : null}

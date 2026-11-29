@@ -1,19 +1,19 @@
 /* ============================================================
-   QURAN MAAR — Visual (animated recitation view)
-   Currently: Surah An-Nas (114) only. More surahs are added by
-   adding an entry to SURAHS (text + scenes).
+   QURAN MAAR — Visual (animated recitation, YouTube-size 16:9 frame)
+   Runs INSIDE the reader page (the site header, logo and buttons stay
+   visible). Currently: Surah An-Nas (114). Add more surahs by adding an
+   entry to SURAHS (text + scenes).
 
    RULES THIS FILE FOLLOWS
    - Audio: ONLY Mishary Rashid Al-Afasy's recitation. No music, no
      nasheed, no sound effects, nothing else ever plays.
    - Timing: each ayah is its own recording (ar.alafasy). The next ayah
      is shown only when the previous recording has fully ended, so the
-     picture can never move on in the middle of a sentence. There is no
-     guessed word-by-word timing.
-   - Text: Arabic is the exact Uthmani Hafs text (checked against the
-     source), shown in full, every ayah.
+     picture can never move on in the middle of a sentence. No guessed
+     word-by-word timing.
+   - Text: Arabic is the exact Uthmani Hafs text, every word of every ayah.
    - No Prophets, Companions or righteous people are shown. Scenes are
-     symbolic (light, lantern, scroll, horizon) plus faceless stick figures
+     symbolic (light, lantern, scroll, sunrise) plus faceless stick figures
      for ordinary people.
    ============================================================ */
 (function () {
@@ -24,7 +24,6 @@
   var SURAHS = {
     114: {
       nameEn: 'An-Nas',
-      nameAr: 'سُورَةُ ٱلنَّاسِ',
       ayahs: [
               {
                       "n": 1,
@@ -66,41 +65,41 @@
     }
   };
 
-  /* ---------------- scenes (SVG, viewBox 360 x 300) ---------------- */
-  function stars(n, seed) {
+  /* ---------------- scene helpers (SVG, viewBox 640 x 360) ---------------- */
+  function stars(n, seed, maxY) {
     var s = '', r = seed;
     for (var i = 0; i < n; i++) {
-      r = (r * 9301 + 49297) % 233280; var x = (r / 233280) * 360;
-      r = (r * 9301 + 49297) % 233280; var y = (r / 233280) * 170;
+      r = (r * 9301 + 49297) % 233280; var x = (r / 233280) * 640;
+      r = (r * 9301 + 49297) % 233280; var y = (r / 233280) * (maxY || 200);
       r = (r * 9301 + 49297) % 233280; var d = (r / 233280) * 3;
-      s += '<circle class="qv-star" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="1.3" style="animation-delay:' + d.toFixed(2) + 's"/>';
+      s += '<circle class="qv-star" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="1.5" style="animation-delay:' + d.toFixed(2) + 's"/>';
     }
     return s;
   }
   /* faceless stick figure; feet at (x,y); h = height */
-  function person(x, y, h, cls, extra) {
+  function person(x, y, h, cls) {
     var head = h * 0.14, body = h * 0.38, leg = h * 0.4;
-    var neck = y - leg - body, hy = neck - head - 2;
-    return '<g class="qv-person ' + (cls || '') + '" transform="translate(' + x + ' ' + y + ')">' +
-      '<g class="qv-bob">' +
-      '<circle cx="0" cy="' + (hy - y) + '" r="' + head + '" fill="#e9e6f2"/>' +
-      '<line x1="0" y1="' + (neck - y) + '" x2="0" y2="' + (-leg) + '" stroke="#e9e6f2" stroke-width="' + (h * 0.07) + '" stroke-linecap="round"/>' +
-      '<line class="qv-arm" x1="0" y1="' + (neck - y + body * 0.2) + '" x2="' + (h * 0.16) + '" y2="' + (-leg - body * 0.1) + '" stroke="#e9e6f2" stroke-width="' + (h * 0.06) + '" stroke-linecap="round"/>' +
-      '<line class="qv-arm2" x1="0" y1="' + (neck - y + body * 0.2) + '" x2="' + (-h * 0.16) + '" y2="' + (-leg - body * 0.1) + '" stroke="#e9e6f2" stroke-width="' + (h * 0.06) + '" stroke-linecap="round"/>' +
-      '<line class="qv-legA" style="transform-origin:0px ' + (-leg) + 'px" x1="0" y1="' + (-leg) + '" x2="' + (h * 0.1) + '" y2="0" stroke="#e9e6f2" stroke-width="' + (h * 0.07) + '" stroke-linecap="round"/>' +
-      '<line class="qv-legB" style="transform-origin:0px ' + (-leg) + 'px" x1="0" y1="' + (-leg) + '" x2="' + (-h * 0.1) + '" y2="0" stroke="#e9e6f2" stroke-width="' + (h * 0.07) + '" stroke-linecap="round"/>' +
-      (extra || '') + '</g></g>';
+    var neck = y - leg - body, hy = neck - head - 2, c = '#e9e6f2';
+    var pivot = 'style="transform-origin:0px ' + (-leg) + 'px"';
+    return '<g transform="translate(' + x + ' ' + y + ')"><g class="qv-person ' + (cls || '') + '"><g class="qv-bob">' +
+      '<circle cx="0" cy="' + (hy - y) + '" r="' + head + '" fill="' + c + '"/>' +
+      '<line x1="0" y1="' + (neck - y) + '" x2="0" y2="' + (-leg) + '" stroke="' + c + '" stroke-width="' + (h * 0.07) + '" stroke-linecap="round"/>' +
+      '<line x1="0" y1="' + (neck - y + body * 0.2) + '" x2="' + (h * 0.16) + '" y2="' + (-leg - body * 0.1) + '" stroke="' + c + '" stroke-width="' + (h * 0.06) + '" stroke-linecap="round"/>' +
+      '<line x1="0" y1="' + (neck - y + body * 0.2) + '" x2="' + (-h * 0.16) + '" y2="' + (-leg - body * 0.1) + '" stroke="' + c + '" stroke-width="' + (h * 0.06) + '" stroke-linecap="round"/>' +
+      '<line class="qv-legA" ' + pivot + ' x1="0" y1="' + (-leg) + '" x2="' + (h * 0.1) + '" y2="0" stroke="' + c + '" stroke-width="' + (h * 0.07) + '" stroke-linecap="round"/>' +
+      '<line class="qv-legB" ' + pivot + ' x1="0" y1="' + (-leg) + '" x2="' + (-h * 0.1) + '" y2="0" stroke="' + c + '" stroke-width="' + (h * 0.07) + '" stroke-linecap="round"/>' +
+      '</g></g></g>';
   }
   function wisp(x, y, s, cls, delay) {
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="qv-wisp ' + cls + '" style="animation-delay:' + delay + 's">' +
-      '<path d="M0 0 C 14 -14, 30 6, 44 -8 S 70 -2, 78 -16" fill="none" stroke="#3a2f55" stroke-width="9" stroke-linecap="round" opacity=".85" filter="url(#qvBlur)"/></g></g>';
+      '<path d="M0 0 C 14 -14, 30 6, 44 -8 S 70 -2, 78 -16" fill="none" stroke="#4a3d70" stroke-width="9" stroke-linecap="round" opacity=".85" filter="url(#qvBlur)"/></g></g>';
   }
   var DEFS = '<defs>' +
     '<filter id="qvBlur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>' +
     '<radialGradient id="qvGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>' +
-    '<linearGradient id="qvNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1233"/><stop offset="1" stop-color="#2b2f63"/></linearGradient>' +
-    '<linearGradient id="qvDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27346b"/><stop offset=".6" stop-color="#b86b6b"/><stop offset="1" stop-color="#f0a860"/></linearGradient>' +
-    '<linearGradient id="qvBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></linearGradient>' +
+    '<linearGradient id="qvNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset="1" stop-color="#2b2f63"/></linearGradient>' +
+    '<linearGradient id="qvDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232f66"/><stop offset=".6" stop-color="#b86b6b"/><stop offset="1" stop-color="#f0a860"/></linearGradient>' +
+    '<linearGradient id="qvBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></linearGradient>' +
     '</defs>';
   function lantern(x, y, s) {
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')">' +
@@ -109,241 +108,253 @@
       '<rect x="-5" y="-9" width="10" height="16" rx="3" fill="#ffd98a"/>' +
       '<path d="M-6 -14 L0 -22 L6 -14" fill="none" stroke="#e8b04a" stroke-width="2"/></g>';
   }
-  function houses(y, op) {
-    var s = '', xs = [10, 62, 118, 176, 240, 296];
+  function skyline(y, fill) {
+    var s = '', xs = [0, 58, 120, 190, 262, 330, 402, 470, 540, 600];
     for (var i = 0; i < xs.length; i++) {
-      var h = 26 + (i * 11) % 22;
-      s += '<rect x="' + xs[i] + '" y="' + (y - h) + '" width="' + (34 + (i % 3) * 8) + '" height="' + h + '" fill="#241f3f" opacity="' + op + '"/>';
+      var h = 30 + (i * 13) % 34, w = 44 + (i % 3) * 10;
+      s += '<rect x="' + xs[i] + '" y="' + (y - h) + '" width="' + w + '" height="' + (h + 40) + '" fill="' + fill + '"/>';
+      if (i % 4 === 1) s += '<path d="M' + xs[i] + ' ' + (y - h) + ' a' + (w / 2) + ' ' + (w / 2) + ' 0 0 1 ' + w + ' 0z" fill="' + fill + '"/>';
     }
     return s;
   }
 
+  /* Each scene keeps the top ~35% calm (sky) because the Arabic and English sit there. */
   var SCENES = {
     /* 1 — seeking refuge: a person walks toward a lit doorway */
     1: function () {
-      return '<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="360" height="300" fill="url(#qvNight)"/>' + stars(28, 11) +
-        '<rect y="236" width="360" height="64" fill="#15152e"/>' +
-        '<rect x="232" y="96" width="128" height="204" fill="#2a2850"/>' +
-        '<rect x="262" y="150" width="46" height="86" rx="3" fill="#ffcf7a"/>' +
-        '<path d="M262 236 L200 300 L370 300 L308 236 Z" fill="url(#qvBeam)"/>' +
-        lantern(250, 134, .8) +
-        '<g class="qv-walk">' + person(0, 236, 70, 'walking') + '</g></svg>';
+      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(46, 11, 180) +
+        '<rect y="296" width="640" height="64" fill="#15152e"/>' +
+        '<rect x="430" y="140" width="210" height="220" fill="#2a2850"/>' +
+        '<rect x="496" y="206" width="70" height="90" rx="4" fill="#ffcf7a"/>' +
+        '<path d="M496 296 L420 360 L650 360 L566 296 Z" fill="url(#qvBeam)"/>' +
+        lantern(462, 190, 1) +
+        '<g class="qv-walk">' + person(0, 296, 104, 'walking') + '</g></svg>';
     },
     /* 2 — The Sovereign: a sun rises over the whole town */
     2: function () {
       var rays = '';
-      for (var i = 0; i < 12; i++) rays += '<line x1="0" y1="-70" x2="0" y2="-110" stroke="#ffe0a0" stroke-width="3" stroke-linecap="round" transform="rotate(' + (i * 30) + ')"/>';
-      return '<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="360" height="300" fill="url(#qvDawn)"/>' + stars(10, 5) +
-        '<g class="qv-sunrise" transform="translate(180 250)"><g class="qv-spin">' + rays + '</g><circle r="56" fill="#ffd27a"/></g>' +
-        '<rect y="240" width="360" height="60" fill="#1b1836"/>' + houses(246, 1) + '</svg>';
+      for (var i = 0; i < 14; i++) rays += '<line x1="0" y1="-96" x2="0" y2="-150" stroke="#ffe0a0" stroke-width="4" stroke-linecap="round" transform="rotate(' + (i * (360 / 14)) + ')"/>';
+      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+        '<rect width="640" height="360" fill="url(#qvDawn)"/>' + stars(14, 5, 110) +
+        '<g class="qv-sunrise"><g class="qv-spin">' + rays + '</g><circle r="80" fill="#ffd27a"/></g>' +
+        '<rect y="300" width="640" height="60" fill="#1b1836"/>' + skyline(304, '#1b1836') + '</svg>';
     },
     /* 3 — The God of mankind: a glowing scroll, light falling on the gathered people */
     3: function () {
       var crowd = '';
-      for (var i = 0; i < 8; i++) crowd += person(40 + i * 40, 268, 44, 'idle');
-      return '<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="360" height="300" fill="url(#qvNight)"/>' + stars(34, 23) +
-        '<path d="M150 80 L210 80 L330 280 L30 280 Z" fill="url(#qvBeam)" class="qv-pulse"/>' +
-        '<g transform="translate(180 62)"><circle class="qv-pulse" r="64" fill="url(#qvGlow)"/>' +
-        '<rect x="-34" y="-22" width="68" height="44" rx="3" fill="#f3e2b8"/>' +
-        '<ellipse cx="-34" cy="0" rx="7" ry="22" fill="#d9bf84"/><ellipse cx="34" cy="0" rx="7" ry="22" fill="#d9bf84"/>' +
-        '<g stroke="#a98a4c" stroke-width="2" stroke-linecap="round"><line x1="-22" y1="-9" x2="22" y2="-9"/><line x1="-22" y1="0" x2="22" y2="0"/><line x1="-22" y1="9" x2="8" y2="9"/></g></g>' +
-        '<rect y="268" width="360" height="32" fill="#15152e"/>' + crowd + '</svg>';
+      for (var i = 0; i < 12; i++) crowd += person(48 + i * 49, 336, 64, 'idle');
+      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(60, 23, 200) +
+        '<path d="M290 160 L350 160 L600 340 L40 340 Z" fill="url(#qvBeam)" class="qv-pulse"/>' +
+        '<g transform="translate(320 150)"><circle class="qv-pulse" r="80" fill="url(#qvGlow)"/>' +
+        '<rect x="-44" y="-28" width="88" height="56" rx="4" fill="#f3e2b8"/>' +
+        '<ellipse cx="-44" cy="0" rx="9" ry="28" fill="#d9bf84"/><ellipse cx="44" cy="0" rx="9" ry="28" fill="#d9bf84"/>' +
+        '<g stroke="#a98a4c" stroke-width="2.4" stroke-linecap="round"><line x1="-28" y1="-12" x2="28" y2="-12"/><line x1="-28" y1="0" x2="28" y2="0"/><line x1="-28" y1="12" x2="10" y2="12"/></g></g>' +
+        '<rect y="336" width="640" height="24" fill="#15152e"/>' + crowd + '</svg>';
     },
     /* 4 — the retreating whisperer: shadows creep in, the light grows, they retreat */
     4: function () {
-      return '<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="360" height="300" fill="#0b0a1c"/>' + stars(18, 41) +
-        '<rect y="250" width="360" height="50" fill="#120f26"/>' +
-        '<g class="qv-flare">' + lantern(180, 190, 2.1) + '</g>' +
-        wisp(20, 120, 1, 'qv-retreat-l', 0) + wisp(30, 210, 1.1, 'qv-retreat-l', 1.2) +
-        wisp(262, 150, 1, 'qv-retreat-r', .6) + wisp(250, 236, 1.1, 'qv-retreat-r', 1.8) + '</svg>';
+      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+        '<rect width="640" height="360" fill="#0b0a1c"/>' + stars(30, 41, 200) +
+        '<rect y="312" width="640" height="48" fill="#120f26"/>' +
+        '<g class="qv-flare">' + lantern(320, 246, 3) + '</g>' +
+        wisp(40, 170, 1.3, 'qv-retreat-l', 0) + wisp(60, 270, 1.4, 'qv-retreat-l', 1.2) +
+        wisp(470, 200, 1.3, 'qv-retreat-r', .6) + wisp(450, 296, 1.4, 'qv-retreat-r', 1.8) + '</svg>';
     },
     /* 5 — whispers in the breasts: a person's chest holds a steady light */
     5: function () {
-      return '<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="360" height="300" fill="url(#qvNight)"/>' + stars(22, 77) +
-        '<rect y="270" width="360" height="30" fill="#15152e"/>' +
-        person(180, 270, 160, 'idle') +
-        '<circle class="qv-pulse" cx="180" cy="160" r="30" fill="url(#qvGlow)"/><circle cx="180" cy="160" r="7" fill="#ffe3a0"/>' +
-        wisp(70, 80, .9, 'qv-orbit', 0) + wisp(240, 64, .9, 'qv-orbit', 1.4) + wisp(60, 190, .8, 'qv-orbit', .7) + wisp(250, 180, .8, 'qv-orbit', 2.1) + '</svg>';
+      var h = 190, y = 336, neck = y - h * 0.4 - h * 0.38, gy = neck + h * 0.38 * 0.25;
+      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(40, 77, 200) +
+        '<rect y="336" width="640" height="24" fill="#15152e"/>' +
+        person(320, y, h, 'idle') +
+        '<circle class="qv-pulse" cx="320" cy="' + gy + '" r="44" fill="url(#qvGlow)"/><circle cx="320" cy="' + gy + '" r="9" fill="#ffe3a0"/>' +
+        wisp(150, 170, 1.2, 'qv-orbit', 0) + wisp(430, 160, 1.2, 'qv-orbit', 1.4) + wisp(120, 280, 1, 'qv-orbit', .7) + wisp(450, 270, 1, 'qv-orbit', 2.1) + '</svg>';
     },
     /* 6 — from among the jinn and mankind: unseen shadows and people, one light between */
     6: function () {
-      return '<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="360" height="300" fill="url(#qvNight)"/>' + stars(26, 99) +
-        '<rect y="260" width="360" height="40" fill="#15152e"/>' +
-        wisp(10, 150, 1.2, 'qv-drift', 0) + wisp(14, 210, 1, 'qv-drift', 1) + wisp(30, 100, .9, 'qv-drift', 2) +
-        lantern(180, 215, 1.6) +
-        person(250, 260, 90, 'idle') + person(292, 260, 80, 'idle') + person(330, 260, 88, 'idle') + '</svg>';
+      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(44, 99, 200) +
+        '<rect y="324" width="640" height="36" fill="#15152e"/>' +
+        wisp(20, 190, 1.6, 'qv-drift', 0) + wisp(40, 270, 1.3, 'qv-drift', 1) + wisp(90, 140, 1.1, 'qv-drift', 2) +
+        lantern(320, 270, 2.2) +
+        person(470, 324, 112, 'idle') + person(530, 324, 98, 'idle') + person(590, 324, 108, 'idle') + '</svg>';
     }
   };
 
-  /* ---------------- styles ---------------- */
+  /* ---------------- styles (all scoped to .qv-*) ---------------- */
   var CSS = '' +
-    '.qv-root{position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .35s;font-family:"Plus Jakarta Sans",system-ui,sans-serif}' +
-    '.qv-root.in{opacity:1}' +
-    '.qv-stage{position:relative;height:min(100vh,calc(100vw*16/9));aspect-ratio:9/16;max-width:100vw;overflow:hidden;background:#d8c39a;container-type:size}' +
-    '.qv-scenes{z-index:1;position:absolute;left:0;right:0;top:0;height:46%;overflow:hidden}' +
-    '.qv-scene{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}' +
-    '.qv-scene.on{opacity:1}.qv-scene svg{width:100%;height:100%;display:block}' +
-    '.qv-paper{z-index:2;position:absolute;left:0;right:0;bottom:0;top:46%;background:' +
-      'radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.35),transparent 60%),' +
-      'repeating-radial-gradient(circle at 20% 30%,rgba(120,90,40,.05) 0 2px,transparent 2px 9px),#d9c398;' +
-      'box-shadow:0 -14px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh;padding:2cqh 6cqw 3cqh}' +
-    '.qv-ayat{display:flex;flex-direction:column;align-items:center;gap:1.4cqh;width:100%}' +
-    '.qv-ar{font-family:"Amiri Quran","Scheherazade New",serif;direction:rtl;text-align:center;font-size:clamp(16px,5.8cqw,32px);line-height:1.55;color:#5a4624;opacity:.22;transition:opacity .6s,color .6s,transform .6s;transform:scale(.96)}' +
-    '.qv-ar.on{opacity:1;color:#1d1408;transform:scale(1.05)}' +
-    '.qv-ar.done{opacity:.55}' +
-    '.qv-en{min-height:8cqh;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:clamp(14px,4.6cqw,24px);line-height:1.3;color:#1d1408;letter-spacing:-.01em;transition:opacity .5s}' +
-    '.qv-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;z-index:3;color:#fff}' +
-    '.qv-title{font-size:13px;font-weight:600;letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.6)}' +
-    '.qv-btn{border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;border-radius:999px;min-width:38px;height:38px;padding:0 12px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;backdrop-filter:blur(6px)}' +
-    '.qv-btn:active{transform:scale(.95)}' +
-    '.qv-dots{position:absolute;left:0;right:0;top:56px;display:flex;gap:6px;justify-content:center;z-index:3}' +
-    '.qv-dot{width:30px;height:4px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}.qv-dot.on{background:#ffd98a}.qv-dot.done{background:rgba(255,255,255,.8)}' +
-    '.qv-ctrl{position:absolute;right:60px;top:12px;display:flex;gap:8px;z-index:3}' +
-    '.qv-ctrl .qv-btn{background:rgba(0,0,0,.35)}' +
-    '.qv-msg{position:absolute;left:12px;right:12px;bottom:62px;text-align:center;font-size:13px;font-weight:600;color:#fff;background:rgba(120,20,30,.92);border-radius:12px;padding:8px 10px;z-index:4}' +
+    '.qv-slot{position:sticky;top:0;z-index:6;padding:0 0 12px;background:var(--bg,#0b0b0b)}' +
+    '.qv-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b1030;container-type:size;color:#fff;box-shadow:0 10px 34px -12px rgba(0,0,0,.7);font-family:"Plus Jakarta Sans",system-ui,sans-serif}' +
+    '.qv-frame:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}' +
+    '.qv-scene{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}.qv-scene.on{opacity:1}.qv-scene svg{width:100%;height:100%;display:block}' +
+    '.qv-scrim{position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(to bottom,rgba(5,6,20,.72),rgba(5,6,20,0));pointer-events:none;z-index:1}' +
+    '.qv-text{position:absolute;left:4cqw;right:4cqw;top:5cqh;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.6cqh}' +
+    '.qv-ar{font-family:"Amiri Quran","MAAR-IndoPak","Scheherazade New",serif;direction:rtl;font-size:clamp(18px,6.2cqw,64px);line-height:1.5;color:#ffd98a;text-shadow:0 2px 14px rgba(0,0,0,.65);transition:opacity .45s}' +
+    '.qv-en{font-weight:600;font-size:clamp(11px,2.7cqw,28px);line-height:1.3;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);max-width:88%;transition:opacity .45s}' +
+    '.qv-text{transition:opacity .45s}.qv-text.out{opacity:0}' +
+    '.qv-all{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqh;background:rgba(5,6,20,.62);padding:3cqh 5cqw}' +
+    '.qv-all.on{display:flex}' +
+    '.qv-all .l{font-family:"Amiri Quran","MAAR-IndoPak","Scheherazade New",serif;direction:rtl;text-align:center;font-size:clamp(14px,4.2cqw,44px);line-height:1.5;color:#ffd98a}' +
+    '.qv-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:6px;padding:0 2.2cqw 1.8cqh;background:linear-gradient(to top,rgba(5,6,20,.75),rgba(5,6,20,0))}' +
+    '.qv-segs{position:absolute;left:2.2cqw;right:2.2cqw;bottom:0;display:flex;gap:3px;height:4px}' +
+    '.qv-seg{flex:1;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}.qv-seg.on{background:#ffd98a}.qv-seg.done{background:rgba(255,255,255,.85)}' +
+    '.qv-title{font-size:clamp(10px,2.2cqw,15px);font-weight:700;letter-spacing:.02em;margin-right:auto;opacity:.9}' +
+    '.qv-btn{border:0;background:rgba(0,0,0,.38);color:#fff;border-radius:999px;width:clamp(28px,5.4cqw,42px);height:clamp(28px,5.4cqw,42px);font-size:clamp(11px,2.5cqw,17px);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}' +
+    '.qv-btn:hover{background:rgba(255,255,255,.22)}.qv-btn:active{transform:scale(.94)}' +
+    '.qv-msg{position:absolute;left:3cqw;right:3cqw;bottom:12cqh;text-align:center;font-size:clamp(11px,2.6cqw,16px);font-weight:600;background:rgba(120,20,30,.92);border-radius:10px;padding:6px 10px;z-index:4}' +
     /* motion */
-    '.qv-star{fill:#fff;opacity:.35;animation:qvTw 3s ease-in-out infinite}' +
-    '@keyframes qvTw{50%{opacity:1}}' +
-    '.qv-pulse{animation:qvPulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}' +
-    '@keyframes qvPulse{50%{opacity:.6;transform:scale(1.12)}}' +
+    '.qv-star{fill:#fff;opacity:.35;animation:qvTw 3s ease-in-out infinite}@keyframes qvTw{50%{opacity:1}}' +
+    '.qv-pulse{animation:qvPulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes qvPulse{50%{opacity:.6;transform:scale(1.12)}}' +
     '.qv-spin{animation:qvSpin 40s linear infinite}@keyframes qvSpin{to{transform:rotate(360deg)}}' +
-    '.qv-sunrise{animation:qvRise 4s ease-out both}@keyframes qvRise{from{transform:translate(180px,320px)}to{transform:translate(180px,236px)}}' +
-    '.qv-walk{animation:qvWalk 8s ease-in-out infinite}@keyframes qvWalk{0%{transform:translateX(20px)}85%,100%{transform:translateX(255px)}}' +
+    '.qv-sunrise{animation:qvRise 4s ease-out both}@keyframes qvRise{from{transform:translate(320px,420px)}to{transform:translate(320px,300px)}}' +
+    '.qv-walk{animation:qvWalk 8s ease-in-out infinite}@keyframes qvWalk{0%{transform:translateX(40px)}85%,100%{transform:translateX(420px)}}' +
     '.walking .qv-legA{animation:qvLegA .8s ease-in-out infinite}.walking .qv-legB{animation:qvLegB .8s ease-in-out infinite}' +
-        '@keyframes qvLegA{50%{transform:rotate(26deg)}}@keyframes qvLegB{50%{transform:rotate(-26deg)}}' +
+    '@keyframes qvLegA{50%{transform:rotate(26deg)}}@keyframes qvLegB{50%{transform:rotate(-26deg)}}' +
     '.idle .qv-bob{animation:qvBob 3.6s ease-in-out infinite}@keyframes qvBob{50%{transform:translateY(-1.5px)}}' +
-    '.qv-flare{animation:qvFlare 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes qvFlare{50%{transform:scale(1.18)}}' +
-    '.qv-retreat-l{animation:qvRetL 7s ease-in-out infinite}@keyframes qvRetL{0%{opacity:0;transform:translateX(-30px)}35%{opacity:.9;transform:translateX(70px)}100%{opacity:0;transform:translateX(-60px)}}' +
-    '.qv-retreat-r{animation:qvRetR 7s ease-in-out infinite}@keyframes qvRetR{0%{opacity:0;transform:translateX(30px)}35%{opacity:.9;transform:translateX(-70px)}100%{opacity:0;transform:translateX(60px)}}' +
-    '.qv-orbit{animation:qvOrbit 6s ease-in-out infinite}@keyframes qvOrbit{0%,100%{opacity:.2;transform:translate(0,0)}50%{opacity:.9;transform:translate(22px,-8px)}}' +
-    '.qv-drift{animation:qvDrift 9s ease-in-out infinite}@keyframes qvDrift{0%,100%{opacity:.4;transform:translate(0,0)}50%{opacity:.95;transform:translate(26px,-14px)}}' +
-    '.qv-paused *{animation-play-state:paused!important}' +
-    '@media (prefers-reduced-motion:reduce){.qv-stage *{animation:none!important}}';
+    '.qv-flare{animation:qvFlare 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes qvFlare{50%{transform:scale(1.15)}}' +
+    '.qv-retreat-l{animation:qvRetL 7s ease-in-out infinite}@keyframes qvRetL{0%{opacity:0;transform:translateX(-40px)}35%{opacity:.9;transform:translateX(110px)}100%{opacity:0;transform:translateX(-80px)}}' +
+    '.qv-retreat-r{animation:qvRetR 7s ease-in-out infinite}@keyframes qvRetR{0%{opacity:0;transform:translateX(40px)}35%{opacity:.9;transform:translateX(-110px)}100%{opacity:0;transform:translateX(80px)}}' +
+    '.qv-orbit{animation:qvOrbit 6s ease-in-out infinite}@keyframes qvOrbit{0%,100%{opacity:.2;transform:translate(0,0)}50%{opacity:.9;transform:translate(30px,-10px)}}' +
+    '.qv-drift{animation:qvDrift 9s ease-in-out infinite}@keyframes qvDrift{0%,100%{opacity:.4;transform:translate(0,0)}50%{opacity:.95;transform:translate(40px,-18px)}}' +
+    '.qv-paused .qv-scene *{animation-play-state:paused!important}' +
+    '@media (prefers-reduced-motion:reduce){.qv-frame *{animation:none!important}}';
 
-  /* ---------------- player ---------------- */
-  var active = null;
-
-  function open(surahNumber, startAyah) {
-    var S = SURAHS[surahNumber];
-    if (!S) return false;
-    if (active) active.close();
-
-    var styleEl = document.createElement('style');
+  var styleEl = null;
+  function ensureStyle() {
+    if (styleEl) return;
+    styleEl = document.createElement('style');
+    styleEl.id = 'qv-style';
     styleEl.textContent = CSS;
     document.head.appendChild(styleEl);
+  }
 
-    var root = document.createElement('div');
-    root.className = 'qv-root';
-    root.setAttribute('role', 'dialog');
-    root.setAttribute('aria-label', 'Visual: Surah ' + S.nameEn);
-    var prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+  /* Only Alafasy may ever be heard: if anything else in the app starts playing, the visual pauses. */
+  var current = null;
+  document.addEventListener('play', function (e) {
+    if (current && e.target && !e.target.__qv) current.pauseForOther();
+  }, true);
+
+  /* ---------------- player ---------------- */
+  /* mount(host, surahNumber, startAyah, onClose) -> { destroy() } ; host is an empty element inside the page */
+  function mount(host, surahNumber, startAyah, onClose) {
+    var S = SURAHS[surahNumber];
+    if (!S || !host) return { destroy: function () {} };
+    if (current) current.destroy();
+    ensureStyle();
 
     var ay = S.ayahs;
-    root.innerHTML =
-      '<div class="qv-stage">' +
-        '<div class="qv-top"><span class="qv-title">Surah ' + S.nameEn + '</span><button class="qv-btn" data-a="close" aria-label="Close">✕</button></div>' +
-        '<div class="qv-dots">' + ay.map(function () { return '<span class="qv-dot"></span>'; }).join('') + '</div>' +
-        '<div class="qv-scenes">' + ay.map(function (a) { return '<div class="qv-scene">' + (SCENES[a.n] ? SCENES[a.n]() : '') + '</div>'; }).join('') + '</div>' +
-        '<div class="qv-paper"><div class="qv-ayat">' +
-          ay.map(function (a) { return '<div class="qv-ar" lang="ar" dir="rtl">' + a.ar + '</div>'; }).join('') +
-        '</div><div class="qv-en"></div></div>' +
-        '<div class="qv-ctrl"><button class="qv-btn" data-a="restart" aria-label="Start again">↺</button><button class="qv-btn" data-a="toggle" aria-label="Pause">❚❚</button></div>' +
+    host.classList.add('qv-slot');
+    host.innerHTML =
+      '<div class="qv-frame" tabindex="-1">' +
+        ay.map(function (a) { return '<div class="qv-scene">' + (SCENES[a.n] ? SCENES[a.n]() : '') + '</div>'; }).join('') +
+        '<div class="qv-scrim"></div>' +
+        '<div class="qv-text"><div class="qv-ar" lang="ar" dir="rtl"></div><div class="qv-en"></div></div>' +
+        '<div class="qv-all">' + ay.map(function (a) { return '<div class="l" lang="ar" dir="rtl">' + a.ar + '</div>'; }).join('') + '</div>' +
+        '<div class="qv-bar"><span class="qv-title">Surah ' + S.nameEn + '</span>' +
+          '<button class="qv-btn" data-a="toggle" aria-label="Pause">❚❚</button>' +
+          '<button class="qv-btn" data-a="restart" aria-label="Start again">↺</button>' +
+          '<button class="qv-btn" data-a="full" aria-label="Full screen">⛶</button>' +
+          '<button class="qv-btn" data-a="close" aria-label="Close the visual">✕</button></div>' +
+        '<div class="qv-segs">' + ay.map(function () { return '<span class="qv-seg"></span>'; }).join('') + '</div>' +
       '</div>';
-    document.body.appendChild(root);
-    requestAnimationFrame(function () { root.classList.add('in'); });
 
-    var stage = root.querySelector('.qv-stage');
-    var scenes = root.querySelectorAll('.qv-scene');
-    var ars = root.querySelectorAll('.qv-ar');
-    var dots = root.querySelectorAll('.qv-dot');
-    var enEl = root.querySelector('.qv-en');
-    var toggleBtn = root.querySelector('[data-a="toggle"]');
-    var cur = -1, audio = null, cache = {}, finished = false, userPaused = false, msgEl = null;
+    var frame = host.querySelector('.qv-frame');
+    var scenes = host.querySelectorAll('.qv-scene');
+    var segs = host.querySelectorAll('.qv-seg');
+    var arEl = host.querySelector('.qv-ar'), enEl = host.querySelector('.qv-en'), textEl = host.querySelector('.qv-text');
+    var allEl = host.querySelector('.qv-all');
+    var toggleBtn = host.querySelector('[data-a="toggle"]');
+    var cache = {}, audio = null, userPaused = false, finished = false, msgEl = null, destroyed = false, swapTimer = null;
 
     function getAudio(i) {
-      if (!cache[i]) { var a = new Audio(AUDIO(ay[i].g)); a.preload = 'auto'; cache[i] = a; }
+      if (!cache[i]) { var a = new Audio(AUDIO(ay[i].g)); a.preload = 'auto'; a.__qv = true; cache[i] = a; }
       return cache[i];
     }
-    function error(text) {
-      if (!msgEl) { msgEl = document.createElement('div'); msgEl.className = 'qv-msg'; stage.appendChild(msgEl); }
-      msgEl.textContent = text;
+    function error(t) {
+      if (!msgEl) { msgEl = document.createElement('div'); msgEl.className = 'qv-msg'; frame.appendChild(msgEl); }
+      msgEl.textContent = t;
     }
     function clearError() { if (msgEl) { msgEl.remove(); msgEl = null; } }
+    function syncToggle() {
+      frame.classList.toggle('qv-paused', userPaused || finished);
+      toggleBtn.textContent = finished ? '▶' : (userPaused ? '▶' : '❚❚');
+      toggleBtn.setAttribute('aria-label', finished ? 'Play again' : (userPaused ? 'Play' : 'Pause'));
+    }
     function show(i) {
-      cur = i;
+      allEl.classList.remove('on');
       for (var k = 0; k < ay.length; k++) {
         scenes[k].classList.toggle('on', k === i);
-        ars[k].classList.toggle('on', k === i);
-        ars[k].classList.toggle('done', k < i);
-        dots[k].className = 'qv-dot' + (k === i ? ' on' : (k < i ? ' done' : ''));
+        segs[k].className = 'qv-seg' + (k === i ? ' on' : (k < i ? ' done' : ''));
       }
-      enEl.textContent = ay[i].en;
+      /* the new ayah fades in only AFTER the previous recording has ended (this is called from `ended`) */
+      textEl.classList.add('out');
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(function () {
+        arEl.innerHTML = ay[i].ar; enEl.textContent = ay[i].en;
+        textEl.classList.remove('out');
+      }, 220);
     }
     function playIdx(i) {
-      clearError();
-      finished = false;
+      if (destroyed) return;
+      clearError(); finished = false;
       if (audio) { audio.onended = null; audio.onerror = null; audio.pause(); }
       show(i);
       audio = getAudio(i);
       try { audio.currentTime = 0; } catch (e) {}
-      audio.onended = function () {
-        if (i < ay.length - 1) playIdx(i + 1); else finish();
-      };
+      audio.onended = function () { if (i < ay.length - 1) playIdx(i + 1); else finish(); };
       audio.onerror = function () { error('Could not load the recitation. Check your connection, then tap ↺'); };
-      if (i + 1 < ay.length) getAudio(i + 1).load();   /* get the next recording ready so there is no gap */
+      if (i + 1 < ay.length) getAudio(i + 1).load();      /* next recording is ready before it is needed */
       if (!userPaused) {
         var p = audio.play();
         if (p && p.catch) p.catch(function () { userPaused = true; syncToggle(); });
       }
+      syncToggle();
     }
     function finish() {
       finished = true;
-      for (var k = 0; k < ay.length; k++) { ars[k].classList.remove('on'); ars[k].classList.add('done'); scenes[k].classList.toggle('on', k === ay.length - 1); dots[k].className = 'qv-dot done'; }
-      enEl.textContent = '';
-      stage.classList.add('qv-paused');
-      toggleBtn.textContent = '▶'; toggleBtn.setAttribute('aria-label', 'Play again');
-    }
-    function syncToggle() {
-      stage.classList.toggle('qv-paused', userPaused);
-      toggleBtn.textContent = userPaused ? '▶' : '❚❚';
-      toggleBtn.setAttribute('aria-label', userPaused ? 'Play' : 'Pause');
+      for (var k = 0; k < ay.length; k++) segs[k].className = 'qv-seg done';
+      allEl.classList.add('on');          /* the whole surah, every ayah, once the recitation is complete */
+      textEl.classList.add('out');
+      syncToggle();
     }
     function toggle() {
-      if (finished) { userPaused = false; syncToggle(); playIdx(0); return; }
+      if (finished) { userPaused = false; playIdx(0); return; }
       userPaused = !userPaused; syncToggle();
       if (!audio) return;
       if (userPaused) audio.pause(); else { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
     }
-    function restart() { userPaused = false; syncToggle(); playIdx(0); }
-    function close() {
-      if (audio) { audio.onended = null; audio.onerror = null; audio.pause(); }
-      Object.keys(cache).forEach(function (k) { cache[k].onended = null; cache[k].src = ''; });
-      document.removeEventListener('keydown', onKey);
-      root.classList.remove('in');
-      document.body.style.overflow = prevOverflow;
-      setTimeout(function () { root.remove(); styleEl.remove(); }, 350);
-      if (active && active.root === root) active = null;
+    function restart() { userPaused = false; playIdx(0); }
+    function full() {
+      var d = document;
+      if (d.fullscreenElement) { d.exitFullscreen(); return; }
+      var f = frame.requestFullscreen || frame.webkitRequestFullscreen;
+      if (f) f.call(frame);
     }
-    function onKey(e) { if (e.key === 'Escape') close(); else if (e.key === ' ') { e.preventDefault(); toggle(); } }
-    root.addEventListener('click', function (e) {
+    function destroy() {
+      if (destroyed) return; destroyed = true;
+      clearTimeout(swapTimer);
+      if (audio) { audio.onended = null; audio.onerror = null; audio.pause(); }
+      Object.keys(cache).forEach(function (k) { cache[k].onended = null; cache[k].onerror = null; cache[k].src = ''; });
+      if (document.fullscreenElement === frame) document.exitFullscreen();
+      host.removeEventListener('click', onClick);
+      host.classList.remove('qv-slot'); host.innerHTML = '';
+      if (current === handle) current = null;
+    }
+    function onClick(e) {
       var b = e.target.closest('[data-a]'); if (!b) return;
       var a = b.getAttribute('data-a');
-      if (a === 'close') close(); else if (a === 'toggle') toggle(); else if (a === 'restart') restart();
-    });
-    document.addEventListener('keydown', onKey);
+      if (a === 'toggle') toggle(); else if (a === 'restart') restart(); else if (a === 'full') full();
+      else if (a === 'close') { destroy(); if (onClose) onClose(); }
+    }
+    host.addEventListener('click', onClick);
 
-    active = { root: root, close: close };
-    var s = Math.min(Math.max((startAyah || 1) - 1, 0), ay.length - 1);
-    playIdx(s);
-    return true;
+    var handle = { destroy: destroy, pauseForOther: function () { if (!userPaused && !finished) { userPaused = true; if (audio) audio.pause(); syncToggle(); } } };
+    current = handle;
+    playIdx(Math.min(Math.max((startAyah || 1) - 1, 0), ay.length - 1));
+    return handle;
   }
 
-  window.QMVisual = { open: open, supports: function (n) { return !!SURAHS[n]; } };
+  window.QMVisual = { mount: mount, supports: function (n) { return !!SURAHS[n]; } };
 })();
