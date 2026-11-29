@@ -1,7 +1,7 @@
 /* ============================================================
    QURAN MAAR — Visual (animated recitation, YouTube-size 16:9 frame)
    Runs INSIDE the reader page (the site header, logo and buttons stay
-   visible). Currently: Surah An-Nas (114). Add more surahs by adding an
+   visible). Currently: Surah Al-Falaq (113) and Surah An-Nas (114). Add more surahs by adding an
    entry to SURAHS (text + scenes).
 
    RULES THIS FILE FOLLOWS
@@ -21,7 +21,46 @@
 
   var AUDIO = function (g) { return 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/' + g + '.mp3'; };
 
+  /* Bismillah opens every Visual. Audio = Alafasy's own recording of it (the first ayah file, number 1);
+     text = the same Uthmani source as every other ayah. */
+  var BISM = { n: 0, g: 1, ar: "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ", en: "In the name of Allah, the Most Gracious, the Most Merciful" };
+
   var SURAHS = {
+    113: {
+      nameEn: 'Al-Falaq',
+      ayahs: [
+              {
+                      "n": 1,
+                      "g": 6226,
+                      "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ",
+                      "en": "Say, \"I seek refuge in the Lord of daybreak"
+              },
+              {
+                      "n": 2,
+                      "g": 6227,
+                      "ar": "مِن شَرِّ مَا خَلَقَ",
+                      "en": "From the evil of that which He created"
+              },
+              {
+                      "n": 3,
+                      "g": 6228,
+                      "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+                      "en": "And from the evil of darkness when it settles"
+              },
+              {
+                      "n": 4,
+                      "g": 6229,
+                      "ar": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ",
+                      "en": "And from the evil of the blowers in knots"
+              },
+              {
+                      "n": 5,
+                      "g": 6230,
+                      "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+                      "en": "And from the evil of an envier when he envies"
+              }
+      ]
+    },
     114: {
       nameEn: 'An-Nas',
       ayahs: [
@@ -183,6 +222,72 @@
     }
   };
 
+  /* calm opening scene for the Bismillah: a single lantern under the stars */
+  function sceneBismillah() {
+    return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+      '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(60, 17, 220) +
+      '<rect y="318" width="640" height="42" fill="#15152e"/>' +
+      '<g class="qv-flare">' + lantern(320, 250, 3) + '</g></svg>';
+  }
+
+  /* ---------------- Surah 113 — Al-Falaq ---------------- */
+  var SCENES_113 = {
+    /* 1 — Lord of daybreak: the night splits and the first light rises over the town */
+    1: function () {
+      var rays = '';
+      for (var i = 0; i < 14; i++) rays += '<line x1="0" y1="-96" x2="0" y2="-150" stroke="#ffe0a0" stroke-width="4" stroke-linecap="round" transform="rotate(' + (i * (360 / 14)) + ')"/>';
+      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+        '<rect width="640" height="360" fill="url(#qvDawn)"/>' +
+        '<g class="qv-sunrise"><g class="qv-spin">' + rays + '</g><circle r="80" fill="#ffd27a"/></g>' +
+        '<rect y="300" width="640" height="60" fill="#1b1836"/>' + skyline(304, '#1b1836') +
+        '<rect class="qv-dayfade" width="640" height="360" fill="#0b1030"/>' + '</svg>';
+    },
+    /* 2 — the evil of what He created: unseen shadows around, people gathered in one light */
+    2: function () {
+      var crowd = '';
+      for (var i = 0; i < 5; i++) crowd += person(250 + i * 36, 330, 62, 'idle');
+      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(44, 31, 200) +
+        '<rect y="330" width="640" height="30" fill="#15152e"/>' +
+        lantern(320, 250, 2.4) +
+        wisp(40, 160, 1.3, 'qv-orbit', 0) + wisp(470, 150, 1.3, 'qv-orbit', 1.2) + wisp(60, 280, 1.1, 'qv-orbit', .6) + wisp(500, 270, 1.1, 'qv-orbit', 1.8) +
+        crowd + '</svg>';
+    },
+    /* 3 — the evil of darkness when it settles: night comes down over the town */
+    3: function () {
+      var lamps = '';
+      [90, 210, 300, 390, 520].forEach(function (x, i) { lamps += '<circle class="qv-lamp" cx="' + x + '" cy="' + (318 + (i % 2) * 6) + '" r="5" fill="#ffd98a" style="animation-delay:' + (2 + i * .5) + 's"/>'; });
+      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+        '<rect width="640" height="360" fill="url(#qvDawn)"/>' +
+        '<rect y="300" width="640" height="60" fill="#1b1836"/>' + skyline(304, '#1b1836') +
+        '<g class="qv-curtain"><rect width="640" height="360" fill="#070a22" opacity=".9"/>' + stars(60, 8, 220) +
+        '<path d="M540 70 a40 40 0 1 0 30 66 a32 32 0 1 1 -30 -66z" fill="#f1e6bf"/></g>' + lamps + '</svg>';
+    },
+    /* 4 — the blowers in knots: a knotted rope, light settling on it, shadows leaving */
+    4: function () {
+      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+        '<rect width="640" height="360" fill="#0b0a1c"/>' + stars(34, 61, 200) +
+        '<rect y="312" width="640" height="48" fill="#120f26"/>' +
+        '<path d="M250 150 L390 150 L520 330 L120 330 Z" fill="url(#qvBeam)" class="qv-pulse"/>' +
+        '<path d="M50 240 C 120 220, 190 260, 260 240 S 400 220, 470 240 S 560 255, 590 240" fill="none" stroke="#c9a66b" stroke-width="9" stroke-linecap="round"/>' +
+        '<g fill="#a07f45" stroke="#e3c286" stroke-width="3"><circle cx="260" cy="240" r="15"/><circle cx="470" cy="240" r="15"/></g>' +
+        '<g class="qv-flare">' + lantern(320, 120, 1.6) + '</g>' +
+        wisp(70, 190, 1.2, 'qv-retreat-l', 0) + wisp(430, 175, 1.2, 'qv-retreat-r', .8) + wisp(120, 285, 1.1, 'qv-retreat-l', 1.6) + '</svg>';
+    },
+    /* 5 — the envier when he envies: one person's light is guarded from a shadow cast across */
+    5: function () {
+      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
+        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(40, 83, 200) +
+        '<rect y="324" width="640" height="36" fill="#15152e"/>' +
+        '<circle class="qv-pulse" cx="190" cy="245" r="100" fill="none" stroke="#ffd98a" stroke-width="3" opacity=".7"/>' +
+        lantern(120, 290, 1.6) + person(200, 324, 120, 'idle') +
+        person(500, 324, 120, 'idle') +
+        wisp(420, 200, 1.5, 'qv-drift', 0) + wisp(470, 140, 1.2, 'qv-drift', 1.5) + wisp(330, 250, 1.1, 'qv-retreat-r', .5) + '</svg>';
+    }
+  };
+  SURAHS[114].scenes = SCENES;
+  SURAHS[113].scenes = SCENES_113;
+
   /* ---------------- styles (all scoped to .qv-*) ---------------- */
   var CSS = '' +
     '.qv-slot{position:sticky;top:0;z-index:6;padding:0 0 12px;background:var(--bg,#0b0b0b)}' +
@@ -196,7 +301,7 @@
     '.qv-text{transition:opacity .45s}.qv-text.out{opacity:0}' +
     '.qv-all{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqh;background:rgba(5,6,20,.62);padding:3cqh 5cqw}' +
     '.qv-all.on{display:flex}' +
-    '.qv-all .l{font-family:"Amiri Quran","MAAR-IndoPak","Scheherazade New",serif;direction:rtl;text-align:center;font-size:clamp(14px,4.2cqw,44px);line-height:1.5;color:#ffd98a}' +
+    '.qv-all .l{font-family:"Amiri Quran","MAAR-IndoPak","Scheherazade New",serif;direction:rtl;text-align:center;font-size:clamp(12px,3.6cqw,40px);line-height:1.5;color:#ffd98a}' +
     '.qv-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:6px;padding:0 2.2cqw 1.8cqh;background:linear-gradient(to top,rgba(5,6,20,.75),rgba(5,6,20,0))}' +
     '.qv-segs{position:absolute;left:2.2cqw;right:2.2cqw;bottom:0;display:flex;gap:3px;height:4px}' +
     '.qv-seg{flex:1;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}.qv-seg.on{background:#ffd98a}.qv-seg.done{background:rgba(255,255,255,.85)}' +
@@ -218,6 +323,9 @@
     '.qv-retreat-r{animation:qvRetR 7s ease-in-out infinite}@keyframes qvRetR{0%{opacity:0;transform:translateX(40px)}35%{opacity:.9;transform:translateX(-110px)}100%{opacity:0;transform:translateX(80px)}}' +
     '.qv-orbit{animation:qvOrbit 6s ease-in-out infinite}@keyframes qvOrbit{0%,100%{opacity:.2;transform:translate(0,0)}50%{opacity:.9;transform:translate(30px,-10px)}}' +
     '.qv-drift{animation:qvDrift 9s ease-in-out infinite}@keyframes qvDrift{0%,100%{opacity:.4;transform:translate(0,0)}50%{opacity:.95;transform:translate(40px,-18px)}}' +
+    '.qv-dayfade{animation:qvDay 5s ease-out forwards}@keyframes qvDay{from{opacity:.92}to{opacity:0}}' +
+    '.qv-curtain{animation:qvCurtain 5s ease-in forwards}@keyframes qvCurtain{from{transform:translateY(-360px)}to{transform:translateY(0)}}' +
+    '.qv-lamp{opacity:0;animation:qvLamp 1.2s ease-out forwards}@keyframes qvLamp{to{opacity:1}}' +
     '.qv-paused .qv-scene *{animation-play-state:paused!important}' +
     '@media (prefers-reduced-motion:reduce){.qv-frame *{animation:none!important}}';
 
@@ -244,11 +352,11 @@
     if (current) current.destroy();
     ensureStyle();
 
-    var ay = S.ayahs;
+    var ay = [BISM].concat(S.ayahs);   /* index 0 = Bismillah, index n = ayah n */
     host.classList.add('qv-slot');
     host.innerHTML =
       '<div class="qv-frame" tabindex="-1">' +
-        ay.map(function (a) { return '<div class="qv-scene">' + (SCENES[a.n] ? SCENES[a.n]() : '') + '</div>'; }).join('') +
+        ay.map(function (a) { return '<div class="qv-scene">' + (a.n === 0 ? sceneBismillah() : (S.scenes && S.scenes[a.n] ? S.scenes[a.n]() : '')) + '</div>'; }).join('') +
         '<div class="qv-scrim"></div>' +
         '<div class="qv-text"><div class="qv-ar" lang="ar" dir="rtl"></div><div class="qv-en"></div></div>' +
         '<div class="qv-all">' + ay.map(function (a) { return '<div class="l" lang="ar" dir="rtl">' + a.ar + '</div>'; }).join('') + '</div>' +
@@ -352,7 +460,8 @@
 
     var handle = { destroy: destroy, pauseForOther: function () { if (!userPaused && !finished) { userPaused = true; if (audio) audio.pause(); syncToggle(); } } };
     current = handle;
-    playIdx(Math.min(Math.max((startAyah || 1) - 1, 0), ay.length - 1));
+    /* from the Visual button on ayah N: start at ayah N (no Bismillah); otherwise begin with the Bismillah */
+    playIdx(startAyah > 1 ? Math.min(startAyah, ay.length - 1) : 0);
     return handle;
   }
 

@@ -2555,7 +2555,7 @@ function ReaderOverlay({ surah, onClose, reciterId, langEdition, bookmarks, togg
                   <button class="mini-btn" onClick=${() => { stopAudio(); setReciteAyah(a); }} aria-label="Recite and check this ayah">
                     <${Icon} name="mic" size=${13} />
                   </button>
-                  ${surah.number === 114 && window.QMVisual ? html`
+                  ${window.QMVisual && window.QMVisual.supports(surah.number) ? html`
                     <button class="mini-btn mini-visual" onClick=${() => { stopAudio(); setVisualAt(a.numberInSurah); }} aria-label="Watch the visual of this surah" title="Visual — watch this surah with Mishary Alafasy's recitation">
                       <${Icon} name="play" size=${12} /><span>Visual</span>
                     </button>
