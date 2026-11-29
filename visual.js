@@ -1,8 +1,7 @@
 /* ============================================================
    QURAN MAAR — Visual (animated recitation, YouTube-size 16:9 frame)
    Runs INSIDE the reader page (the site header, logo and buttons stay
-   visible). Currently: Surah Al-Falaq (113) and Surah An-Nas (114). Add more surahs by adding an
-   entry to SURAHS (text + scenes).
+   visible). Each surah has its own file in visual/ (see AVAILABLE below).
 
    RULES THIS FILE FOLLOWS
    - Audio: ONLY Mishary Rashid Al-Afasy's recitation. No music, no
@@ -25,84 +24,21 @@
      text = the same Uthmani source as every other ayah. */
   var BISM = { n: 0, g: 1, ar: "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ", en: "In the name of Allah, the Most Gracious, the Most Merciful" };
 
-  var SURAHS = {
-    113: {
-      nameEn: 'Al-Falaq',
-      ayahs: [
-              {
-                      "n": 1,
-                      "g": 6226,
-                      "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ",
-                      "en": "Say, \"I seek refuge in the Lord of daybreak"
-              },
-              {
-                      "n": 2,
-                      "g": 6227,
-                      "ar": "مِن شَرِّ مَا خَلَقَ",
-                      "en": "From the evil of that which He created"
-              },
-              {
-                      "n": 3,
-                      "g": 6228,
-                      "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
-                      "en": "And from the evil of darkness when it settles"
-              },
-              {
-                      "n": 4,
-                      "g": 6229,
-                      "ar": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ",
-                      "en": "And from the evil of the blowers in knots"
-              },
-              {
-                      "n": 5,
-                      "g": 6230,
-                      "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
-                      "en": "And from the evil of an envier when he envies"
-              }
-      ]
-    },
-    114: {
-      nameEn: 'An-Nas',
-      ayahs: [
-              {
-                      "n": 1,
-                      "g": 6231,
-                      "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
-                      "en": "Say, \"I seek refuge in the Lord of mankind"
-              },
-              {
-                      "n": 2,
-                      "g": 6232,
-                      "ar": "مَلِكِ ٱلنَّاسِ",
-                      "en": "The Sovereign of mankind"
-              },
-              {
-                      "n": 3,
-                      "g": 6233,
-                      "ar": "إِلَٰهِ ٱلنَّاسِ",
-                      "en": "The God of mankind"
-              },
-              {
-                      "n": 4,
-                      "g": 6234,
-                      "ar": "مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ",
-                      "en": "From the evil of the retreating whisperer"
-              },
-              {
-                      "n": 5,
-                      "g": 6235,
-                      "ar": "ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ",
-                      "en": "Who whispers [evil] into the breasts of mankind"
-              },
-              {
-                      "n": 6,
-                      "g": 6236,
-                      "ar": "مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",
-                      "en": "From among the jinn and mankind"
-              }
-      ]
-    }
-  };
+  /* Every surah lives in its OWN file: visual/<number>.js. A file registers itself with
+     QMVisual.register(number, {nameEn, ayahs, scenes}). A surah is loaded only when its Visual
+     is opened, and one surah can never break another. To add a surah: create its file and add its
+     number to AVAILABLE. */
+  var VER = 5;
+  var AVAILABLE = [108, 109, 110, 111, 112, 113, 114];
+  var REG = {};
+  function register(n, def) { REG[n] = def; }
+  function loadSurah(n, cb) {
+    var sc = document.createElement('script');
+    sc.src = 'visual/' + n + '.js?v=' + VER;
+    sc.onload = function () { cb(!!REG[n]); };
+    sc.onerror = function () { cb(false); };
+    document.head.appendChild(sc);
+  }
 
   /* ---------------- scene helpers (SVG, viewBox 640 x 360) ---------------- */
   function stars(n, seed, maxY) {
@@ -157,71 +93,6 @@
     return s;
   }
 
-  /* Each scene keeps the top ~35% calm (sky) because the Arabic and English sit there. */
-  var SCENES = {
-    /* 1 — seeking refuge: a person walks toward a lit doorway */
-    1: function () {
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(46, 11, 180) +
-        '<rect y="296" width="640" height="64" fill="#15152e"/>' +
-        '<rect x="430" y="140" width="210" height="220" fill="#2a2850"/>' +
-        '<rect x="496" y="206" width="70" height="90" rx="4" fill="#ffcf7a"/>' +
-        '<path d="M496 296 L420 360 L650 360 L566 296 Z" fill="url(#qvBeam)"/>' +
-        lantern(462, 190, 1) +
-        '<g class="qv-walk">' + person(0, 296, 104, 'walking') + '</g></svg>';
-    },
-    /* 2 — The Sovereign: a sun rises over the whole town */
-    2: function () {
-      var rays = '';
-      for (var i = 0; i < 14; i++) rays += '<line x1="0" y1="-96" x2="0" y2="-150" stroke="#ffe0a0" stroke-width="4" stroke-linecap="round" transform="rotate(' + (i * (360 / 14)) + ')"/>';
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvDawn)"/>' + stars(14, 5, 110) +
-        '<g class="qv-sunrise"><g class="qv-spin">' + rays + '</g><circle r="80" fill="#ffd27a"/></g>' +
-        '<rect y="300" width="640" height="60" fill="#1b1836"/>' + skyline(304, '#1b1836') + '</svg>';
-    },
-    /* 3 — The God of mankind: a glowing scroll, light falling on the gathered people */
-    3: function () {
-      var crowd = '';
-      for (var i = 0; i < 12; i++) crowd += person(48 + i * 49, 336, 64, 'idle');
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(60, 23, 200) +
-        '<path d="M290 160 L350 160 L600 340 L40 340 Z" fill="url(#qvBeam)" class="qv-pulse"/>' +
-        '<g transform="translate(320 150)"><circle class="qv-pulse" r="80" fill="url(#qvGlow)"/>' +
-        '<rect x="-44" y="-28" width="88" height="56" rx="4" fill="#f3e2b8"/>' +
-        '<ellipse cx="-44" cy="0" rx="9" ry="28" fill="#d9bf84"/><ellipse cx="44" cy="0" rx="9" ry="28" fill="#d9bf84"/>' +
-        '<g stroke="#a98a4c" stroke-width="2.4" stroke-linecap="round"><line x1="-28" y1="-12" x2="28" y2="-12"/><line x1="-28" y1="0" x2="28" y2="0"/><line x1="-28" y1="12" x2="10" y2="12"/></g></g>' +
-        '<rect y="336" width="640" height="24" fill="#15152e"/>' + crowd + '</svg>';
-    },
-    /* 4 — the retreating whisperer: shadows creep in, the light grows, they retreat */
-    4: function () {
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="#0b0a1c"/>' + stars(30, 41, 200) +
-        '<rect y="312" width="640" height="48" fill="#120f26"/>' +
-        '<g class="qv-flare">' + lantern(320, 246, 3) + '</g>' +
-        wisp(40, 170, 1.3, 'qv-retreat-l', 0) + wisp(60, 270, 1.4, 'qv-retreat-l', 1.2) +
-        wisp(470, 200, 1.3, 'qv-retreat-r', .6) + wisp(450, 296, 1.4, 'qv-retreat-r', 1.8) + '</svg>';
-    },
-    /* 5 — whispers in the breasts: a person's chest holds a steady light */
-    5: function () {
-      var h = 190, y = 336, neck = y - h * 0.4 - h * 0.38, gy = neck + h * 0.38 * 0.25;
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(40, 77, 200) +
-        '<rect y="336" width="640" height="24" fill="#15152e"/>' +
-        person(320, y, h, 'idle') +
-        '<circle class="qv-pulse" cx="320" cy="' + gy + '" r="44" fill="url(#qvGlow)"/><circle cx="320" cy="' + gy + '" r="9" fill="#ffe3a0"/>' +
-        wisp(150, 170, 1.2, 'qv-orbit', 0) + wisp(430, 160, 1.2, 'qv-orbit', 1.4) + wisp(120, 280, 1, 'qv-orbit', .7) + wisp(450, 270, 1, 'qv-orbit', 2.1) + '</svg>';
-    },
-    /* 6 — from among the jinn and mankind: unseen shadows and people, one light between */
-    6: function () {
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(44, 99, 200) +
-        '<rect y="324" width="640" height="36" fill="#15152e"/>' +
-        wisp(20, 190, 1.6, 'qv-drift', 0) + wisp(40, 270, 1.3, 'qv-drift', 1) + wisp(90, 140, 1.1, 'qv-drift', 2) +
-        lantern(320, 270, 2.2) +
-        person(470, 324, 112, 'idle') + person(530, 324, 98, 'idle') + person(590, 324, 108, 'idle') + '</svg>';
-    }
-  };
-
   /* calm opening scene for the Bismillah: a single lantern under the stars */
   function sceneBismillah() {
     return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
@@ -229,64 +100,6 @@
       '<rect y="318" width="640" height="42" fill="#15152e"/>' +
       '<g class="qv-flare">' + lantern(320, 250, 3) + '</g></svg>';
   }
-
-  /* ---------------- Surah 113 — Al-Falaq ---------------- */
-  var SCENES_113 = {
-    /* 1 — Lord of daybreak: the night splits and the first light rises over the town */
-    1: function () {
-      var rays = '';
-      for (var i = 0; i < 14; i++) rays += '<line x1="0" y1="-96" x2="0" y2="-150" stroke="#ffe0a0" stroke-width="4" stroke-linecap="round" transform="rotate(' + (i * (360 / 14)) + ')"/>';
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvDawn)"/>' +
-        '<g class="qv-sunrise"><g class="qv-spin">' + rays + '</g><circle r="80" fill="#ffd27a"/></g>' +
-        '<rect y="300" width="640" height="60" fill="#1b1836"/>' + skyline(304, '#1b1836') +
-        '<rect class="qv-dayfade" width="640" height="360" fill="#0b1030"/>' + '</svg>';
-    },
-    /* 2 — the evil of what He created: unseen shadows around, people gathered in one light */
-    2: function () {
-      var crowd = '';
-      for (var i = 0; i < 5; i++) crowd += person(250 + i * 36, 330, 62, 'idle');
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(44, 31, 200) +
-        '<rect y="330" width="640" height="30" fill="#15152e"/>' +
-        lantern(320, 250, 2.4) +
-        wisp(40, 160, 1.3, 'qv-orbit', 0) + wisp(470, 150, 1.3, 'qv-orbit', 1.2) + wisp(60, 280, 1.1, 'qv-orbit', .6) + wisp(500, 270, 1.1, 'qv-orbit', 1.8) +
-        crowd + '</svg>';
-    },
-    /* 3 — the evil of darkness when it settles: night comes down over the town */
-    3: function () {
-      var lamps = '';
-      [90, 210, 300, 390, 520].forEach(function (x, i) { lamps += '<circle class="qv-lamp" cx="' + x + '" cy="' + (318 + (i % 2) * 6) + '" r="5" fill="#ffd98a" style="animation-delay:' + (2 + i * .5) + 's"/>'; });
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvDawn)"/>' +
-        '<rect y="300" width="640" height="60" fill="#1b1836"/>' + skyline(304, '#1b1836') +
-        '<g class="qv-curtain"><rect width="640" height="360" fill="#070a22" opacity=".9"/>' + stars(60, 8, 220) +
-        '<path d="M540 70 a40 40 0 1 0 30 66 a32 32 0 1 1 -30 -66z" fill="#f1e6bf"/></g>' + lamps + '</svg>';
-    },
-    /* 4 — the blowers in knots: a knotted rope, light settling on it, shadows leaving */
-    4: function () {
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="#0b0a1c"/>' + stars(34, 61, 200) +
-        '<rect y="312" width="640" height="48" fill="#120f26"/>' +
-        '<path d="M250 150 L390 150 L520 330 L120 330 Z" fill="url(#qvBeam)" class="qv-pulse"/>' +
-        '<path d="M50 240 C 120 220, 190 260, 260 240 S 400 220, 470 240 S 560 255, 590 240" fill="none" stroke="#c9a66b" stroke-width="9" stroke-linecap="round"/>' +
-        '<g fill="#a07f45" stroke="#e3c286" stroke-width="3"><circle cx="260" cy="240" r="15"/><circle cx="470" cy="240" r="15"/></g>' +
-        '<g class="qv-flare">' + lantern(320, 120, 1.6) + '</g>' +
-        wisp(70, 190, 1.2, 'qv-retreat-l', 0) + wisp(430, 175, 1.2, 'qv-retreat-r', .8) + wisp(120, 285, 1.1, 'qv-retreat-l', 1.6) + '</svg>';
-    },
-    /* 5 — the envier when he envies: one person's light is guarded from a shadow cast across */
-    5: function () {
-      return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
-        '<rect width="640" height="360" fill="url(#qvNight)"/>' + stars(40, 83, 200) +
-        '<rect y="324" width="640" height="36" fill="#15152e"/>' +
-        '<circle class="qv-pulse" cx="190" cy="245" r="100" fill="none" stroke="#ffd98a" stroke-width="3" opacity=".7"/>' +
-        lantern(120, 290, 1.6) + person(200, 324, 120, 'idle') +
-        person(500, 324, 120, 'idle') +
-        wisp(420, 200, 1.5, 'qv-drift', 0) + wisp(470, 140, 1.2, 'qv-drift', 1.5) + wisp(330, 250, 1.1, 'qv-retreat-r', .5) + '</svg>';
-    }
-  };
-  SURAHS[114].scenes = SCENES;
-  SURAHS[113].scenes = SCENES_113;
 
   /* ---------------- styles (all scoped to .qv-*) ---------------- */
   var CSS = '' +
@@ -326,6 +139,14 @@
     '.qv-dayfade{animation:qvDay 5s ease-out forwards}@keyframes qvDay{from{opacity:.92}to{opacity:0}}' +
     '.qv-curtain{animation:qvCurtain 5s ease-in forwards}@keyframes qvCurtain{from{transform:translateY(-360px)}to{transform:translateY(0)}}' +
     '.qv-lamp{opacity:0;animation:qvLamp 1.2s ease-out forwards}@keyframes qvLamp{to{opacity:1}}' +
+    '.qv-fall{transform-box:fill-box;transform-origin:center;animation:qvFall 4.5s ease-in forwards}@keyframes qvFall{to{transform:translateY(140px) rotate(28deg);opacity:0}}' +
+    '.qv-flame{transform-box:fill-box;transform-origin:50% 100%;animation:qvFlame 1.1s ease-in-out infinite alternate}@keyframes qvFlame{from{transform:scale(.92,.86)}to{transform:scale(1.06,1.14)}}' +
+    '.qv-doorL{animation:qvDoorL 3s ease-out .4s forwards}@keyframes qvDoorL{to{transform:translateX(-70px)}}' +
+    '.qv-doorR{animation:qvDoorR 3s ease-out .4s forwards}@keyframes qvDoorR{to{transform:translateX(70px)}}' +
+    '.qv-inL{animation:qvInL 9s linear infinite}@keyframes qvInL{from{transform:translateX(-50px)}to{transform:translateX(170px)}}' +
+    '.qv-inR{animation:qvInR 9s linear infinite}@keyframes qvInR{from{transform:translateX(50px)}to{transform:translateX(-170px)}}' +
+    '.qv-flow{stroke-dasharray:14 22;animation:qvFlow 2.4s linear infinite}@keyframes qvFlow{to{stroke-dashoffset:-72}}' +
+    '.qv-rise{animation:qvRiseUp 3s ease-in-out infinite}@keyframes qvRiseUp{0%{opacity:0;transform:translateY(0)}50%{opacity:.8}100%{opacity:0;transform:translateY(-60px)}}' +
     '.qv-paused .qv-scene *{animation-play-state:paused!important}' +
     '@media (prefers-reduced-motion:reduce){.qv-frame *{animation:none!important}}';
 
@@ -346,17 +167,19 @@
 
   /* ---------------- player ---------------- */
   /* mount(host, surahNumber, startAyah, onClose) -> { destroy() } ; host is an empty element inside the page */
-  function mount(host, surahNumber, startAyah, onClose) {
-    var S = SURAHS[surahNumber];
+  function mountReady(host, surahNumber, startAyah, onClose) {
+    var S = REG[surahNumber];
     if (!S || !host) return { destroy: function () {} };
     if (current) current.destroy();
     ensureStyle();
 
     var ay = [BISM].concat(S.ayahs);   /* index 0 = Bismillah, index n = ayah n */
     host.classList.add('qv-slot');
+    /* stay pinned flush with the top edge of the scrolling reader (its padding would otherwise leave a gap) */
+    host.style.top = '-' + ((parseFloat(getComputedStyle(host.parentElement).paddingTop) || 0)) + 'px';
     host.innerHTML =
       '<div class="qv-frame" tabindex="-1">' +
-        ay.map(function (a) { return '<div class="qv-scene">' + (a.n === 0 ? sceneBismillah() : (S.scenes && S.scenes[a.n] ? S.scenes[a.n]() : '')) + '</div>'; }).join('') +
+        ay.map(function () { return '<div class="qv-scene"></div>'; }).join('') +
         '<div class="qv-scrim"></div>' +
         '<div class="qv-text"><div class="qv-ar" lang="ar" dir="rtl"></div><div class="qv-en"></div></div>' +
         '<div class="qv-all">' + ay.map(function (a) { return '<div class="l" lang="ar" dir="rtl">' + a.ar + '</div>'; }).join('') + '</div>' +
@@ -368,13 +191,16 @@
         '<div class="qv-segs">' + ay.map(function () { return '<span class="qv-seg"></span>'; }).join('') + '</div>' +
       '</div>';
 
+    /* scenes are drawn when their ayah begins (so one-shot animations such as a sunrise start then),
+       and cleared again once they have faded out */
+    var makers = ay.map(function (a) { return function () { return a.n === 0 ? sceneBismillah() : (S.scenes && S.scenes[a.n] ? S.scenes[a.n]() : ''); }; });
     var frame = host.querySelector('.qv-frame');
     var scenes = host.querySelectorAll('.qv-scene');
     var segs = host.querySelectorAll('.qv-seg');
     var arEl = host.querySelector('.qv-ar'), enEl = host.querySelector('.qv-en'), textEl = host.querySelector('.qv-text');
     var allEl = host.querySelector('.qv-all');
     var toggleBtn = host.querySelector('[data-a="toggle"]');
-    var cache = {}, audio = null, userPaused = false, finished = false, msgEl = null, destroyed = false, swapTimer = null;
+    var cur = -1, cache = {}, audio = null, userPaused = false, finished = false, msgEl = null, destroyed = false, swapTimer = null;
 
     function getAudio(i) {
       if (!cache[i]) { var a = new Audio(AUDIO(ay[i].g)); a.preload = 'auto'; a.__qv = true; cache[i] = a; }
@@ -392,6 +218,13 @@
     }
     function show(i) {
       allEl.classList.remove('on');
+      if (scenes[i].getAttribute('data-live') !== '1' || cur === i) { scenes[i].innerHTML = makers[i](); scenes[i].setAttribute('data-live', '1'); }
+      (function (keep) {
+        setTimeout(function () {
+          for (var q = 0; q < scenes.length; q++) if (q !== cur && !destroyed) { scenes[q].innerHTML = ''; scenes[q].setAttribute('data-live', '0'); }
+        }, 1200);
+      })(i);
+      cur = i;
       for (var k = 0; k < ay.length; k++) {
         scenes[k].classList.toggle('on', k === i);
         segs[k].className = 'qv-seg' + (k === i ? ' on' : (k < i ? ' done' : ''));
@@ -447,7 +280,7 @@
       Object.keys(cache).forEach(function (k) { cache[k].onended = null; cache[k].onerror = null; cache[k].src = ''; });
       if (document.fullscreenElement === frame) document.exitFullscreen();
       host.removeEventListener('click', onClick);
-      host.classList.remove('qv-slot'); host.innerHTML = '';
+      host.classList.remove('qv-slot'); host.style.top = ''; host.innerHTML = '';
       if (current === handle) current = null;
     }
     function onClick(e) {
@@ -465,5 +298,27 @@
     return handle;
   }
 
-  window.QMVisual = { mount: mount, supports: function (n) { return !!SURAHS[n]; } };
+  /* public: loads the surah's own file on first use, then plays */
+  function mount(host, surahNumber, startAyah, onClose) {
+    if (!host) return { destroy: function () {} };
+    if (REG[surahNumber]) return mountReady(host, surahNumber, startAyah, onClose);
+    var dead = false, real = null;
+    host.classList.add('qv-slot');
+    loadSurah(surahNumber, function (ok) {
+      if (dead) return;
+      if (!ok) { ensureStyle(); host.innerHTML = '<div class="qv-frame"><div class="qv-msg" style="bottom:40%">Could not load this Visual. Check your connection and try again.</div></div>'; return; }
+      real = mountReady(host, surahNumber, startAyah, onClose);
+    });
+    return { destroy: function () { dead = true; if (real) real.destroy(); else { host.classList.remove('qv-slot'); host.innerHTML = ''; } }, pauseForOther: function () {} };
+  }
+
+  /* drawing kit shared by the surah files */
+  var kit = {
+    stars: stars, person: person, wisp: wisp, lantern: lantern, skyline: skyline, DEFS: DEFS,
+    NIGHT: '<rect width="640" height="360" fill="url(#qvNight)"/>',
+    DAWN: '<rect width="640" height="360" fill="url(#qvDawn)"/>',
+    svg: function (inner) { return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS + inner + '</svg>'; }
+  };
+
+  window.QMVisual = { mount: mount, register: register, kit: kit, supports: function (n) { return AVAILABLE.indexOf(n) >= 0; } };
 })();
