@@ -365,6 +365,7 @@
     '.gallop .qv-legA{animation:qvLegA .3s ease-in-out infinite}.gallop .qv-legB{animation:qvLegB .3s ease-in-out infinite}' +
     '.qv-shake{animation:qvShake .18s linear infinite}@keyframes qvShake{25%{transform:translate(2px,-2px)}75%{transform:translate(-2px,2px)}}' +
     '.qv-rot{transform-origin:var(--ox,0px) var(--oy,0px);animation:qvRot var(--dur,3s) ease-in-out var(--delay,0s) both}@keyframes qvRot{from{transform:rotate(var(--a0,0deg))}to{transform:rotate(var(--a1,0deg))}}' +
+    '@keyframes qvRip{from{transform:scale(.3);opacity:.9}to{transform:scale(3.4);opacity:0}}' +
     '.qv-paused .qv-scene *{animation-play-state:paused!important}' +
     '@media (prefers-reduced-motion:reduce){.qv-frame *{animation:none!important}}';
 
