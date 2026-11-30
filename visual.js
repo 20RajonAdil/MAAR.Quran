@@ -114,6 +114,8 @@
   function scl(inner, s0, s1, dur, delay, origin) {
     return '<g class="qv-scl" style="--s0:' + s0 + ';--s1:' + s1 + ';--dur:' + dur + 's;--delay:' + (delay || 0) + 's;--o:' + (origin || '50% 100%') + '">' + inner + '</g>';
   }
+  /* rot: rotate a group from a0 to a1 degrees about (ox,oy) */
+  function rot(inner, a0, a1, ox, oy, dur, delay) { return '<g class="qv-rot" style="--a0:' + a0 + 'deg;--a1:' + a1 + 'deg;--ox:' + ox + 'px;--oy:' + oy + 'px;--dur:' + dur + 's;--delay:' + (delay || 0) + 's">' + inner + '</g>'; }
   function at(x, y, inner, s) { return '<g transform="translate(' + x + ' ' + y + ')' + (s ? ' scale(' + s + ')' : '') + '">' + inner + '</g>'; }
   /* created things only (a sun/moon in an ayah about the sun/moon). Never used for Allah. */
   function sunDisc(x, y, r) { return at(x, y, '<circle r="' + (r * 1.9) + '" fill="url(#qvGlow)" opacity=".6"/><circle r="' + r + '" fill="#ffd27a"/>'); }
@@ -362,6 +364,7 @@
     '.qv-flap{transform-box:fill-box;transform-origin:50% 100%;animation:qvFlap .45s ease-in-out infinite alternate}@keyframes qvFlap{from{transform:scaleY(1)}to{transform:scaleY(-.6)}}' +
     '.gallop .qv-legA{animation:qvLegA .3s ease-in-out infinite}.gallop .qv-legB{animation:qvLegB .3s ease-in-out infinite}' +
     '.qv-shake{animation:qvShake .18s linear infinite}@keyframes qvShake{25%{transform:translate(2px,-2px)}75%{transform:translate(-2px,2px)}}' +
+    '.qv-rot{transform-origin:var(--ox,0px) var(--oy,0px);animation:qvRot var(--dur,3s) ease-in-out var(--delay,0s) both}@keyframes qvRot{from{transform:rotate(var(--a0,0deg))}to{transform:rotate(var(--a1,0deg))}}' +
     '.qv-paused .qv-scene *{animation-play-state:paused!important}' +
     '@media (prefers-reduced-motion:reduce){.qv-frame *{animation:none!important}}';
 
@@ -543,7 +546,7 @@
 
   /* drawing kit shared by the surah files */
   var kit = {
-    allah: allah, mv: mv, fadeRect: fadeRect, scl: scl, at: at, sunDisc: sunDisc, moonDisc: moonDisc, cloud: cloud, bird: bird, flock: flock, camel: camel, horse: horse, elephant: elephant, ship: ship, nameplates: nameplates, detectNames: detectNames, flameShape: flameShape, tree: tree, elephant: elephant, G: G, THEMES: THEMES, stars: stars, person: person, wisp: wisp, lantern: lantern, skyline: skyline, DEFS: DEFS,
+    allah: allah, rot: rot, mv: mv, fadeRect: fadeRect, scl: scl, at: at, sunDisc: sunDisc, moonDisc: moonDisc, cloud: cloud, bird: bird, flock: flock, camel: camel, horse: horse, elephant: elephant, ship: ship, nameplates: nameplates, detectNames: detectNames, flameShape: flameShape, tree: tree, elephant: elephant, G: G, THEMES: THEMES, stars: stars, person: person, wisp: wisp, lantern: lantern, skyline: skyline, DEFS: DEFS,
     NIGHT: '<rect width="640" height="360" fill="url(#qvNight)"/>',
     DAWN: '<rect width="640" height="360" fill="url(#qvDawn)"/>',
     svg: function (inner) { return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS + inner + '</svg>'; }
