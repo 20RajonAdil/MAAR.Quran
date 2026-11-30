@@ -28,7 +28,7 @@
      QMVisual.register(number, {nameEn, ayahs, scenes}). A surah is loaded only when its Visual
      is opened, and one surah can never break another. To add a surah: create its file and add its
      number to AVAILABLE. */
-  var VER = 6;
+  var VER = 7;
   var AVAILABLE = [108, 109, 110, 111, 112, 113, 114];
   var REG = {};
   function register(n, def) { REG[n] = def; }
@@ -99,6 +99,99 @@
     return s;
   }
 
+
+  /* ---------------- theme library: reusable backgrounds for surahs that use `themes` ---------------- */
+  var NIGHT_R = '<rect width="640" height="360" fill="url(#qvNight)"/>';
+  function G(y, c) { return '<rect y="' + y + '" width="640" height="' + (360 - y) + '" fill="' + (c || '#15152e') + '"/>'; }
+  function flameShape(x, sc, d) {
+    return '<g transform="translate(' + x + ' 338) scale(' + sc + ')"><g class="qv-flame" style="animation-delay:' + d + 's"><path d="M0 0 C -34 -44 -12 -78 0 -122 C 12 -78 34 -44 0 0Z" fill="#ff7a1a"/><path d="M0 0 C -16 -24 -6 -44 0 -66 C 6 -44 16 -24 0 0Z" fill="#ffd46a"/></g></g>';
+  }
+  function tree(x, y, h, c) {
+    return '<rect x="' + (x - 4) + '" y="' + (y - h * .45) + '" width="8" height="' + (h * .45) + '" fill="#4a3a26"/><circle cx="' + x + '" cy="' + (y - h * .6) + '" r="' + (h * .34) + '" fill="' + (c || '#2f7d5b') + '"/><circle cx="' + (x - h * .2) + '" cy="' + (y - h * .46) + '" r="' + (h * .22) + '" fill="' + (c || '#2f7d5b') + '"/><circle cx="' + (x + h * .2) + '" cy="' + (y - h * .46) + '" r="' + (h * .22) + '" fill="' + (c || '#2f7d5b') + '"/>';
+  }
+  var THEMES = {
+    night: function (s) { return NIGHT_R + stars(60, s, 210) + G(330); },
+    dawn: function (s) { return '<rect width="640" height="360" fill="url(#qvDawn)"/>' + G(300, '#1b1836') + skyline(304, '#1b1836'); },
+    dusk: function (s) { return '<rect width="640" height="360" fill="#2a1f45"/>' + stars(30, s, 150) + G(310, '#17122e') + skyline(314, '#201a3d'); },
+    town: function (s) {
+      var w = '';
+      for (var i = 0; i < 26; i++) { var r = (s * 31 + i * 97) % 233; w += '<rect x="' + (14 + (i * 25) % 610) + '" y="' + (286 + (r % 3) * 9) + '" width="5" height="7" fill="#ffd98a" opacity=".85"/>'; }
+      return NIGHT_R + stars(40, s, 190) + G(310, '#120f26') + skyline(318, '#1b1836') + w;
+    },
+    desert: function (s) {
+      return '<rect width="640" height="360" fill="url(#qvDawn)"/><path d="M0 318 Q 140 262 300 306 T 640 290 V360 H0Z" fill="#6a4a42"/><path d="M0 340 Q 200 300 400 334 T 640 326 V360 H0Z" fill="#3a2a3a"/>';
+    },
+    sea: function (s) {
+      return NIGHT_R + stars(36, s, 160) +
+        '<g class="qv-wave"><path d="M-80 300 q40 -22 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V360 H-80Z" fill="#244a8a"/></g>' +
+        '<g class="qv-wave" style="animation-duration:5s"><path d="M-80 326 q40 -18 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V360 H-80Z" fill="#1a3568"/></g>';
+    },
+    rain: function (s) {
+      var d = '';
+      for (var i = 0; i < 26; i++) d += '<line class="qv-drop" x1="' + (30 + i * 24) + '" y1="190" x2="' + (24 + i * 24) + '" y2="214" stroke="#9cc9ff" stroke-width="2.4" stroke-linecap="round" style="animation-delay:' + ((i * .23) % 1.6).toFixed(2) + 's"/>';
+      return '<rect width="640" height="360" fill="#1c2540"/>' + '<g fill="#5a6890"><ellipse cx="200" cy="165" rx="110" ry="34"/><ellipse cx="330" cy="150" rx="130" ry="42"/><ellipse cx="460" cy="168" rx="105" ry="32"/></g>' + d + G(322, '#243a2a') +
+        '<g stroke="#4fae6a" stroke-width="4" stroke-linecap="round">' + [90, 180, 270, 360, 450, 540].map(function (x) { return '<line class="qv-grow" x1="' + x + '" y1="326" x2="' + x + '" y2="304"/>'; }).join('') + '</g>';
+    },
+    mountain: function (s) {
+      return NIGHT_R + stars(50, s, 170) + '<path d="M-20 340 L130 190 L250 300 L360 170 L500 310 L580 230 L680 340Z" fill="#232648"/><path d="M130 190 L160 226 L110 226Z M360 170 L394 214 L330 214Z" fill="#cfd6f5" opacity=".8"/>' + G(334, '#15152e');
+    },
+    garden: function (s) {
+      var t = '';
+      for (var i = 0; i < 7; i++) t += tree(50 + i * 90, 326, 80 + (i % 3) * 14, i % 2 ? '#2f7d5b' : '#3a8f66');
+      return '<rect width="640" height="360" fill="#0f2a33"/>' + stars(26, s, 120) + G(326, '#14382c') + t +
+        '<path d="M0 346 C 160 330, 300 354, 460 338 S 600 332, 660 340" fill="none" stroke="#7fc8ff" stroke-width="7" stroke-linecap="round" class="qv-flow"/>';
+    },
+    fire: function (s) {
+      return '<rect width="640" height="360" fill="#1a0a12"/>' + G(330, '#2a1018') + flameShape(110, 1, 0) + flameShape(200, 1.5, .3) + flameShape(320, 1.9, .1) + flameShape(440, 1.5, .5) + flameShape(530, 1.1, .2);
+    },
+    crowd: function (s) {
+      var c = '';
+      for (var i = 0; i < 12; i++) c += person(48 + i * 49, 336, 62 + (i % 3) * 6, 'idle');
+      return NIGHT_R + stars(40, s, 190) + G(336) + c;
+    },
+    scroll: function (s) {
+      return NIGHT_R + stars(50, s, 190) + G(334) +
+        '<g transform="translate(320 232)"><rect x="-70" y="-44" width="140" height="88" rx="5" fill="#f3e2b8"/><ellipse cx="-70" cy="0" rx="12" ry="44" fill="#d9bf84"/><ellipse cx="70" cy="0" rx="12" ry="44" fill="#d9bf84"/>' +
+        '<g stroke="#a98a4c" stroke-width="3" stroke-linecap="round"><line x1="-44" y1="-22" x2="44" y2="-22"/><line x1="-44" y1="-6" x2="44" y2="-6"/><line x1="-44" y1="10" x2="44" y2="10"/><line x1="-44" y1="26" x2="10" y2="26"/></g></g>';
+    },
+    quake: function (s) {
+      var rocks = '';
+      for (var i = 0; i < 7; i++) rocks += '<g class="qv-fall" style="animation-delay:' + (i * .6) + 's"><path d="M' + (80 + i * 80) + ' 200 l16 -10 l14 12 l-6 18 l-22 2z" fill="#6a5f7a"/></g>';
+      return '<rect width="640" height="360" fill="#2a1f45"/>' + stars(26, s, 150) + G(300, '#201a36') + '<path d="M0 304 L120 322 L200 306 L330 338 L430 310 L560 336 L640 316" fill="none" stroke="#0a0818" stroke-width="5"/><path d="M320 300 L300 330 L340 360" fill="none" stroke="#0a0818" stroke-width="6"/>' + rocks;
+    },
+    sky: function (s) {
+      return NIGHT_R + stars(110, s, 260) + '<path d="M90 120 a30 30 0 1 0 22 50 a24 24 0 1 1 -22 -50z" fill="#f1e6bf"/><circle cx="520" cy="190" r="9" fill="#9cc9ff"/><circle cx="440" cy="250" r="6" fill="#ffb08a"/><circle cx="250" cy="270" r="7" fill="#d6c2ff"/>' + G(336);
+    },
+    scales: function (s) {
+      return NIGHT_R + stars(40, s, 150) + G(334) + '<rect x="314" y="190" width="12" height="144" fill="#b9985a"/><rect x="270" y="326" width="100" height="8" rx="3" fill="#b9985a"/>' +
+        '<g class="qv-tilt"><rect x="170" y="186" width="300" height="8" rx="4" fill="#d4b26a"/>' +
+        '<line x1="180" y1="190" x2="150" y2="258" stroke="#d4b26a" stroke-width="2"/><line x1="180" y1="190" x2="210" y2="258" stroke="#d4b26a" stroke-width="2"/><path d="M140 258 H220 q-6 26 -40 26 q-34 0 -40 -26z" fill="#c9a24c"/>' +
+        '<line x1="460" y1="190" x2="430" y2="258" stroke="#d4b26a" stroke-width="2"/><line x1="460" y1="190" x2="490" y2="258" stroke="#d4b26a" stroke-width="2"/><path d="M420 258 H500 q-6 26 -40 26 q-34 0 -40 -26z" fill="#c9a24c"/></g>';
+    },
+    path: function (s) {
+      return NIGHT_R + stars(46, s, 180) + G(318) + '<path d="M300 360 L196 222 L218 222 L336 360Z" fill="#2a2850"/><path d="M344 360 L430 222 L452 222 L384 360Z" fill="#2a2850"/><circle cx="190" cy="205" r="18" fill="none" stroke="#6a67a8" stroke-width="4"/><circle cx="450" cy="205" r="18" fill="none" stroke="#9aa0e8" stroke-width="4"/>';
+    },
+    wealth: function (s) {
+      var c = '';
+      for (var i = 0; i < 16; i++) { var x = 120 + ((i * 53 + s * 7) % 400), y = 292 + ((i * 29) % 36); c += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="#ffd27a" stroke="#c99a2e" stroke-width="3"/>'; }
+      return '<rect width="640" height="360" fill="#241a3a"/>' + stars(24, s, 150) + G(320, '#3a2d3f') + c;
+    },
+    plants: function (s) {
+      var g = '';
+      for (var i = 0; i < 12; i++) g += '<g class="qv-grow" style="animation-delay:' + ((i % 5) * .5) + 's"><line x1="' + (50 + i * 48) + '" y1="330" x2="' + (50 + i * 48) + '" y2="' + (290 - (i % 4) * 10) + '" stroke="#4fae6a" stroke-width="5" stroke-linecap="round"/><ellipse cx="' + (58 + i * 48) + '" cy="' + (296 - (i % 4) * 10) + '" rx="10" ry="5" fill="#6ccf8a"/></g>';
+      return '<rect width="640" height="360" fill="url(#qvDawn)"/>' + G(330, '#24342a') + g;
+    },
+    wind: function (s) {
+      return NIGHT_R + stars(30, s, 160) + G(334) + wisp(40, 200, 1.6, 'qv-drift', 0) + wisp(300, 240, 1.8, 'qv-drift', 1) + wisp(160, 290, 1.3, 'qv-drift', 2) + wisp(420, 190, 1.5, 'qv-drift', .6);
+    }
+  };
+  /* spec = "theme" or "theme+a". "+a" = the ayah names/describes Allah: the word ٱللَّه is drawn over the background (nothing else stands for Him) */
+  function themeScene(spec, n) {
+    var parts = String(spec || 'night').split('+'), th = THEMES[parts[0]] || THEMES.night, withAllah = parts[1] === 'a';
+    return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS + th(n * 7 + 3) +
+      (withAllah ? '<ellipse cx="320" cy="238" rx="160" ry="74" fill="#05061a" opacity=".45"/>' + allah(320, 238, 112) : '') + '</svg>';
+  }
+
   /* calm opening scene for the Bismillah: a single lantern under the stars */
   function sceneBismillah() {
     return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">' + DEFS +
@@ -153,6 +246,12 @@
     '.qv-inR{animation:qvInR 9s linear infinite}@keyframes qvInR{from{transform:translateX(50px)}to{transform:translateX(-170px)}}' +
     '.qv-flow{stroke-dasharray:14 22;animation:qvFlow 2.4s linear infinite}@keyframes qvFlow{to{stroke-dashoffset:-72}}' +
     '.qv-rise{animation:qvRiseUp 3s ease-in-out infinite}@keyframes qvRiseUp{0%{opacity:0;transform:translateY(0)}50%{opacity:.8}100%{opacity:0;transform:translateY(-60px)}}' +
+    '.qv-wave{animation:qvWave 7s linear infinite}@keyframes qvWave{to{transform:translateX(80px)}}' +
+    '.qv-drop{animation:qvDrop 1.1s linear infinite}@keyframes qvDrop{from{transform:translateY(-20px);opacity:0}30%{opacity:1}to{transform:translateY(120px);opacity:0}}' +
+    '.qv-grow{transform-box:fill-box;transform-origin:50% 100%;animation:qvGrow 3.5s ease-out both}@keyframes qvGrow{from{transform:scaleY(.1)}to{transform:scaleY(1)}}' +
+    '.qv-tilt{transform-origin:320px 190px;animation:qvTilt 4s ease-in-out infinite alternate}@keyframes qvTilt{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}' +
+    '.qv-ar.md{font-size:clamp(15px,4.8cqw,50px)}.qv-ar.sm{font-size:clamp(12px,3.5cqw,38px);line-height:1.45}.qv-ar.xs{font-size:clamp(10px,2.5cqw,28px);line-height:1.4}' +
+    '.qv-frame.long .qv-scrim{height:100%;background:rgba(5,6,20,.74)}.qv-frame.long .qv-text{top:3cqh;left:3cqw;right:3cqw}.qv-frame.xl .qv-en{display:none}' +
     '.qv-paused .qv-scene *{animation-play-state:paused!important}' +
     '@media (prefers-reduced-motion:reduce){.qv-frame *{animation:none!important}}';
 
@@ -179,7 +278,7 @@
     if (current) current.destroy();
     ensureStyle();
 
-    var ay = [BISM].concat(S.ayahs);   /* index 0 = Bismillah, index n = ayah n */
+    var ay = (S.noBism ? [] : [BISM]).concat(S.ayahs);   /* with the Bismillah: index 0 = Bismillah, index n = ayah n (Al-Fatihah and At-Tawbah have none) */
     host.classList.add('qv-slot');
     /* stay pinned flush with the top edge of the scrolling reader (its padding would otherwise leave a gap) */
     host.style.top = '-' + ((parseFloat(getComputedStyle(host.parentElement).paddingTop) || 0)) + 'px';
@@ -199,7 +298,7 @@
 
     /* scenes are drawn when their ayah begins (so one-shot animations such as a sunrise start then),
        and cleared again once they have faded out */
-    var makers = ay.map(function (a) { return function () { return a.n === 0 ? sceneBismillah() : (S.scenes && S.scenes[a.n] ? S.scenes[a.n]() : ''); }; });
+    var makers = ay.map(function (a) { return function () { return a.n === 0 ? sceneBismillah() : (S.scenes && S.scenes[a.n] ? S.scenes[a.n]() : (S.themes ? themeScene(S.themes[a.n - 1], a.n) : '')); }; });
     var frame = host.querySelector('.qv-frame');
     var scenes = host.querySelectorAll('.qv-scene');
     var segs = host.querySelectorAll('.qv-seg');
@@ -239,6 +338,9 @@
       textEl.classList.add('out');
       clearTimeout(swapTimer);
       swapTimer = setTimeout(function () {
+        var L = ay[i].ar.length;
+        arEl.className = 'qv-ar ' + (L > 420 ? 'xs' : L > 210 ? 'sm' : L > 100 ? 'md' : '');
+        frame.classList.toggle('long', L > 100); frame.classList.toggle('xl', L > 420);
         arEl.innerHTML = ay[i].ar; enEl.textContent = ay[i].en;
         textEl.classList.remove('out');
       }, 220);
@@ -262,8 +364,7 @@
     function finish() {
       finished = true;
       for (var k = 0; k < ay.length; k++) segs[k].className = 'qv-seg done';
-      allEl.classList.add('on');          /* the whole surah, every ayah, once the recitation is complete */
-      textEl.classList.add('out');
+      if (ay.length <= 13) { allEl.classList.add('on'); textEl.classList.add('out'); }   /* short surahs: the whole surah once complete; long ones rest on the last ayah */
       syncToggle();
     }
     function toggle() {
@@ -300,7 +401,7 @@
     var handle = { destroy: destroy, pauseForOther: function () { if (!userPaused && !finished) { userPaused = true; if (audio) audio.pause(); syncToggle(); } } };
     current = handle;
     /* from the Visual button on ayah N: start at ayah N (no Bismillah); otherwise begin with the Bismillah */
-    playIdx(startAyah > 1 ? Math.min(startAyah, ay.length - 1) : 0);
+    playIdx(startAyah > 1 ? Math.min(S.noBism ? startAyah - 1 : startAyah, ay.length - 1) : 0);
     return handle;
   }
 
