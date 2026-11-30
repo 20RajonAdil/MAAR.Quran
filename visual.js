@@ -29,7 +29,7 @@
      is opened, and one surah can never break another. To add a surah: create its file and add its
      number to AVAILABLE. */
   var VER = 7;
-  var AVAILABLE = [102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114];
+  var AVAILABLE = [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114];
   var REG = {};
   function register(n, def) { REG[n] = def; }
   function loadSurah(n, cb) {
