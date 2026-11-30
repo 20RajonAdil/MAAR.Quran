@@ -1,0 +1,8 @@
+/* Surah 93 — Ad-Duha (its own Visual; independent of every other surah). Scenes are themed automatically from the translation by tools/build-visual.py */
+(function () {
+  window.QMVisual.register(93, {
+    nameEn: "Ad-Duha",
+    ayahs: [{"n":1,"g":6080,"ar":"وَٱلضُّحَىٰ","en":"By the morning brightness"},{"n":2,"g":6081,"ar":"وَٱلَّيۡلِ إِذَا سَجَىٰ","en":"And [by] the night when it covers with darkness"},{"n":3,"g":6082,"ar":"مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ","en":"Your Lord has not taken leave of you, [O Muhammad], nor has He detested [you]"},{"n":4,"g":6083,"ar":"وَلَلۡأٓخِرَةُ خَيۡرࣱ لَّكَ مِنَ ٱلۡأُولَىٰ","en":"And the Hereafter is better for you than the first [life]"},{"n":5,"g":6084,"ar":"وَلَسَوۡفَ يُعۡطِيكَ رَبُّكَ فَتَرۡضَىٰٓ","en":"And your Lord is going to give you, and you will be satisfied"},{"n":6,"g":6085,"ar":"أَلَمۡ يَجِدۡكَ يَتِيمࣰ ا فَـَٔاوَىٰ","en":"Did He not find you an orphan and give [you] refuge"},{"n":7,"g":6086,"ar":"وَوَجَدَكَ ضَآلࣰّ ا فَهَدَىٰ","en":"And He found you lost and guided [you]"},{"n":8,"g":6087,"ar":"وَوَجَدَكَ عَآئِلࣰ ا فَأَغۡنَىٰ","en":"And He found you poor and made [you] self-sufficient"},{"n":9,"g":6088,"ar":"فَأَمَّا ٱلۡيَتِيمَ فَلَا تَقۡهَرۡ","en":"So as for the orphan, do not oppress [him]"},{"n":10,"g":6089,"ar":"وَأَمَّا ٱلسَّآئِلَ فَلَا تَنۡهَرۡ","en":"And as for the petitioner, do not repel [him]"},{"n":11,"g":6090,"ar":"وَأَمَّا بِنِعۡمَةِ رَبِّكَ فَحَدِّثۡ","en":"But as for the favor of your Lord, report [it]"}],
+    themes: ["dawn", "night", "desert+a", "sky", "dusk+a", "wealth", "path", "wealth", "wealth", "town", "desert+a"]
+  });
+})();
