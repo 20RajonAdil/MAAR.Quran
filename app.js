@@ -5063,6 +5063,40 @@ const LEARN_LEVELS = [
       { q: 'What does Allah love us to do when we feel angry?', options: ['Shout and hit', 'Control our anger and forgive', 'Break things', 'Stay angry forever'], answer: 1, why: 'Allah loves those who hold in their anger and forgive people (Qur’an 3:134).' },
     ],
   },
+  {
+    title: 'Prophet Nuh and the Ark',
+    ar: 'نوح عليه السلام',
+    intro: 'Prophet Nuh called his people to Allah for hundreds of years, then built a great ship before the flood.',
+    questions: [
+      { q: 'What did Prophet Nuh call his people to do?', options: ['Build a city', 'Worship Allah alone', 'Become rich', 'Go to war'], answer: 1, why: 'Nuh said, “O my people, worship Allah — you have no god other than Him” (Qur’an 7:59).' },
+      { q: 'For how long did Nuh live among his people calling them to Allah?', options: ['10 years', '100 years', '950 years', '5 years'], answer: 2, why: 'Nuh stayed among them a thousand years less fifty — 950 years (Qur’an 29:14).' },
+      { q: 'How did most of his people treat him?', options: ['They listened to him', 'They made fun of him', 'They made him king', 'They helped him'], answer: 1, why: 'Every time the leaders passed by, they mocked him (Qur’an 11:38).' },
+      { q: 'Who told Nuh to build the ship?', options: ['His friends', 'His son', 'Allah', 'The king'], answer: 2, why: 'Allah told Nuh to build the ship under His eyes and His guidance (Qur’an 11:37).' },
+      { q: 'What animals did Nuh take on the ship?', options: ['Only cats', 'A pair of every kind', 'None', 'Only birds'], answer: 1, why: 'Allah told him to take a pair, male and female, of every kind (Qur’an 11:40).' },
+      { q: 'Who else got on the ship?', options: ['Only the rich', 'The believers', 'Everyone in the world', 'No one'], answer: 1, why: 'The believers got on with him — but only a few had believed (Qur’an 11:40).' },
+      { q: 'Which member of Nuh’s family refused to get on the ship?', options: ['His son', 'His father', 'His brother', 'His uncle'], answer: 0, why: 'His son refused and said he would climb a mountain, but the waves came between them (Qur’an 11:42–43).' },
+      { q: 'Where did the flood water come from?', options: ['Only a river', 'Pouring from the sky and gushing from the earth', 'A broken pipe', 'Melting snow'], answer: 1, why: 'Allah opened the gates of the sky and made springs burst from the earth (Qur’an 54:11–12).' },
+      { q: 'Where did the ship come to rest after the flood?', options: ['Mount Judi', 'Mount Uhud', 'The moon', 'An island'], answer: 0, why: 'The ship came to rest on Mount Judi (Qur’an 11:44).' },
+      { q: 'Nuh told his people that if they asked Allah for forgiveness, Allah would send them…', options: ['Nothing', 'Rain and blessings', 'More problems', 'A storm'], answer: 1, why: 'Ask your Lord for forgiveness — He will send rain and give you wealth and children (Qur’an 71:10–12).' },
+    ],
+  },
+  {
+    title: 'Hud and Salih',
+    ar: 'هود وصالح',
+    intro: 'Two prophets sent to two strong nations — the people of ‘Ad and the people of Thamud — and the she-camel miracle.',
+    questions: [
+      { q: 'Prophet Hud was sent to which people?', options: ['Thamud', '‘Ad', 'Quraysh', 'The Romans'], answer: 1, why: 'Allah sent Hud to his people, ‘Ad (Qur’an 7:65).' },
+      { q: 'What were the people of ‘Ad famous for?', options: ['Being very strong with tall buildings', 'Living under the sea', 'Being tiny', 'Having no homes'], answer: 0, why: 'They were very strong, with a city of lofty pillars, Iram (Qur’an 89:6–8).' },
+      { q: 'How did Allah punish ‘Ad for rejecting Hud?', options: ['A flood', 'A freezing, roaring wind for 7 nights and 8 days', 'Darkness', 'A big fire'], answer: 1, why: 'A furious, freezing wind for seven nights and eight days (Qur’an 69:6–7).' },
+      { q: 'Who was saved from the wind?', options: ['No one', 'Hud and the believers', 'Only the strong', 'Only the rich'], answer: 1, why: 'Allah saved Hud and those who believed with him by His mercy (Qur’an 11:58).' },
+      { q: 'Prophet Salih was sent to which people?', options: ['Thamud', '‘Ad', 'Egypt', 'Madyan'], answer: 0, why: 'Allah sent Salih to his people, Thamud (Qur’an 7:73).' },
+      { q: 'The people of Thamud carved their homes out of…', options: ['Ice', 'Mountains of rock', 'Trees', 'Sand'], answer: 1, why: 'They carved houses out of the mountains (Qur’an 7:74).' },
+      { q: 'What miracle did Allah give Prophet Salih?', options: ['A talking bird', 'A special she-camel', 'A flying carpet', 'A golden tree'], answer: 1, why: 'Allah’s she-camel was a sign for them (Qur’an 7:73).' },
+      { q: 'What did Salih tell them to do with the she-camel?', options: ['Sell her', 'Ride her far away', 'Let her eat freely and not harm her', 'Hide her'], answer: 2, why: 'Leave her to eat on Allah’s earth and do not touch her with harm (Qur’an 7:73).' },
+      { q: 'What did the wicked people of Thamud do?', options: ['Looked after the camel', 'Killed the she-camel', 'Gave her water', 'Built her a house'], answer: 1, why: 'They killed the she-camel and disobeyed their Lord (Qur’an 7:77).' },
+      { q: 'How were Thamud punished?', options: ['A mighty blast and earthquake', 'A snowstorm', 'A drought only', 'They were not punished'], answer: 0, why: 'A mighty blast and earthquake seized them (Qur’an 7:78, 11:67).' },
+    ],
+  },
 ];
 
 function LearnSection(){
