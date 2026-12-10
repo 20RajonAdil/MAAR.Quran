@@ -870,6 +870,9 @@ function useGeo(){
 --------------------------------------------------------------- */
 const ICONS = {
   home: 'M4 11.5 12 5l8 6.5M6 10v9h5v-5h2v5h5v-9',
+  star: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L12 3.5Z',
+  lock: 'M6.5 10.5h11v10h-11v-10ZM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5',
+  heart: 'M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z',
   book: 'M4 5.5c2.5-1.2 5-1.2 8 0v13c-3-1.2-5.5-1.2-8 0v-13ZM20 5.5c-2.5-1.2-5-1.2-8 0v13c3-1.2 5.5-1.2 8 0v-13Z',
   sun: 'M12 4.5v-2M12 21.5v-2M4.5 12h-2M21.5 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',
   compass: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm3.2-12.2-2 5-5 2 2-5 5-2Z',
@@ -922,6 +925,7 @@ const NAV_ITEMS = [
   { id:'videos', label:'Videos', icon:'play' },
   { id:'qibla', label:'Qibla', icon:'compass' },
   { id:'seerah', label:'Seerah', icon:'book' },
+  { id:'learn', label:'Learn', icon:'star' },
   { id:'daily', label:'Daily', icon:'sun' },
   { id:'offline', label:'Offline', icon:'download' },
   { id:'about', label:'About', icon:'info' },
@@ -1809,6 +1813,7 @@ function QuickLinks({ setTab }){
     { id:'hadith', title:'Hadith', sub:'Six major collections, in nine languages', icon:'search' },
     { id:'qibla', title:'Qibla finder', sub:'A live map pointed at the Kaaba', icon:'compass' },
     { id:'seerah', title:'Seerah', sub:'The life of Prophet Muhammad ﷺ, in 11 parts', icon:'book' },
+    { id:'learn', title:'Learn Islam', sub:'A quiz game for kids, level by level', icon:'star' },
     { id:'daily', title:'Daily goals', sub:'Tasks, a Qur\'an khatam planner and duas', icon:'sun' },
   ];
   return html`
@@ -4996,6 +5001,166 @@ function SeerahSection(){
   `;
 }
 
+/* ---------------------------------------------------------------
+   12d. LEARN — a level-by-level Islamic quiz game for kids.
+   Each level is an entry in LEARN_LEVELS. Add the next level by
+   appending { title, ar, intro, questions:[{q, options, answer, why}] }.
+   `answer` is the index of the correct option. The path shows
+   LEARN_TOTAL levels; any level without content shows as coming soon.
+--------------------------------------------------------------- */
+const LEARN_TOTAL = 100;
+const LEARN_KEY = 'learn_progress_v1';
+const LEARN_HEARTS = 3;
+const LEARN_LEVELS = [
+  {
+    title: 'Allah, the Creator',
+    ar: 'الخالق',
+    intro: 'How everything began: Allah created the heavens, the earth, the angels and the first people.',
+    questions: [
+      { q: 'Who created the heavens and the earth?', options: ['The angels', 'Allah', 'The sun', 'They made themselves'], answer: 1, why: 'Allah alone created the heavens and the earth (Qur’an 6:1).' },
+      { q: 'In how many days did Allah create the heavens and the earth?', options: ['One', 'Three', 'Six', 'Ten'], answer: 2, why: 'Allah created them in six days (Qur’an 7:54).' },
+      { q: 'When Allah wants something to happen, what does He say?', options: ['“Be!” and it is', '“Wait”', '“Maybe”', 'Nothing at all'], answer: 0, why: 'Allah says “Kun” (Be!) and it is (Qur’an 36:82).' },
+      { q: 'Allah made every living thing from…', options: ['Fire', 'Stone', 'Light', 'Water'], answer: 3, why: 'Allah made every living thing from water (Qur’an 21:30).' },
+      { q: 'What did Allah create the angels from?', options: ['Light', 'Clay', 'Fire', 'Water'], answer: 0, why: 'The Prophet ﷺ said the angels were created from light (Sahih Muslim 2996).' },
+      { q: 'What did Allah create the jinn from?', options: ['Ice', 'Smokeless fire', 'Clay', 'Wind'], answer: 1, why: 'The jinn were created from smokeless fire (Qur’an 55:15).' },
+      { q: 'Who was the first human Allah created?', options: ['Nuh (Noah)', 'Ibrahim (Abraham)', 'Adam', 'Musa (Moses)'], answer: 2, why: 'Adam, peace be upon him, was the first human and the first prophet.' },
+      { q: 'What did Allah create Adam from?', options: ['Gold', 'Light', 'Fire', 'Clay from the earth'], answer: 3, why: 'Allah created Adam from clay, from the dust of the earth (Qur’an 3:59, 15:26).' },
+      { q: 'Allah told the angels to bow to Adam. Who refused?', options: ['Jibril', 'Iblis', 'Mika’il', 'No one refused'], answer: 1, why: 'Iblis refused out of pride (Qur’an 2:34).' },
+      { q: 'Who did Allah create as Adam’s wife?', options: ['Hawwa (Eve)', 'Maryam', 'Khadijah', 'Asiyah'], answer: 0, why: 'Allah created Hawwa so Adam would have a partner (Qur’an 4:1).' },
+    ],
+  },
+];
+
+function LearnSection(){
+  const ref = useReveal();
+  const [progress, setProgress] = useState(() => store.getJSON(LEARN_KEY, { done: [], xp: 0 }));
+  const [level, setLevel] = useState(null);       // index of level being played
+  const done = Array.isArray(progress.done) ? progress.done : [];
+  const unlocked = Math.min(done.length, LEARN_LEVELS.length - 1);   // next playable index
+
+  const finish = (idx, xp) => {
+    setProgress((prev) => {
+      const d = Array.isArray(prev.done) ? prev.done : [];
+      const next = { done: d.includes(idx) ? d : [...d, idx], xp: (prev.xp || 0) + xp };
+      store.setJSON(LEARN_KEY, next); return next;
+    });
+  };
+
+  if (level !== null) return html`<${LearnLesson} key=${level} idx=${level} data=${LEARN_LEVELS[level]} onFinish=${finish} onExit=${() => setLevel(null)} />`;
+
+  const nodes = Array.from({ length: Math.min(LEARN_TOTAL, Math.max(10, LEARN_LEVELS.length + 4)) }, (_, i) => i);
+  return html`
+    <section class="section shell" ref=${ref}>
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Learn</div>
+          <h2>Learn Islam, one level at a time</h2>
+        </div>
+        <p>Answer the questions to finish a level. You have ${LEARN_HEARTS} hearts in each level — a wrong answer costs one. Finish a level to unlock the next.</p>
+      </div>
+      <div class="lr-stats reveal">
+        <span><${Icon} name="star" size=${16} filled=${true} /> ${progress.xp || 0} XP</span>
+        <span>${done.length} of ${LEARN_TOTAL} levels finished</span>
+      </div>
+      <ol class="lr-path">
+        ${nodes.map((i) => {
+          const has = i < LEARN_LEVELS.length;
+          const isDone = done.includes(i);
+          const open = has && i <= unlocked;
+          const state = isDone ? 'done' : open ? 'open' : 'locked';
+          return html`
+            <li key=${i} class=${'lr-node lr-' + state} style=${{ '--shift': ['0px','46px','70px','46px','0px','-46px','-70px','-46px'][i % 8] }}>
+              <button disabled=${!open} onClick=${() => setLevel(i)} aria-label=${'Level ' + (i + 1) + (has ? ': ' + LEARN_LEVELS[i].title : ', coming soon')}>
+                <${Icon} name=${isDone ? 'check' : open ? 'star' : 'lock'} size=${26} filled=${open && !isDone} />
+              </button>
+              <div class="lr-label"><b>Level ${i + 1}</b>${has ? LEARN_LEVELS[i].title : 'Coming soon'}</div>
+            </li>`;
+        })}
+      </ol>
+    </section>
+  `;
+}
+
+function LearnLesson({ idx, data, onFinish, onExit }){
+  const qs = data.questions;
+  const [n, setN] = useState(-1);                 // -1 = intro screen
+  const [pick, setPick] = useState(null);
+  const [checked, setChecked] = useState(false);
+  const [hearts, setHearts] = useState(LEARN_HEARTS);
+  const [right, setRight] = useState(0);
+  const [result, setResult] = useState(null);     // 'win' | 'lose'
+
+  const q = qs[n];
+  const correct = checked && pick === q?.answer;
+
+  const check = () => {
+    if (pick === null) return;
+    setChecked(true);
+    if (pick === q.answer) setRight((r) => r + 1);
+    else setHearts((h) => h - 1);
+  };
+  const next = () => {
+    if (hearts <= 0) { setResult('lose'); return; }
+    if (n + 1 >= qs.length) { const xp = right * 10; onFinish(idx, xp); setResult('win'); return; }
+    setN(n + 1); setPick(null); setChecked(false);
+  };
+  const retry = () => { setN(0); setPick(null); setChecked(false); setHearts(LEARN_HEARTS); setRight(0); setResult(null); };
+
+  if (n === -1) return html`
+    <section class="section shell lr-lesson">
+      <div class="lr-card lr-center">
+        <div class="lr-ar" lang="ar" dir="rtl">${data.ar}</div>
+        <h2>Level ${idx + 1}: ${data.title}</h2>
+        <p>${data.intro}</p>
+        <p class="lr-muted">${qs.length} questions · ${LEARN_HEARTS} hearts</p>
+        <div class="lr-actions"><button class="btn btn-ghost" onClick=${onExit}>Back</button><button class="btn btn-gold" onClick=${() => setN(0)}>Start level</button></div>
+      </div>
+    </section>`;
+
+  if (result) return html`
+    <section class="section shell lr-lesson">
+      <div class="lr-card lr-center">
+        <div class="lr-big">${result === 'win' ? '🌟' : '💔'}</div>
+        <h2>${result === 'win' ? 'Level ' + (idx + 1) + ' finished!' : 'Out of hearts'}</h2>
+        <p>${result === 'win' ? `You got ${right} of ${qs.length} right and earned ${right * 10} XP. MashaAllah!` : 'Don’t worry — every try helps you learn. Have another go.'}</p>
+        <div class="lr-actions">
+          <button class="btn btn-ghost" onClick=${retry}>${result === 'win' ? 'Play again' : 'Try again'}</button>
+          <button class="btn btn-gold" onClick=${onExit}>Back to levels</button>
+        </div>
+      </div>
+    </section>`;
+
+  return html`
+    <section class="section shell lr-lesson">
+      <div class="lr-top">
+        <button class="lr-x" onClick=${onExit} aria-label="Leave level"><${Icon} name="x" size=${20} /></button>
+        <div class="lr-bar"><span style=${{ width: ((n + (checked ? 1 : 0)) / qs.length * 100) + '%' }}></span></div>
+        <div class="lr-hearts" aria-label=${hearts + ' hearts left'}>
+          ${Array.from({ length: LEARN_HEARTS }, (_, i) => html`<span key=${i} class=${i < hearts ? 'on' : ''}><${Icon} name="heart" size=${18} filled=${i < hearts} /></span>`)}
+        </div>
+      </div>
+      <div class="lr-card">
+        <p class="lr-muted">Question ${n + 1} of ${qs.length}</p>
+        <h3 class="lr-q">${q.q}</h3>
+        <div class="lr-opts">
+          ${q.options.map((o, i) => {
+            let cls = 'lr-opt';
+            if (pick === i) cls += ' sel';
+            if (checked && i === q.answer) cls += ' right';
+            else if (checked && pick === i) cls += ' wrong';
+            return html`<button key=${i} class=${cls} disabled=${checked} onClick=${() => setPick(i)}>${o}</button>`;
+          })}
+        </div>
+      </div>
+      <div class=${'lr-foot' + (checked ? (correct ? ' good' : ' bad') : '')}>
+        ${checked ? html`<div class="lr-msg"><b>${correct ? 'Correct!' : 'Not quite.'}</b> ${q.why}</div>` : html`<div class="lr-msg"></div>`}
+        ${checked
+          ? html`<button class="btn btn-gold" onClick=${next}>Continue</button>`
+          : html`<button class="btn btn-gold" disabled=${pick === null} onClick=${check}>Check</button>`}
+      </div>
+    </section>`;
+}
+
 /* Small "latest uploads" strip for the Home page. */
 function VideosTeaser({ setTab }){
   const ref = useReveal();
@@ -5286,6 +5451,7 @@ function App(){
   else if (tab === 'hadith') page = html`<${HadithSection} hadithBookmarks=${hadithBookmarks} toggleHadithBookmark=${toggleHadithBookmark} />`;
   else if (tab === 'videos') page = html`<${VideosSection} />`;
   else if (tab === 'seerah') page = html`<${SeerahSection} />`;
+  else if (tab === 'learn') page = html`<${LearnSection} />`;
   else if (tab === 'daily') page = html`<${DailySection} setTab=${setTab} />`;
   else if (tab === 'qibla') page = html`<${QiblaSection} geo=${geo} />`;
   else if (tab === 'offline') page = html`<${OfflineSection} />`;

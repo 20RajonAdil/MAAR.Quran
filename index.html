@@ -910,6 +910,45 @@ html.os-on .nav{top:var(--os-h);}
 .as-en mark{background:rgba(var(--gold-rgb),.35);color:#fff;border-radius:4px;padding:0 3px}
 .as-item footer{display:flex;gap:8px}.as-item footer .btn{padding:8px 14px;font-size:12.5px}
 
+/* ---------- learn (quiz game) ---------- */
+.lr-stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.lr-stats span{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--gold-hi)}
+.lr-path{list-style:none;margin:0 auto;padding:10px 0 40px;display:flex;flex-direction:column;align-items:center;gap:22px;max-width:420px}
+.lr-node{display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(var(--shift))}
+.lr-node button{width:78px;height:72px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(160deg,var(--emerald-hi),var(--emerald));box-shadow:0 7px 0 rgba(0,0,0,.35);transition:transform .12s var(--ease),box-shadow .12s}
+.lr-node button:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.lr-open button{background:linear-gradient(160deg,var(--gold-hi),var(--gold));color:#2a1c00;animation:lr-pulse 2s ease-in-out infinite}
+.lr-locked button{background:var(--card-hi);color:var(--muted);cursor:not-allowed;box-shadow:0 7px 0 rgba(0,0,0,.25)}
+.lr-label{text-align:center;font-size:13px;color:var(--muted);line-height:1.35}.lr-label b{display:block;color:var(--ink);font-size:14px}
+@keyframes lr-pulse{50%{box-shadow:0 7px 0 rgba(0,0,0,.35),0 0 0 10px rgba(var(--gold-rgb),.18)}}
+@media (prefers-reduced-motion:reduce){.lr-open button{animation:none}}
+.lr-lesson{max-width:640px}
+.lr-top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.lr-x{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px}
+.lr-bar{flex:1;height:14px;border-radius:999px;background:var(--line);overflow:hidden}
+.lr-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--emerald-hi),var(--gold));transition:width .4s var(--ease)}
+.lr-hearts{display:flex;gap:2px;color:var(--muted)}.lr-hearts .on{color:var(--danger)}
+.lr-card{padding:26px 24px;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+.lr-center{text-align:center}.lr-center p{max-width:46ch;margin-left:auto;margin-right:auto}
+.lr-ar{font-family:var(--arabic-font);font-size:44px;color:var(--gold-hi);line-height:1.6}
+.lr-big{font-size:64px;line-height:1}
+.lr-muted{color:var(--muted);font-size:13px;margin:0 0 6px}
+.lr-q{font-size:clamp(20px,4vw,26px);line-height:1.35;margin:4px 0 20px}
+.lr-opts{display:grid;gap:12px}
+.lr-opt{text-align:left;padding:15px 18px;border-radius:16px;border:2px solid var(--line);border-bottom-width:4px;background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.lr-opt:hover:not(:disabled){border-color:var(--gold-dim)}
+.lr-opt.sel{border-color:var(--gold);background:rgba(var(--gold-rgb),.1)}
+.lr-opt.right{border-color:#3fbf72;background:rgba(63,191,114,.14)}
+.lr-opt.wrong{border-color:var(--danger);background:rgba(207,51,66,.14)}
+.lr-opt:disabled{cursor:default}
+.lr-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.lr-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding:16px 18px;border-radius:18px}
+.lr-foot.good{background:rgba(63,191,114,.14)}.lr-foot.good b{color:#3fbf72}
+.lr-foot.bad{background:rgba(207,51,66,.14)}.lr-foot.bad b{color:#ff8a94}
+.lr-msg{font-size:14px;line-height:1.5}
+.lr-foot .btn:disabled{opacity:.45;cursor:not-allowed}
+
 /* ---------- seerah ---------- */
 .yt-part{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   background:linear-gradient(135deg,var(--emerald-hi),var(--gold));color:var(--gold-hi);z-index:2;}
@@ -1070,7 +1109,7 @@ html.os-on .nav{top:var(--os-h);}
 <script src="imagedl.js?v=1"></script>
 <script src="features.js?v=5"></script>
 <script src="visual.js?v=7.1796068798"></script>
-<script src="app.js?v=78"></script>
+<script src="app.js?v=79"></script>
 
 <script>
 /* ---- Service worker registration + automatic updates ---------------
