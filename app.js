@@ -5148,6 +5148,40 @@ const LEARN_LEVELS = [
       { q: 'Where was Yusuf taken to live?', options: ['Makkah', 'Egypt', 'Syria', 'Yemen'], answer: 1, why: 'A man from Egypt bought him and told his wife to treat him kindly (Qur’an 12:21).' },
     ],
   },
+  {
+    title: 'Yusuf in Egypt',
+    ar: 'يوسف في مصر',
+    intro: 'Part two of Yusuf’s story: prison, the king’s dream, a famine, and a family brought back together with forgiveness.',
+    questions: [
+      { q: 'In Egypt, Yusuf was blamed for something he did not do. Where was he sent?', options: ['To prison', 'Back home', 'To the army', 'To a ship'], answer: 0, why: 'Even though he was innocent, they decided to put him in prison for a time (Qur’an 12:35).' },
+      { q: 'Yusuf said he would rather go to prison than…', options: ['Eat bad food', 'Disobey Allah', 'Work hard', 'Leave Egypt'], answer: 1, why: 'Yusuf said, “My Lord, prison is dearer to me than what they call me to” (Qur’an 12:33).' },
+      { q: 'Two young men in prison asked Yusuf to explain their…', options: ['Letters', 'Dreams', 'Drawings', 'Maps'], answer: 1, why: 'Two young men entered prison with him and asked him to explain their dreams (Qur’an 12:36).' },
+      { q: 'Before explaining the dreams, what did Yusuf teach them?', options: ['How to escape', 'To worship Allah alone', 'How to cook', 'A song'], answer: 1, why: 'Yusuf told them the command belongs only to Allah, and to worship none but Him (Qur’an 12:39–40).' },
+      { q: 'The king dreamed of seven fat cows being eaten by…', options: ['Seven lions', 'Seven thin cows', 'Seven birds', 'Seven fish'], answer: 1, why: 'The king saw seven fat cows eaten by seven thin ones, and seven green ears of grain and seven dry (Qur’an 12:43).' },
+      { q: 'What did Yusuf say the king’s dream meant?', options: ['A war was coming', 'Seven good years, then seven years of famine', 'The king would be rich', 'It meant nothing'], answer: 1, why: 'Seven years of good harvest, then seven hard years — so store the grain (Qur’an 12:47–48).' },
+      { q: 'What job did Yusuf ask to be given?', options: ['Head of the army', 'In charge of the land’s storehouses', 'The king’s cook', 'A gardener'], answer: 1, why: 'Yusuf said, “Put me in charge of the storehouses of the land; I am a careful keeper” (Qur’an 12:55).' },
+      { q: 'During the famine, who came to Egypt asking for food?', options: ['Yusuf’s brothers', 'The travellers', 'The two prisoners', 'An army'], answer: 0, why: 'Yusuf’s brothers came and entered upon him; he knew them, but they did not know him (Qur’an 12:58).' },
+      { q: 'When his brothers finally knew who he was, what did Yusuf say?', options: ['“I will punish you”', '“No blame on you today — may Allah forgive you”', '“Go away”', '“Say sorry 100 times”'], answer: 1, why: 'Yusuf said, “No blame will there be upon you today. Allah will forgive you” (Qur’an 12:92).' },
+      { q: 'What happened when Yusuf’s shirt was placed over Yaqub’s face?', options: ['Nothing', 'His eyesight came back', 'He fell asleep', 'He became young'], answer: 1, why: 'When the shirt was cast over his face, Yaqub could see again (Qur’an 12:93, 12:96).' },
+    ],
+  },
+  {
+    title: 'Ayyub and Shu‘ayb',
+    ar: 'أيوب وشعيب',
+    intro: 'Prophet Ayyub shows us patience in hard times, and Prophet Shu‘ayb teaches us to be honest in everything we do.',
+    questions: [
+      { q: 'Prophet Ayyub is best known for his…', options: ['Strength', 'Patience', 'Wealth', 'Speed'], answer: 1, why: 'Allah says, “We found him patient — an excellent servant” (Qur’an 38:44).' },
+      { q: 'What kind of test did Ayyub go through?', options: ['A long illness and great loss', 'A running race', 'A school exam', 'A sea journey'], answer: 0, why: 'Ayyub was tested with harm and suffering, yet he kept turning to Allah (Qur’an 21:83–84).' },
+      { q: 'What did Ayyub say when he made dua?', options: ['“Why me?”', '“Harm has touched me, and You are the Most Merciful of the merciful”', '“I give up”', 'He never made dua'], answer: 1, why: 'Ayyub called his Lord: “Harm has touched me, and You are the Most Merciful of the merciful” (Qur’an 21:83).' },
+      { q: 'Allah told Ayyub to strike the ground with his foot. What appeared?', options: ['Gold', 'A cool spring to wash in and drink', 'A tree', 'A house'], answer: 1, why: '“Strike with your foot — this is a cool spring for bathing and drinking” (Qur’an 38:42).' },
+      { q: 'After his patience, what did Allah give back to Ayyub?', options: ['Nothing', 'His health and his family, and more besides', 'Only a horse', 'A crown'], answer: 1, why: 'Allah removed his harm and gave him back his family, and the like of them with them (Qur’an 21:84).' },
+      { q: 'Prophet Shu‘ayb was sent to which people?', options: ['Madyan', '‘Ad', 'Thamud', 'Egypt'], answer: 0, why: 'Allah sent Shu‘ayb to the people of Madyan (Qur’an 7:85).' },
+      { q: 'What were the people of Madyan doing wrong in the market?', options: ['Selling too cheaply', 'Cheating with weights and measures', 'Giving food away', 'Closing early'], answer: 1, why: 'They gave short measure and short weight, cheating people out of what was theirs (Qur’an 11:84–85).' },
+      { q: 'What did Shu‘ayb tell them to do?', options: ['Give full measure and weight, fairly', 'Cheat even more', 'Stop selling', 'Move away'], answer: 0, why: '“Give full measure and weight in justice, and do not deprive people of their things” (Qur’an 11:85).' },
+      { q: 'How were the people of Madyan punished for refusing?', options: ['A flood', 'A mighty blast and earthquake', 'A wind', 'They weren’t punished'], answer: 1, why: 'The earthquake and a mighty blast seized those who did wrong (Qur’an 7:91, 11:94).' },
+      { q: 'Who did Allah save?', options: ['Shu‘ayb and the believers with him', 'Only the rich', 'No one', 'The cheaters'], answer: 0, why: 'Allah saved Shu‘ayb and those who believed with him, by His mercy (Qur’an 11:94).' },
+    ],
+  },
 ];
 
 function LearnSection(){
