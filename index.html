@@ -923,6 +923,31 @@ html.os-on .nav{top:var(--os-h);}
 .lr-label{text-align:center;font-size:13px;color:var(--muted);line-height:1.35}.lr-label b{display:block;color:var(--ink);font-size:14px}
 @keyframes lr-pulse{50%{box-shadow:0 7px 0 rgba(0,0,0,.35),0 0 0 10px rgba(var(--gold-rgb),.18)}}
 @media (prefers-reduced-motion:reduce){.lr-open button{animation:none}}
+.lr-scene{aspect-ratio:16/9;border-radius:18px;overflow:hidden;margin:0 0 18px;border:1px solid var(--line);animation:ls-in .5s var(--ease)}
+.lr-scene svg{display:block;width:100%;height:100%}
+.lr-scene *{transform-box:view-box}
+@keyframes ls-in{from{opacity:0;transform:scale(.97)}}
+.ls-zoom{transform-origin:320px 200px;animation:ls-zoom 14s ease-in-out infinite alternate}@keyframes ls-zoom{to{transform:scale(1.05)}}
+.ls-tw{animation:ls-tw 2.6s ease-in-out infinite}@keyframes ls-tw{50%{opacity:.25}}
+.ls-glow{animation:ls-glow 3s ease-in-out infinite}@keyframes ls-glow{50%{opacity:.6}}
+.ls-bob{animation:ls-bob 3s ease-in-out infinite}@keyframes ls-bob{50%{transform:translateY(-8px)}}
+.ls-wv{animation:ls-wv 4s linear infinite}.ls-wv2{animation:ls-wv 3s linear infinite reverse}@keyframes ls-wv{to{transform:translateX(80px)}}
+.ls-rot{animation:ls-rot 40s linear infinite}@keyframes ls-rot{to{transform:rotate(360deg)}}
+.ls-fl{animation:ls-fl .9s ease-in-out infinite alternate}@keyframes ls-fl{to{transform:scale(1.05,.95)}}
+.ls-drop{animation:ls-drop 2.4s ease-in infinite}@keyframes ls-drop{0%{transform:translateY(-40px);opacity:0}20%{opacity:1}100%{transform:translateY(150px);opacity:0}}
+.ls-pop{opacity:0;animation:ls-pop .5s ease-out forwards}@keyframes ls-pop{to{opacity:1}}
+.ls-beat{animation:ls-beat 1.4s ease-in-out infinite}@keyframes ls-beat{20%{transform:scale(1.08)}40%{transform:scale(1)}}
+.ls-sw{animation:ls-rot 12s linear infinite}
+.ls-hop{animation:ls-hop 1.6s ease-in-out infinite}@keyframes ls-hop{30%{transform:translateY(-10px)}60%{transform:translateY(0)}}
+.ls-rain{animation:ls-rain .7s linear infinite}@keyframes ls-rain{from{transform:translateY(-30px)}to{transform:translateY(30px)}}
+.ls-blow{animation:ls-blow 2.5s ease-in-out infinite}@keyframes ls-blow{0%{transform:translateX(-60px);opacity:0}50%{opacity:1}100%{transform:translateX(60px);opacity:0}}
+.ls-shake{animation:ls-shake .4s linear infinite}@keyframes ls-shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ls-fly{animation:ls-fly 6s ease-in-out infinite alternate}@keyframes ls-fly{to{transform:translate(40px,-20px)}}
+.ls-spray{animation:ls-glow 1.2s ease-in-out infinite}
+.ls-swing{animation:ls-swing 3s ease-in-out infinite alternate}@keyframes ls-swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.ls-sway{animation:ls-swing 2.5s ease-in-out infinite alternate}
+.ls-tilt{animation:ls-swing 2s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.lr-scene,.lr-scene *{animation:none!important;opacity:1}}
 .lr-lesson{max-width:640px}
 .lr-top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
 .lr-x{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px}
@@ -1109,7 +1134,7 @@ html.os-on .nav{top:var(--os-h);}
 <script src="imagedl.js?v=1"></script>
 <script src="features.js?v=5"></script>
 <script src="visual.js?v=7.1796068798"></script>
-<script src="app.js?v=84"></script>
+<script src="app.js?v=85"></script>
 
 <script>
 /* ---- Service worker registration + automatic updates ---------------

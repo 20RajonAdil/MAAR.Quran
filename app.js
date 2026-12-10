@@ -5017,16 +5017,16 @@ const LEARN_LEVELS = [
     ar: 'الخالق',
     intro: 'How everything began: Allah created the heavens, the earth, the angels and the first people.',
     questions: [
-      { q: 'Who created the heavens and the earth?', options: ['The angels', 'Allah', 'The sun', 'They made themselves'], answer: 1, why: 'Allah alone created the heavens and the earth (Qur’an 6:1).' },
-      { q: 'In how many days did Allah create the heavens and the earth?', options: ['One', 'Three', 'Six', 'Ten'], answer: 2, why: 'Allah created them in six days (Qur’an 7:54).' },
-      { q: 'When Allah wants something to happen, what does He say?', options: ['“Be!” and it is', '“Wait”', '“Maybe”', 'Nothing at all'], answer: 0, why: 'Allah says “Kun” (Be!) and it is (Qur’an 36:82).' },
-      { q: 'Allah made every living thing from…', options: ['Fire', 'Stone', 'Light', 'Water'], answer: 3, why: 'Allah made every living thing from water (Qur’an 21:30).' },
-      { q: 'What did Allah create the angels from?', options: ['Light', 'Clay', 'Fire', 'Water'], answer: 0, why: 'The Prophet ﷺ said the angels were created from light (Sahih Muslim 2996).' },
-      { q: 'What did Allah create the jinn from?', options: ['Ice', 'Smokeless fire', 'Clay', 'Wind'], answer: 1, why: 'The jinn were created from smokeless fire (Qur’an 55:15).' },
-      { q: 'Who was the first human Allah created?', options: ['Nuh (Noah)', 'Ibrahim (Abraham)', 'Adam', 'Musa (Moses)'], answer: 2, why: 'Adam, peace be upon him, was the first human and the first prophet.' },
-      { q: 'What did Allah create Adam from?', options: ['Gold', 'Light', 'Fire', 'Clay from the earth'], answer: 3, why: 'Allah created Adam from clay, from the dust of the earth (Qur’an 3:59, 15:26).' },
-      { q: 'Allah told the angels to bow to Adam. Who refused?', options: ['Jibril', 'Iblis', 'Mika’il', 'No one refused'], answer: 1, why: 'Iblis refused out of pride (Qur’an 2:34).' },
-      { q: 'Who did Allah create as Adam’s wife?', options: ['Hawwa (Eve)', 'Maryam', 'Khadijah', 'Asiyah'], answer: 0, why: 'Allah created Hawwa so Adam would have a partner (Qur’an 4:1).' },
+      { img: 'earth', q: 'Who created the heavens and the earth?', options: ['The angels', 'Allah', 'The sun', 'They made themselves'], answer: 1, why: 'Allah alone created the heavens and the earth (Qur’an 6:1).' },
+      { img: 'sunrise', q: 'In how many days did Allah create the heavens and the earth?', options: ['One', 'Three', 'Six', 'Ten'], answer: 2, why: 'Allah created them in six days (Qur’an 7:54).' },
+      { img: 'light', q: 'When Allah wants something to happen, what does He say?', options: ['“Be!” and it is', '“Wait”', '“Maybe”', 'Nothing at all'], answer: 0, why: 'Allah says “Kun” (Be!) and it is (Qur’an 36:82).' },
+      { img: 'water', q: 'Allah made every living thing from…', options: ['Fire', 'Stone', 'Light', 'Water'], answer: 3, why: 'Allah made every living thing from water (Qur’an 21:30).' },
+      { img: 'light', q: 'What did Allah create the angels from?', options: ['Light', 'Clay', 'Fire', 'Water'], answer: 0, why: 'The Prophet ﷺ said the angels were created from light (Sahih Muslim 2996).' },
+      { img: 'fire', q: 'What did Allah create the jinn from?', options: ['Ice', 'Smokeless fire', 'Clay', 'Wind'], answer: 1, why: 'The jinn were created from smokeless fire (Qur’an 55:15).' },
+      { img: 'footprints', q: 'Who was the first human Allah created?', options: ['Nuh (Noah)', 'Ibrahim (Abraham)', 'Adam', 'Musa (Moses)'], answer: 2, why: 'Adam, peace be upon him, was the first human and the first prophet.' },
+      { img: 'clay', q: 'What did Allah create Adam from?', options: ['Gold', 'Light', 'Fire', 'Clay from the earth'], answer: 3, why: 'Allah created Adam from clay, from the dust of the earth (Qur’an 3:59, 15:26).' },
+      { img: 'fire', q: 'Allah told the angels to bow to Adam. Who refused?', options: ['Jibril', 'Iblis', 'Mika’il', 'No one refused'], answer: 1, why: 'Iblis refused out of pride (Qur’an 2:34).' },
+      { img: 'heart', q: 'Who did Allah create as Adam’s wife?', options: ['Hawwa (Eve)', 'Maryam', 'Khadijah', 'Asiyah'], answer: 0, why: 'Allah created Hawwa so Adam would have a partner (Qur’an 4:1).' },
     ],
   },
   {
@@ -5034,16 +5034,16 @@ const LEARN_LEVELS = [
     ar: 'آدم في الجنة',
     intro: 'The story of Adam and Hawwa in Paradise, the trick of Shaytan, saying sorry to Allah, and coming down to earth.',
     questions: [
-      { q: 'Allah told the angels He would place someone on earth to look after it. Who was it?', options: ['The angels', 'The jinn', 'Adam and his children', 'The animals'], answer: 2, why: 'Allah said He would place a khalifah (caretaker) on earth — Adam and his children (Qur’an 2:30).' },
-      { q: 'What did Allah teach Adam that even the angels did not know?', options: ['How to fly', 'The names of all things', 'How to build houses', 'How to swim'], answer: 1, why: 'Allah taught Adam the names of all things (Qur’an 2:31).' },
-      { q: 'Where did Adam and Hawwa live first?', options: ['In Jannah (Paradise)', 'In a desert', 'On the moon', 'In a cave'], answer: 0, why: 'Allah told Adam and his wife to live in Jannah (Qur’an 2:35).' },
-      { q: 'What was the one thing Allah told them not to do?', options: ['Not to sleep', 'Not to talk', 'Not to go near one tree', 'Not to walk'], answer: 2, why: 'They could eat freely, but not go near one tree (Qur’an 2:35).' },
-      { q: 'Why did Iblis refuse to bow to Adam?', options: ['He was asleep', 'He thought he was better, being made of fire', 'He did not hear', 'He was not asked'], answer: 1, why: 'Iblis said, “I am better than him: You made me from fire and him from clay” (Qur’an 7:12).' },
-      { q: 'Who tricked Adam and Hawwa into eating from the tree?', options: ['An angel', 'An animal', 'Shaytan', 'Each other'], answer: 2, why: 'Shaytan whispered to them and tricked them (Qur’an 7:20).' },
-      { q: 'What did Adam and Hawwa do after their mistake?', options: ['Blamed someone else', 'Said sorry and asked Allah to forgive them', 'Hid forever', 'Did nothing'], answer: 1, why: 'They said, “Our Lord, we have wronged ourselves… forgive us” (Qur’an 7:23).' },
-      { q: 'Did Allah forgive Adam?', options: ['Yes — Allah is the Most Forgiving, Most Merciful', 'No, never', 'Only after 100 years', 'We don’t know'], answer: 0, why: 'Allah accepted Adam’s repentance; He is the Accepting of repentance, the Most Merciful (Qur’an 2:37).' },
-      { q: 'Where did Allah send Adam and Hawwa to live after that?', options: ['Back to the clay', 'Under the sea', 'The earth', 'The stars'], answer: 2, why: 'Allah sent them down to live on the earth for a time (Qur’an 2:36).' },
-      { q: 'What does the Qur’an tell us Shaytan is to us?', options: ['A friend', 'A teacher', 'A clear enemy', 'A helper'], answer: 2, why: 'Shaytan is an enemy to us, so we should treat him as an enemy (Qur’an 35:6).' },
+      { img: 'earth', q: 'Allah told the angels He would place someone on earth to look after it. Who was it?', options: ['The angels', 'The jinn', 'Adam and his children', 'The animals'], answer: 2, why: 'Allah said He would place a khalifah (caretaker) on earth — Adam and his children (Qur’an 2:30).' },
+      { img: 'book', q: 'What did Allah teach Adam that even the angels did not know?', options: ['How to fly', 'The names of all things', 'How to build houses', 'How to swim'], answer: 1, why: 'Allah taught Adam the names of all things (Qur’an 2:31).' },
+      { img: 'garden', q: 'Where did Adam and Hawwa live first?', options: ['In Jannah (Paradise)', 'In a desert', 'On the moon', 'In a cave'], answer: 0, why: 'Allah told Adam and his wife to live in Jannah (Qur’an 2:35).' },
+      { img: 'tree', q: 'What was the one thing Allah told them not to do?', options: ['Not to sleep', 'Not to talk', 'Not to go near one tree', 'Not to walk'], answer: 2, why: 'They could eat freely, but not go near one tree (Qur’an 2:35).' },
+      { img: 'fire', q: 'Why did Iblis refuse to bow to Adam?', options: ['He was asleep', 'He thought he was better, being made of fire', 'He did not hear', 'He was not asked'], answer: 1, why: 'Iblis said, “I am better than him: You made me from fire and him from clay” (Qur’an 7:12).' },
+      { img: 'shadow', q: 'Who tricked Adam and Hawwa into eating from the tree?', options: ['An angel', 'An animal', 'Shaytan', 'Each other'], answer: 2, why: 'Shaytan whispered to them and tricked them (Qur’an 7:20).' },
+      { img: 'heart', q: 'What did Adam and Hawwa do after their mistake?', options: ['Blamed someone else', 'Said sorry and asked Allah to forgive them', 'Hid forever', 'Did nothing'], answer: 1, why: 'They said, “Our Lord, we have wronged ourselves… forgive us” (Qur’an 7:23).' },
+      { img: 'light', q: 'Did Allah forgive Adam?', options: ['Yes — Allah is the Most Forgiving, Most Merciful', 'No, never', 'Only after 100 years', 'We don’t know'], answer: 0, why: 'Allah accepted Adam’s repentance; He is the Accepting of repentance, the Most Merciful (Qur’an 2:37).' },
+      { img: 'earth', q: 'Where did Allah send Adam and Hawwa to live after that?', options: ['Back to the clay', 'Under the sea', 'The earth', 'The stars'], answer: 2, why: 'Allah sent them down to live on the earth for a time (Qur’an 2:36).' },
+      { img: 'shadow', q: 'What does the Qur’an tell us Shaytan is to us?', options: ['A friend', 'A teacher', 'A clear enemy', 'A helper'], answer: 2, why: 'Shaytan is an enemy to us, so we should treat him as an enemy (Qur’an 35:6).' },
     ],
   },
   {
@@ -5051,16 +5051,16 @@ const LEARN_LEVELS = [
     ar: 'ابنا آدم',
     intro: 'Two brothers, two gifts to Allah, and a big lesson about jealousy, anger and the value of every life.',
     questions: [
-      { q: 'What names do scholars give the two sons of Adam in this story?', options: ['Musa and Harun', 'Habil and Qabil', 'Yusuf and Binyamin', 'Ismail and Ishaq'], answer: 1, why: 'Scholars call them Habil (Abel) and Qabil (Cain). Their story is in Surah Al-Ma’idah (Qur’an 5:27–31).' },
-      { q: 'Each brother gave a gift (offering) to Allah. Whose gift did Allah accept?', options: ['Habil’s', 'Qabil’s', 'Both', 'Neither'], answer: 0, why: 'Allah accepted the gift of one brother, Habil, and not the other (Qur’an 5:27).' },
-      { q: 'Why did Allah accept Habil’s gift?', options: ['It was the biggest', 'He was the oldest', 'He was mindful of Allah (taqwa)', 'He shouted the loudest'], answer: 2, why: 'Allah only accepts from those who are mindful of Him (Qur’an 5:27).' },
-      { q: 'How did Qabil feel when his gift was not accepted?', options: ['Happy for his brother', 'Jealous and angry', 'Sleepy', 'Thankful'], answer: 1, why: 'Qabil became jealous and angry, and threatened his brother (Qur’an 5:27).' },
-      { q: 'When Qabil threatened him, what did Habil say?', options: ['“I will fight you first”', '“I will run away forever”', '“I will not raise my hand to hurt you — I fear Allah”', '“I will tell everyone”'], answer: 2, why: 'Habil said he would not raise his hand to kill him, because he feared Allah, Lord of the worlds (Qur’an 5:28).' },
-      { q: 'What terrible thing did Qabil do?', options: ['He killed his brother', 'He stole a sheep', 'He broke a tree', 'He ran away'], answer: 0, why: 'Qabil let his anger win and killed his brother — the first killing on earth (Qur’an 5:30).' },
-      { q: 'Which bird did Allah send to show Qabil how to bury his brother?', options: ['An eagle', 'A pigeon', 'A crow', 'A parrot'], answer: 2, why: 'Allah sent a crow scratching the ground to show him how to bury his brother (Qur’an 5:31).' },
-      { q: 'How did Qabil feel afterwards?', options: ['Proud', 'Full of regret', 'Nothing at all', 'Excited'], answer: 1, why: 'Qabil became one of the regretful (Qur’an 5:31).' },
-      { q: 'The Qur’an says saving one life is like…', options: ['Saving one tree', 'Saving all of mankind', 'Nothing special', 'Winning a game'], answer: 1, why: 'Whoever saves one life, it is as if he saved all of mankind (Qur’an 5:32).' },
-      { q: 'What does Allah love us to do when we feel angry?', options: ['Shout and hit', 'Control our anger and forgive', 'Break things', 'Stay angry forever'], answer: 1, why: 'Allah loves those who hold in their anger and forgive people (Qur’an 3:134).' },
+      { img: 'gifts', q: 'What names do scholars give the two sons of Adam in this story?', options: ['Musa and Harun', 'Habil and Qabil', 'Yusuf and Binyamin', 'Ismail and Ishaq'], answer: 1, why: 'Scholars call them Habil (Abel) and Qabil (Cain). Their story is in Surah Al-Ma’idah (Qur’an 5:27–31).' },
+      { img: 'gifts', q: 'Each brother gave a gift (offering) to Allah. Whose gift did Allah accept?', options: ['Habil’s', 'Qabil’s', 'Both', 'Neither'], answer: 0, why: 'Allah accepted the gift of one brother, Habil, and not the other (Qur’an 5:27).' },
+      { img: 'light', q: 'Why did Allah accept Habil’s gift?', options: ['It was the biggest', 'He was the oldest', 'He was mindful of Allah (taqwa)', 'He shouted the loudest'], answer: 2, why: 'Allah only accepts from those who are mindful of Him (Qur’an 5:27).' },
+      { img: 'shadow', q: 'How did Qabil feel when his gift was not accepted?', options: ['Happy for his brother', 'Jealous and angry', 'Sleepy', 'Thankful'], answer: 1, why: 'Qabil became jealous and angry, and threatened his brother (Qur’an 5:27).' },
+      { img: 'heart', q: 'When Qabil threatened him, what did Habil say?', options: ['“I will fight you first”', '“I will run away forever”', '“I will not raise my hand to hurt you — I fear Allah”', '“I will tell everyone”'], answer: 2, why: 'Habil said he would not raise his hand to kill him, because he feared Allah, Lord of the worlds (Qur’an 5:28).' },
+      { img: 'night', q: 'What terrible thing did Qabil do?', options: ['He killed his brother', 'He stole a sheep', 'He broke a tree', 'He ran away'], answer: 0, why: 'Qabil let his anger win and killed his brother — the first killing on earth (Qur’an 5:30).' },
+      { img: 'crow', q: 'Which bird did Allah send to show Qabil how to bury his brother?', options: ['An eagle', 'A pigeon', 'A crow', 'A parrot'], answer: 2, why: 'Allah sent a crow scratching the ground to show him how to bury his brother (Qur’an 5:31).' },
+      { img: 'night', q: 'How did Qabil feel afterwards?', options: ['Proud', 'Full of regret', 'Nothing at all', 'Excited'], answer: 1, why: 'Qabil became one of the regretful (Qur’an 5:31).' },
+      { img: 'earth', q: 'The Qur’an says saving one life is like…', options: ['Saving one tree', 'Saving all of mankind', 'Nothing special', 'Winning a game'], answer: 1, why: 'Whoever saves one life, it is as if he saved all of mankind (Qur’an 5:32).' },
+      { img: 'heart', q: 'What does Allah love us to do when we feel angry?', options: ['Shout and hit', 'Control our anger and forgive', 'Break things', 'Stay angry forever'], answer: 1, why: 'Allah loves those who hold in their anger and forgive people (Qur’an 3:134).' },
     ],
   },
   {
@@ -5068,16 +5068,16 @@ const LEARN_LEVELS = [
     ar: 'نوح عليه السلام',
     intro: 'Prophet Nuh called his people to Allah for hundreds of years, then built a great ship before the flood.',
     questions: [
-      { q: 'What did Prophet Nuh call his people to do?', options: ['Build a city', 'Worship Allah alone', 'Become rich', 'Go to war'], answer: 1, why: 'Nuh said, “O my people, worship Allah — you have no god other than Him” (Qur’an 7:59).' },
-      { q: 'For how long did Nuh live among his people calling them to Allah?', options: ['10 years', '100 years', '950 years', '5 years'], answer: 2, why: 'Nuh stayed among them a thousand years less fifty — 950 years (Qur’an 29:14).' },
-      { q: 'How did most of his people treat him?', options: ['They listened to him', 'They made fun of him', 'They made him king', 'They helped him'], answer: 1, why: 'Every time the leaders passed by, they mocked him (Qur’an 11:38).' },
-      { q: 'Who told Nuh to build the ship?', options: ['His friends', 'His son', 'Allah', 'The king'], answer: 2, why: 'Allah told Nuh to build the ship under His eyes and His guidance (Qur’an 11:37).' },
-      { q: 'What animals did Nuh take on the ship?', options: ['Only cats', 'A pair of every kind', 'None', 'Only birds'], answer: 1, why: 'Allah told him to take a pair, male and female, of every kind (Qur’an 11:40).' },
-      { q: 'Who else got on the ship?', options: ['Only the rich', 'The believers', 'Everyone in the world', 'No one'], answer: 1, why: 'The believers got on with him — but only a few had believed (Qur’an 11:40).' },
-      { q: 'Which member of Nuh’s family refused to get on the ship?', options: ['His son', 'His father', 'His brother', 'His uncle'], answer: 0, why: 'His son refused and said he would climb a mountain, but the waves came between them (Qur’an 11:42–43).' },
-      { q: 'Where did the flood water come from?', options: ['Only a river', 'Pouring from the sky and gushing from the earth', 'A broken pipe', 'Melting snow'], answer: 1, why: 'Allah opened the gates of the sky and made springs burst from the earth (Qur’an 54:11–12).' },
-      { q: 'Where did the ship come to rest after the flood?', options: ['Mount Judi', 'Mount Uhud', 'The moon', 'An island'], answer: 0, why: 'The ship came to rest on Mount Judi (Qur’an 11:44).' },
-      { q: 'Nuh told his people that if they asked Allah for forgiveness, Allah would send them…', options: ['Nothing', 'Rain and blessings', 'More problems', 'A storm'], answer: 1, why: 'Ask your Lord for forgiveness — He will send rain and give you wealth and children (Qur’an 71:10–12).' },
+      { img: 'book', q: 'What did Prophet Nuh call his people to do?', options: ['Build a city', 'Worship Allah alone', 'Become rich', 'Go to war'], answer: 1, why: 'Nuh said, “O my people, worship Allah — you have no god other than Him” (Qur’an 7:59).' },
+      { img: 'night', q: 'For how long did Nuh live among his people calling them to Allah?', options: ['10 years', '100 years', '950 years', '5 years'], answer: 2, why: 'Nuh stayed among them a thousand years less fifty — 950 years (Qur’an 29:14).' },
+      { img: 'shadow', q: 'How did most of his people treat him?', options: ['They listened to him', 'They made fun of him', 'They made him king', 'They helped him'], answer: 1, why: 'Every time the leaders passed by, they mocked him (Qur’an 11:38).' },
+      { img: 'ark', q: 'Who told Nuh to build the ship?', options: ['His friends', 'His son', 'Allah', 'The king'], answer: 2, why: 'Allah told Nuh to build the ship under His eyes and His guidance (Qur’an 11:37).' },
+      { img: 'ark', q: 'What animals did Nuh take on the ship?', options: ['Only cats', 'A pair of every kind', 'None', 'Only birds'], answer: 1, why: 'Allah told him to take a pair, male and female, of every kind (Qur’an 11:40).' },
+      { img: 'ark', q: 'Who else got on the ship?', options: ['Only the rich', 'The believers', 'Everyone in the world', 'No one'], answer: 1, why: 'The believers got on with him — but only a few had believed (Qur’an 11:40).' },
+      { img: 'mountain', q: 'Which member of Nuh’s family refused to get on the ship?', options: ['His son', 'His father', 'His brother', 'His uncle'], answer: 0, why: 'His son refused and said he would climb a mountain, but the waves came between them (Qur’an 11:42–43).' },
+      { img: 'rain', q: 'Where did the flood water come from?', options: ['Only a river', 'Pouring from the sky and gushing from the earth', 'A broken pipe', 'Melting snow'], answer: 1, why: 'Allah opened the gates of the sky and made springs burst from the earth (Qur’an 54:11–12).' },
+      { img: 'mountain', q: 'Where did the ship come to rest after the flood?', options: ['Mount Judi', 'Mount Uhud', 'The moon', 'An island'], answer: 0, why: 'The ship came to rest on Mount Judi (Qur’an 11:44).' },
+      { img: 'rain', q: 'Nuh told his people that if they asked Allah for forgiveness, Allah would send them…', options: ['Nothing', 'Rain and blessings', 'More problems', 'A storm'], answer: 1, why: 'Ask your Lord for forgiveness — He will send rain and give you wealth and children (Qur’an 71:10–12).' },
     ],
   },
   {
@@ -5085,16 +5085,16 @@ const LEARN_LEVELS = [
     ar: 'هود وصالح',
     intro: 'Two prophets sent to two strong nations — the people of ‘Ad and the people of Thamud — and the she-camel miracle.',
     questions: [
-      { q: 'Prophet Hud was sent to which people?', options: ['Thamud', '‘Ad', 'Quraysh', 'The Romans'], answer: 1, why: 'Allah sent Hud to his people, ‘Ad (Qur’an 7:65).' },
-      { q: 'What were the people of ‘Ad famous for?', options: ['Being very strong with tall buildings', 'Living under the sea', 'Being tiny', 'Having no homes'], answer: 0, why: 'They were very strong, with a city of lofty pillars, Iram (Qur’an 89:6–8).' },
-      { q: 'How did Allah punish ‘Ad for rejecting Hud?', options: ['A flood', 'A freezing, roaring wind for 7 nights and 8 days', 'Darkness', 'A big fire'], answer: 1, why: 'A furious, freezing wind for seven nights and eight days (Qur’an 69:6–7).' },
-      { q: 'Who was saved from the wind?', options: ['No one', 'Hud and the believers', 'Only the strong', 'Only the rich'], answer: 1, why: 'Allah saved Hud and those who believed with him by His mercy (Qur’an 11:58).' },
-      { q: 'Prophet Salih was sent to which people?', options: ['Thamud', '‘Ad', 'Egypt', 'Madyan'], answer: 0, why: 'Allah sent Salih to his people, Thamud (Qur’an 7:73).' },
-      { q: 'The people of Thamud carved their homes out of…', options: ['Ice', 'Mountains of rock', 'Trees', 'Sand'], answer: 1, why: 'They carved houses out of the mountains (Qur’an 7:74).' },
-      { q: 'What miracle did Allah give Prophet Salih?', options: ['A talking bird', 'A special she-camel', 'A flying carpet', 'A golden tree'], answer: 1, why: 'Allah’s she-camel was a sign for them (Qur’an 7:73).' },
-      { q: 'What did Salih tell them to do with the she-camel?', options: ['Sell her', 'Ride her far away', 'Let her eat freely and not harm her', 'Hide her'], answer: 2, why: 'Leave her to eat on Allah’s earth and do not touch her with harm (Qur’an 7:73).' },
-      { q: 'What did the wicked people of Thamud do?', options: ['Looked after the camel', 'Killed the she-camel', 'Gave her water', 'Built her a house'], answer: 1, why: 'They killed the she-camel and disobeyed their Lord (Qur’an 7:77).' },
-      { q: 'How were Thamud punished?', options: ['A mighty blast and earthquake', 'A snowstorm', 'A drought only', 'They were not punished'], answer: 0, why: 'A mighty blast and earthquake seized them (Qur’an 7:78, 11:67).' },
+      { img: 'pillars', q: 'Prophet Hud was sent to which people?', options: ['Thamud', '‘Ad', 'Quraysh', 'The Romans'], answer: 1, why: 'Allah sent Hud to his people, ‘Ad (Qur’an 7:65).' },
+      { img: 'pillars', q: 'What were the people of ‘Ad famous for?', options: ['Being very strong with tall buildings', 'Living under the sea', 'Being tiny', 'Having no homes'], answer: 0, why: 'They were very strong, with a city of lofty pillars, Iram (Qur’an 89:6–8).' },
+      { img: 'wind', q: 'How did Allah punish ‘Ad for rejecting Hud?', options: ['A flood', 'A freezing, roaring wind for 7 nights and 8 days', 'Darkness', 'A big fire'], answer: 1, why: 'A furious, freezing wind for seven nights and eight days (Qur’an 69:6–7).' },
+      { img: 'light', q: 'Who was saved from the wind?', options: ['No one', 'Hud and the believers', 'Only the strong', 'Only the rich'], answer: 1, why: 'Allah saved Hud and those who believed with him by His mercy (Qur’an 11:58).' },
+      { img: 'rock', q: 'Prophet Salih was sent to which people?', options: ['Thamud', '‘Ad', 'Egypt', 'Madyan'], answer: 0, why: 'Allah sent Salih to his people, Thamud (Qur’an 7:73).' },
+      { img: 'rock', q: 'The people of Thamud carved their homes out of…', options: ['Ice', 'Mountains of rock', 'Trees', 'Sand'], answer: 1, why: 'They carved houses out of the mountains (Qur’an 7:74).' },
+      { img: 'camel', q: 'What miracle did Allah give Prophet Salih?', options: ['A talking bird', 'A special she-camel', 'A flying carpet', 'A golden tree'], answer: 1, why: 'Allah’s she-camel was a sign for them (Qur’an 7:73).' },
+      { img: 'camel', q: 'What did Salih tell them to do with the she-camel?', options: ['Sell her', 'Ride her far away', 'Let her eat freely and not harm her', 'Hide her'], answer: 2, why: 'Leave her to eat on Allah’s earth and do not touch her with harm (Qur’an 7:73).' },
+      { img: 'night', q: 'What did the wicked people of Thamud do?', options: ['Looked after the camel', 'Killed the she-camel', 'Gave her water', 'Built her a house'], answer: 1, why: 'They killed the she-camel and disobeyed their Lord (Qur’an 7:77).' },
+      { img: 'quake', q: 'How were Thamud punished?', options: ['A mighty blast and earthquake', 'A snowstorm', 'A drought only', 'They were not punished'], answer: 0, why: 'A mighty blast and earthquake seized them (Qur’an 7:78, 11:67).' },
     ],
   },
   {
@@ -5102,16 +5102,16 @@ const LEARN_LEVELS = [
     ar: 'إبراهيم عليه السلام',
     intro: 'Young Ibrahim looked at the stars, the moon and the sun, and knew only Allah deserves worship — even when it meant facing the fire.',
     questions: [
-      { q: 'What did Ibrahim’s father and his people worship?', options: ['Allah alone', 'Idols (statues)', 'The sea', 'Nothing'], answer: 1, why: 'Ibrahim said to his father, “Do you take idols as gods?” (Qur’an 6:74).' },
-      { q: 'Ibrahim saw a star, the moon and the sun disappear. What did he realise?', options: ['They are gods', 'Only Allah, who never disappears, deserves worship', 'The sun is the strongest', 'Nothing'], answer: 1, why: 'He said, “I do not love things that set,” and turned to the One who created the heavens and earth (Qur’an 6:76–79).' },
-      { q: 'What did Ibrahim do to the idols while the people were away?', options: ['Painted them', 'Broke them, except the biggest one', 'Hid them', 'Prayed to them'], answer: 1, why: 'He broke them into pieces, except the biggest one (Qur’an 21:58).' },
-      { q: 'When the people asked who did it, Ibrahim told them to ask…', options: ['His father', 'The biggest idol', 'The king', 'The birds'], answer: 1, why: 'He said, “Ask them, if they can speak” — to show idols can’t do anything (Qur’an 21:63).' },
-      { q: 'What did the angry people do to Ibrahim?', options: ['Made him king', 'Threw him into a huge fire', 'Gave him gifts', 'Sent him on holiday'], answer: 1, why: 'They said, “Burn him and support your gods” (Qur’an 21:68).' },
-      { q: 'What did Allah command the fire?', options: ['Burn hotter', 'Be cool and safe for Ibrahim', 'Go out forever', 'Turn to water'], answer: 1, why: 'Allah said, “O fire, be coolness and safety for Ibrahim” (Qur’an 21:69).' },
-      { q: 'What special title did Allah give Ibrahim?', options: ['Friend of Allah (Khalilullah)', 'King of the world', 'The strongest man', 'The richest man'], answer: 0, why: 'Allah took Ibrahim as a close friend (Qur’an 4:125).' },
-      { q: 'A proud king argued with Ibrahim. Ibrahim challenged him to make the sun rise from…', options: ['The east', 'The west', 'The sea', 'Under the ground'], answer: 1, why: 'Allah brings the sun from the east — so bring it from the west! The king was left speechless (Qur’an 2:258).' },
-      { q: 'Ibrahim asked Allah to show him how He brings the dead back to life. What did Allah use?', options: ['Four birds', 'Two fish', 'A tree', 'A stone'], answer: 0, why: 'Allah told him to take four birds; they came flying back to him alive (Qur’an 2:260).' },
-      { q: 'The Qur’an describes Ibrahim as…', options: ['An idol maker', 'Upright and devoted to Allah alone (hanif)', 'A magician', 'A poet'], answer: 1, why: 'Ibrahim was upright, a Muslim, and never associated partners with Allah (Qur’an 3:67).' },
+      { img: 'idols', q: 'What did Ibrahim’s father and his people worship?', options: ['Allah alone', 'Idols (statues)', 'The sea', 'Nothing'], answer: 1, why: 'Ibrahim said to his father, “Do you take idols as gods?” (Qur’an 6:74).' },
+      { img: 'night', q: 'Ibrahim saw a star, the moon and the sun disappear. What did he realise?', options: ['They are gods', 'Only Allah, who never disappears, deserves worship', 'The sun is the strongest', 'Nothing'], answer: 1, why: 'He said, “I do not love things that set,” and turned to the One who created the heavens and earth (Qur’an 6:76–79).' },
+      { img: 'idols', q: 'What did Ibrahim do to the idols while the people were away?', options: ['Painted them', 'Broke them, except the biggest one', 'Hid them', 'Prayed to them'], answer: 1, why: 'He broke them into pieces, except the biggest one (Qur’an 21:58).' },
+      { img: 'idols', q: 'When the people asked who did it, Ibrahim told them to ask…', options: ['His father', 'The biggest idol', 'The king', 'The birds'], answer: 1, why: 'He said, “Ask them, if they can speak” — to show idols can’t do anything (Qur’an 21:63).' },
+      { img: 'fire', q: 'What did the angry people do to Ibrahim?', options: ['Made him king', 'Threw him into a huge fire', 'Gave him gifts', 'Sent him on holiday'], answer: 1, why: 'They said, “Burn him and support your gods” (Qur’an 21:68).' },
+      { img: 'light', q: 'What did Allah command the fire?', options: ['Burn hotter', 'Be cool and safe for Ibrahim', 'Go out forever', 'Turn to water'], answer: 1, why: 'Allah said, “O fire, be coolness and safety for Ibrahim” (Qur’an 21:69).' },
+      { img: 'heart', q: 'What special title did Allah give Ibrahim?', options: ['Friend of Allah (Khalilullah)', 'King of the world', 'The strongest man', 'The richest man'], answer: 0, why: 'Allah took Ibrahim as a close friend (Qur’an 4:125).' },
+      { img: 'sunset', q: 'A proud king argued with Ibrahim. Ibrahim challenged him to make the sun rise from…', options: ['The east', 'The west', 'The sea', 'Under the ground'], answer: 1, why: 'Allah brings the sun from the east — so bring it from the west! The king was left speechless (Qur’an 2:258).' },
+      { img: 'birds', q: 'Ibrahim asked Allah to show him how He brings the dead back to life. What did Allah use?', options: ['Four birds', 'Two fish', 'A tree', 'A stone'], answer: 0, why: 'Allah told him to take four birds; they came flying back to him alive (Qur’an 2:260).' },
+      { img: 'book', q: 'The Qur’an describes Ibrahim as…', options: ['An idol maker', 'Upright and devoted to Allah alone (hanif)', 'A magician', 'A poet'], answer: 1, why: 'Ibrahim was upright, a Muslim, and never associated partners with Allah (Qur’an 3:67).' },
     ],
   },
   {
@@ -5119,16 +5119,16 @@ const LEARN_LEVELS = [
     ar: 'إسماعيل والكعبة',
     intro: 'A mother’s trust in Allah, the spring of Zamzam, a great test of obedience, and the building of the Kaaba.',
     questions: [
-      { q: 'Where did Ibrahim leave Hajar and baby Ismail, trusting in Allah?', options: ['A busy city', 'A dry valley in Makkah', 'A forest', 'An island'], answer: 1, why: 'Ibrahim left his family in a valley without crops, near Allah’s sacred House (Qur’an 14:37).' },
-      { q: 'Looking for water, Hajar ran between which two hills?', options: ['Safa and Marwah', 'Uhud and Thawr', 'Judi and Sinai', 'Arafat and Mina'], answer: 0, why: 'Safa and Marwah are among the symbols of Allah (Qur’an 2:158), and pilgrims walk between them today.' },
-      { q: 'How many times did Hajar go between the two hills?', options: ['Three', 'Five', 'Seven', 'Ten'], answer: 2, why: 'She went seven times, which is why pilgrims do seven rounds (Sahih al-Bukhari 3364).' },
-      { q: 'What blessed water spring appeared for Hajar and Ismail?', options: ['The Nile', 'Zamzam', 'Kawthar', 'Jordan'], answer: 1, why: 'The angel Jibril struck the ground and the water of Zamzam gushed out (Sahih al-Bukhari 3364).' },
-      { q: 'Later, Ibrahim saw in a dream that he must sacrifice…', options: ['A camel', 'His son', 'His house', 'His money'], answer: 1, why: 'Ibrahim said, “O my son, I have seen in a dream that I sacrifice you” (Qur’an 37:102).' },
-      { q: 'What did Ismail say to his father?', options: ['“I’m running away”', '“Do what you are commanded — you will find me patient”', '“No!”', '“Ask someone else”'], answer: 1, why: 'Ismail said, “Do as you are commanded. You will find me, if Allah wills, of the patient” (Qur’an 37:102).' },
-      { q: 'What did Allah send in Ismail’s place?', options: ['A great ram', 'A bird', 'A lion', 'Nothing'], answer: 0, why: 'Allah ransomed him with a great sacrifice — a ram (Qur’an 37:107).' },
-      { q: 'Which Eid helps us remember this story?', options: ['Eid al-Fitr', 'Eid al-Adha', 'Both', 'Neither'], answer: 1, why: 'On Eid al-Adha, Muslims sacrifice an animal to remember the obedience of Ibrahim and Ismail.' },
-      { q: 'What did Ibrahim and Ismail build together?', options: ['A palace', 'The Kaaba', 'A ship', 'A tower'], answer: 1, why: 'Ibrahim and Ismail raised the foundations of the House, the Kaaba (Qur’an 2:127).' },
-      { q: 'Allah also gave Ibrahim the good news of another son. What was his name?', options: ['Ishaq', 'Yusuf', 'Musa', 'Dawud'], answer: 0, why: 'The angels gave Ibrahim and his wife Sarah the good news of Ishaq (Qur’an 11:71, 37:112).' },
+      { img: 'valley', q: 'Where did Ibrahim leave Hajar and baby Ismail, trusting in Allah?', options: ['A busy city', 'A dry valley in Makkah', 'A forest', 'An island'], answer: 1, why: 'Ibrahim left his family in a valley without crops, near Allah’s sacred House (Qur’an 14:37).' },
+      { img: 'hills', q: 'Looking for water, Hajar ran between which two hills?', options: ['Safa and Marwah', 'Uhud and Thawr', 'Judi and Sinai', 'Arafat and Mina'], answer: 0, why: 'Safa and Marwah are among the symbols of Allah (Qur’an 2:158), and pilgrims walk between them today.' },
+      { img: 'hills', q: 'How many times did Hajar go between the two hills?', options: ['Three', 'Five', 'Seven', 'Ten'], answer: 2, why: 'She went seven times, which is why pilgrims do seven rounds (Sahih al-Bukhari 3364).' },
+      { img: 'spring', q: 'What blessed water spring appeared for Hajar and Ismail?', options: ['The Nile', 'Zamzam', 'Kawthar', 'Jordan'], answer: 1, why: 'The angel Jibril struck the ground and the water of Zamzam gushed out (Sahih al-Bukhari 3364).' },
+      { img: 'night', q: 'Later, Ibrahim saw in a dream that he must sacrifice…', options: ['A camel', 'His son', 'His house', 'His money'], answer: 1, why: 'Ibrahim said, “O my son, I have seen in a dream that I sacrifice you” (Qur’an 37:102).' },
+      { img: 'heart', q: 'What did Ismail say to his father?', options: ['“I’m running away”', '“Do what you are commanded — you will find me patient”', '“No!”', '“Ask someone else”'], answer: 1, why: 'Ismail said, “Do as you are commanded. You will find me, if Allah wills, of the patient” (Qur’an 37:102).' },
+      { img: 'ram', q: 'What did Allah send in Ismail’s place?', options: ['A great ram', 'A bird', 'A lion', 'Nothing'], answer: 0, why: 'Allah ransomed him with a great sacrifice — a ram (Qur’an 37:107).' },
+      { img: 'eid', q: 'Which Eid helps us remember this story?', options: ['Eid al-Fitr', 'Eid al-Adha', 'Both', 'Neither'], answer: 1, why: 'On Eid al-Adha, Muslims sacrifice an animal to remember the obedience of Ibrahim and Ismail.' },
+      { img: 'kaaba', q: 'What did Ibrahim and Ismail build together?', options: ['A palace', 'The Kaaba', 'A ship', 'A tower'], answer: 1, why: 'Ibrahim and Ismail raised the foundations of the House, the Kaaba (Qur’an 2:127).' },
+      { img: 'night', q: 'Allah also gave Ibrahim the good news of another son. What was his name?', options: ['Ishaq', 'Yusuf', 'Musa', 'Dawud'], answer: 0, why: 'The angels gave Ibrahim and his wife Sarah the good news of Ishaq (Qur’an 11:71, 37:112).' },
     ],
   },
   {
@@ -5136,16 +5136,16 @@ const LEARN_LEVELS = [
     ar: 'يوسف عليه السلام',
     intro: 'The start of the best of stories: a special dream, jealous brothers, a deep well and a journey to Egypt.',
     questions: [
-      { q: 'What does the Qur’an call the story of Yusuf?', options: ['A sad tale', 'The best of stories', 'A short story', 'A mystery'], answer: 1, why: 'Allah says, “We tell you the best of stories” (Qur’an 12:3).' },
-      { q: 'Who was Yusuf’s father?', options: ['Ibrahim', 'Yaqub', 'Ismail', 'Nuh'], answer: 1, why: 'Yusuf’s father was Prophet Yaqub, the son of Ishaq (Qur’an 12:6).' },
-      { q: 'In Yusuf’s dream, what bowed down to him?', options: ['Eleven stars, the sun and the moon', 'Ten lions', 'The mountains', 'Seven cows'], answer: 0, why: 'He saw eleven stars and the sun and the moon bowing to him (Qur’an 12:4).' },
-      { q: 'What did Yaqub tell Yusuf about his dream?', options: ['Tell everyone', 'Don’t tell your brothers', 'Forget it', 'Write it down'], answer: 1, why: 'Yaqub said, “Do not tell your dream to your brothers, or they will plot against you” (Qur’an 12:5).' },
-      { q: 'Where did the jealous brothers throw Yusuf?', options: ['Into a river', 'Into a deep well', 'Into a cave', 'Into the desert'], answer: 1, why: 'They agreed to put him in the bottom of a well (Qur’an 12:15).' },
-      { q: 'What did the brothers tell their father had happened?', options: ['Yusuf ran away', 'A wolf ate him', 'He got lost', 'He went to Egypt'], answer: 1, why: 'They brought his shirt with false blood and said a wolf had eaten him (Qur’an 12:17–18).' },
-      { q: 'How did Yaqub respond to the sad news?', options: ['He shouted', 'With beautiful patience (sabrun jamil)', 'He gave up', 'He punished them'], answer: 1, why: 'Yaqub said, “Patience is most fitting, and Allah is the One whose help is sought” (Qur’an 12:18).' },
-      { q: 'Who found Yusuf in the well?', options: ['His brothers', 'Travellers looking for water', 'A king', 'An angel'], answer: 1, why: 'A group of travellers sent someone for water, and he found Yusuf when he lowered his bucket (Qur’an 12:19).' },
-      { q: 'What did the travellers do with Yusuf?', options: ['Took him home', 'Sold him for a few coins', 'Left him', 'Made him their leader'], answer: 1, why: 'They sold him for a small price — a few coins (Qur’an 12:20).' },
-      { q: 'Where was Yusuf taken to live?', options: ['Makkah', 'Egypt', 'Syria', 'Yemen'], answer: 1, why: 'A man from Egypt bought him and told his wife to treat him kindly (Qur’an 12:21).' },
+      { img: 'book', q: 'What does the Qur’an call the story of Yusuf?', options: ['A sad tale', 'The best of stories', 'A short story', 'A mystery'], answer: 1, why: 'Allah says, “We tell you the best of stories” (Qur’an 12:3).' },
+      { img: 'night', q: 'Who was Yusuf’s father?', options: ['Ibrahim', 'Yaqub', 'Ismail', 'Nuh'], answer: 1, why: 'Yusuf’s father was Prophet Yaqub, the son of Ishaq (Qur’an 12:6).' },
+      { img: 'night', q: 'In Yusuf’s dream, what bowed down to him?', options: ['Eleven stars, the sun and the moon', 'Ten lions', 'The mountains', 'Seven cows'], answer: 0, why: 'He saw eleven stars and the sun and the moon bowing to him (Qur’an 12:4).' },
+      { img: 'night', q: 'What did Yaqub tell Yusuf about his dream?', options: ['Tell everyone', 'Don’t tell your brothers', 'Forget it', 'Write it down'], answer: 1, why: 'Yaqub said, “Do not tell your dream to your brothers, or they will plot against you” (Qur’an 12:5).' },
+      { img: 'well', q: 'Where did the jealous brothers throw Yusuf?', options: ['Into a river', 'Into a deep well', 'Into a cave', 'Into the desert'], answer: 1, why: 'They agreed to put him in the bottom of a well (Qur’an 12:15).' },
+      { img: 'shirt', q: 'What did the brothers tell their father had happened?', options: ['Yusuf ran away', 'A wolf ate him', 'He got lost', 'He went to Egypt'], answer: 1, why: 'They brought his shirt with false blood and said a wolf had eaten him (Qur’an 12:17–18).' },
+      { img: 'heart', q: 'How did Yaqub respond to the sad news?', options: ['He shouted', 'With beautiful patience (sabrun jamil)', 'He gave up', 'He punished them'], answer: 1, why: 'Yaqub said, “Patience is most fitting, and Allah is the One whose help is sought” (Qur’an 12:18).' },
+      { img: 'well', q: 'Who found Yusuf in the well?', options: ['His brothers', 'Travellers looking for water', 'A king', 'An angel'], answer: 1, why: 'A group of travellers sent someone for water, and he found Yusuf when he lowered his bucket (Qur’an 12:19).' },
+      { img: 'coins', q: 'What did the travellers do with Yusuf?', options: ['Took him home', 'Sold him for a few coins', 'Left him', 'Made him their leader'], answer: 1, why: 'They sold him for a small price — a few coins (Qur’an 12:20).' },
+      { img: 'pyramids', q: 'Where was Yusuf taken to live?', options: ['Makkah', 'Egypt', 'Syria', 'Yemen'], answer: 1, why: 'A man from Egypt bought him and told his wife to treat him kindly (Qur’an 12:21).' },
     ],
   },
   {
@@ -5153,16 +5153,16 @@ const LEARN_LEVELS = [
     ar: 'يوسف في مصر',
     intro: 'Part two of Yusuf’s story: prison, the king’s dream, a famine, and a family brought back together with forgiveness.',
     questions: [
-      { q: 'In Egypt, Yusuf was blamed for something he did not do. Where was he sent?', options: ['To prison', 'Back home', 'To the army', 'To a ship'], answer: 0, why: 'Even though he was innocent, they decided to put him in prison for a time (Qur’an 12:35).' },
-      { q: 'Yusuf said he would rather go to prison than…', options: ['Eat bad food', 'Disobey Allah', 'Work hard', 'Leave Egypt'], answer: 1, why: 'Yusuf said, “My Lord, prison is dearer to me than what they call me to” (Qur’an 12:33).' },
-      { q: 'Two young men in prison asked Yusuf to explain their…', options: ['Letters', 'Dreams', 'Drawings', 'Maps'], answer: 1, why: 'Two young men entered prison with him and asked him to explain their dreams (Qur’an 12:36).' },
-      { q: 'Before explaining the dreams, what did Yusuf teach them?', options: ['How to escape', 'To worship Allah alone', 'How to cook', 'A song'], answer: 1, why: 'Yusuf told them the command belongs only to Allah, and to worship none but Him (Qur’an 12:39–40).' },
-      { q: 'The king dreamed of seven fat cows being eaten by…', options: ['Seven lions', 'Seven thin cows', 'Seven birds', 'Seven fish'], answer: 1, why: 'The king saw seven fat cows eaten by seven thin ones, and seven green ears of grain and seven dry (Qur’an 12:43).' },
-      { q: 'What did Yusuf say the king’s dream meant?', options: ['A war was coming', 'Seven good years, then seven years of famine', 'The king would be rich', 'It meant nothing'], answer: 1, why: 'Seven years of good harvest, then seven hard years — so store the grain (Qur’an 12:47–48).' },
-      { q: 'What job did Yusuf ask to be given?', options: ['Head of the army', 'In charge of the land’s storehouses', 'The king’s cook', 'A gardener'], answer: 1, why: 'Yusuf said, “Put me in charge of the storehouses of the land; I am a careful keeper” (Qur’an 12:55).' },
-      { q: 'During the famine, who came to Egypt asking for food?', options: ['Yusuf’s brothers', 'The travellers', 'The two prisoners', 'An army'], answer: 0, why: 'Yusuf’s brothers came and entered upon him; he knew them, but they did not know him (Qur’an 12:58).' },
-      { q: 'When his brothers finally knew who he was, what did Yusuf say?', options: ['“I will punish you”', '“No blame on you today — may Allah forgive you”', '“Go away”', '“Say sorry 100 times”'], answer: 1, why: 'Yusuf said, “No blame will there be upon you today. Allah will forgive you” (Qur’an 12:92).' },
-      { q: 'What happened when Yusuf’s shirt was placed over Yaqub’s face?', options: ['Nothing', 'His eyesight came back', 'He fell asleep', 'He became young'], answer: 1, why: 'When the shirt was cast over his face, Yaqub could see again (Qur’an 12:93, 12:96).' },
+      { img: 'prison', q: 'In Egypt, Yusuf was blamed for something he did not do. Where was he sent?', options: ['To prison', 'Back home', 'To the army', 'To a ship'], answer: 0, why: 'Even though he was innocent, they decided to put him in prison for a time (Qur’an 12:35).' },
+      { img: 'prison', q: 'Yusuf said he would rather go to prison than…', options: ['Eat bad food', 'Disobey Allah', 'Work hard', 'Leave Egypt'], answer: 1, why: 'Yusuf said, “My Lord, prison is dearer to me than what they call me to” (Qur’an 12:33).' },
+      { img: 'night', q: 'Two young men in prison asked Yusuf to explain their…', options: ['Letters', 'Dreams', 'Drawings', 'Maps'], answer: 1, why: 'Two young men entered prison with him and asked him to explain their dreams (Qur’an 12:36).' },
+      { img: 'book', q: 'Before explaining the dreams, what did Yusuf teach them?', options: ['How to escape', 'To worship Allah alone', 'How to cook', 'A song'], answer: 1, why: 'Yusuf told them the command belongs only to Allah, and to worship none but Him (Qur’an 12:39–40).' },
+      { img: 'cows', q: 'The king dreamed of seven fat cows being eaten by…', options: ['Seven lions', 'Seven thin cows', 'Seven birds', 'Seven fish'], answer: 1, why: 'The king saw seven fat cows eaten by seven thin ones, and seven green ears of grain and seven dry (Qur’an 12:43).' },
+      { img: 'wheat', q: 'What did Yusuf say the king’s dream meant?', options: ['A war was coming', 'Seven good years, then seven years of famine', 'The king would be rich', 'It meant nothing'], answer: 1, why: 'Seven years of good harvest, then seven hard years — so store the grain (Qur’an 12:47–48).' },
+      { img: 'wheat', q: 'What job did Yusuf ask to be given?', options: ['Head of the army', 'In charge of the land’s storehouses', 'The king’s cook', 'A gardener'], answer: 1, why: 'Yusuf said, “Put me in charge of the storehouses of the land; I am a careful keeper” (Qur’an 12:55).' },
+      { img: 'pyramids', q: 'During the famine, who came to Egypt asking for food?', options: ['Yusuf’s brothers', 'The travellers', 'The two prisoners', 'An army'], answer: 0, why: 'Yusuf’s brothers came and entered upon him; he knew them, but they did not know him (Qur’an 12:58).' },
+      { img: 'heart', q: 'When his brothers finally knew who he was, what did Yusuf say?', options: ['“I will punish you”', '“No blame on you today — may Allah forgive you”', '“Go away”', '“Say sorry 100 times”'], answer: 1, why: 'Yusuf said, “No blame will there be upon you today. Allah will forgive you” (Qur’an 12:92).' },
+      { img: 'shirt', q: 'What happened when Yusuf’s shirt was placed over Yaqub’s face?', options: ['Nothing', 'His eyesight came back', 'He fell asleep', 'He became young'], answer: 1, why: 'When the shirt was cast over his face, Yaqub could see again (Qur’an 12:93, 12:96).' },
     ],
   },
   {
@@ -5170,19 +5170,84 @@ const LEARN_LEVELS = [
     ar: 'أيوب وشعيب',
     intro: 'Prophet Ayyub shows us patience in hard times, and Prophet Shu‘ayb teaches us to be honest in everything we do.',
     questions: [
-      { q: 'Prophet Ayyub is best known for his…', options: ['Strength', 'Patience', 'Wealth', 'Speed'], answer: 1, why: 'Allah says, “We found him patient — an excellent servant” (Qur’an 38:44).' },
-      { q: 'What kind of test did Ayyub go through?', options: ['A long illness and great loss', 'A running race', 'A school exam', 'A sea journey'], answer: 0, why: 'Ayyub was tested with harm and suffering, yet he kept turning to Allah (Qur’an 21:83–84).' },
-      { q: 'What did Ayyub say when he made dua?', options: ['“Why me?”', '“Harm has touched me, and You are the Most Merciful of the merciful”', '“I give up”', 'He never made dua'], answer: 1, why: 'Ayyub called his Lord: “Harm has touched me, and You are the Most Merciful of the merciful” (Qur’an 21:83).' },
-      { q: 'Allah told Ayyub to strike the ground with his foot. What appeared?', options: ['Gold', 'A cool spring to wash in and drink', 'A tree', 'A house'], answer: 1, why: '“Strike with your foot — this is a cool spring for bathing and drinking” (Qur’an 38:42).' },
-      { q: 'After his patience, what did Allah give back to Ayyub?', options: ['Nothing', 'His health and his family, and more besides', 'Only a horse', 'A crown'], answer: 1, why: 'Allah removed his harm and gave him back his family, and the like of them with them (Qur’an 21:84).' },
-      { q: 'Prophet Shu‘ayb was sent to which people?', options: ['Madyan', '‘Ad', 'Thamud', 'Egypt'], answer: 0, why: 'Allah sent Shu‘ayb to the people of Madyan (Qur’an 7:85).' },
-      { q: 'What were the people of Madyan doing wrong in the market?', options: ['Selling too cheaply', 'Cheating with weights and measures', 'Giving food away', 'Closing early'], answer: 1, why: 'They gave short measure and short weight, cheating people out of what was theirs (Qur’an 11:84–85).' },
-      { q: 'What did Shu‘ayb tell them to do?', options: ['Give full measure and weight, fairly', 'Cheat even more', 'Stop selling', 'Move away'], answer: 0, why: '“Give full measure and weight in justice, and do not deprive people of their things” (Qur’an 11:85).' },
-      { q: 'How were the people of Madyan punished for refusing?', options: ['A flood', 'A mighty blast and earthquake', 'A wind', 'They weren’t punished'], answer: 1, why: 'The earthquake and a mighty blast seized those who did wrong (Qur’an 7:91, 11:94).' },
-      { q: 'Who did Allah save?', options: ['Shu‘ayb and the believers with him', 'Only the rich', 'No one', 'The cheaters'], answer: 0, why: 'Allah saved Shu‘ayb and those who believed with him, by His mercy (Qur’an 11:94).' },
+      { img: 'heart', q: 'Prophet Ayyub is best known for his…', options: ['Strength', 'Patience', 'Wealth', 'Speed'], answer: 1, why: 'Allah says, “We found him patient — an excellent servant” (Qur’an 38:44).' },
+      { img: 'night', q: 'What kind of test did Ayyub go through?', options: ['A long illness and great loss', 'A running race', 'A school exam', 'A sea journey'], answer: 0, why: 'Ayyub was tested with harm and suffering, yet he kept turning to Allah (Qur’an 21:83–84).' },
+      { img: 'light', q: 'What did Ayyub say when he made dua?', options: ['“Why me?”', '“Harm has touched me, and You are the Most Merciful of the merciful”', '“I give up”', 'He never made dua'], answer: 1, why: 'Ayyub called his Lord: “Harm has touched me, and You are the Most Merciful of the merciful” (Qur’an 21:83).' },
+      { img: 'spring', q: 'Allah told Ayyub to strike the ground with his foot. What appeared?', options: ['Gold', 'A cool spring to wash in and drink', 'A tree', 'A house'], answer: 1, why: '“Strike with your foot — this is a cool spring for bathing and drinking” (Qur’an 38:42).' },
+      { img: 'sunrise', q: 'After his patience, what did Allah give back to Ayyub?', options: ['Nothing', 'His health and his family, and more besides', 'Only a horse', 'A crown'], answer: 1, why: 'Allah removed his harm and gave him back his family, and the like of them with them (Qur’an 21:84).' },
+      { img: 'valley', q: 'Prophet Shu‘ayb was sent to which people?', options: ['Madyan', '‘Ad', 'Thamud', 'Egypt'], answer: 0, why: 'Allah sent Shu‘ayb to the people of Madyan (Qur’an 7:85).' },
+      { img: 'scales', q: 'What were the people of Madyan doing wrong in the market?', options: ['Selling too cheaply', 'Cheating with weights and measures', 'Giving food away', 'Closing early'], answer: 1, why: 'They gave short measure and short weight, cheating people out of what was theirs (Qur’an 11:84–85).' },
+      { img: 'scales', q: 'What did Shu‘ayb tell them to do?', options: ['Give full measure and weight, fairly', 'Cheat even more', 'Stop selling', 'Move away'], answer: 0, why: '“Give full measure and weight in justice, and do not deprive people of their things” (Qur’an 11:85).' },
+      { img: 'quake', q: 'How were the people of Madyan punished for refusing?', options: ['A flood', 'A mighty blast and earthquake', 'A wind', 'They weren’t punished'], answer: 1, why: 'The earthquake and a mighty blast seized those who did wrong (Qur’an 7:91, 11:94).' },
+      { img: 'light', q: 'Who did Allah save?', options: ['Shu‘ayb and the believers with him', 'Only the rich', 'No one', 'The cheaters'], answer: 0, why: 'Allah saved Shu‘ayb and those who believed with him, by His mercy (Qur’an 11:94).' },
     ],
   },
 ];
+
+/* ---- Learn: 2D picture hints (flat vector, 16:9). Prophets and angels are
+   never drawn; each scene shows objects from the story instead. ---- */
+const LS_SKY = { day:['#6fbfee','#d8f0ff','#e8c890'], dawn:['#34477f','#f5ad74','#c98d5c'], dusk:['#2a1c48','#e27a58','#7a4a38'],
+  night:['#070b1f','#1f2c58','#1a1f3a'], gold:['#e9952f','#ffe3a0','#dba15a'], storm:['#3a4356','#8d99aa','#6f6a60'] };
+const LS_STARS = Array.from({ length: 30 }, (_, i) => `<circle class="ls-tw" style="animation-delay:${(i * 0.37 % 3).toFixed(2)}s" cx="${(i * 97) % 640}" cy="${(i * 53) % 190 + 10}" r="${i % 3 ? 1.4 : 2.3}" fill="#fff"/>`).join('');
+const LS_MOON = '<circle cx="520" cy="72" r="28" fill="#fff4cf"/><circle cx="534" cy="62" r="26" fill="#0b1029"/>';
+const lsSun = (x, y, r = 40) => `<circle class="ls-glow" cx="${x}" cy="${y}" r="${r * 2}" fill="url(#lsg)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffd45a"/>`;
+const lsWave = (y, c, cls) => `<path class="${cls}" d="M-80 ${y} q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V380 H-80Z" fill="${c}"/>`;
+const LS_SEA = lsWave(262, '#2f86c9', 'ls-wv') + lsWave(290, '#1f6aa8', 'ls-wv2');
+const lsTree = (x, s = 1, fruit = '') => `<g transform="translate(${x} 300) scale(${s})"><rect x="-8" y="-90" width="16" height="90" fill="#7a5233"/><circle cx="0" cy="-112" r="46" fill="#3f9a4f"/><circle cx="-34" cy="-90" r="30" fill="#4caf5a"/><circle cx="34" cy="-92" r="30" fill="#4caf5a"/>${fruit}</g>`;
+const lsCloud = (x, y, s = 1, c = '#fff') => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><ellipse rx="52" ry="24"/><circle cx="-20" cy="-14" r="24"/><circle cx="18" cy="-20" r="30"/></g>`;
+const lsCow = (x, fat) => { const c = fat ? '#f5ede2' : '#a8916f', l = fat ? '#5a4636' : '#7d6a4f', a = fat ? 40 : 30, b = fat ? 18 : 14;
+  return `<g transform="translate(${x} 258)"><path d="M${-a} 8v36M${-b} 8v36M${b} 8v36M${a} 8v36" stroke="${l}" stroke-width="7"/><ellipse rx="${fat ? 62 : 44}" ry="${fat ? 34 : 15}" fill="${c}"/>${fat ? '<ellipse cx="-15" cy="-8" rx="16" ry="10" fill="#5a4636"/>' : ''}<ellipse cx="${fat ? 68 : 50}" cy="-16" rx="18" ry="14" fill="${c}"/></g>`; };
+const LS_ARK = '<path d="M200 236h240l-32 48H232Z" fill="#8a5a33"/><rect x="250" y="198" width="140" height="38" fill="#b98352"/><path d="M240 198l80-38 80 38Z" fill="#6e4426"/><path d="M272 214h16M312 214h16M352 214h16" stroke="#ffd45a" stroke-width="8"/>';
+const LS_SCENES = {
+  earth: ['night', LS_STARS + '<circle cx="320" cy="175" r="100" fill="#9fd4ff" opacity=".18"/><g class="ls-rot" style="transform-origin:320px 175px"><circle cx="320" cy="175" r="90" fill="#2f7fd6"/><path d="M262 118c22-16 54-10 58 12s-28 32-44 26-30-22-14-38ZM338 192c26-6 48 10 42 32s-38 22-52 6 0-32 10-38ZM246 204c12-6 28 0 24 14s-22 10-26 2z" fill="#4caf6a"/></g>', 0, 'The earth turning in space'],
+  sunrise: ['dawn', '<g class="ls-rot" style="transform-origin:320px 280px">' + Array.from({ length: 12 }, (_, i) => `<path d="M320 280L${320 + 300 * Math.cos(i * Math.PI / 6)} ${280 + 300 * Math.sin(i * Math.PI / 6)}" stroke="#ffe6a6" stroke-opacity=".35" stroke-width="18"/>`).join('') + '</g>' + lsSun(320, 280, 62), 1, 'The sun rising'],
+  light: ['night', LS_STARS + '<circle class="ls-glow" cx="320" cy="165" r="130" fill="url(#lsg)"/><circle cx="320" cy="165" r="36" fill="#fffbe6"/><g class="ls-bob" fill="#fff8d6"><circle cx="220" cy="120" r="8"/><circle cx="420" cy="110" r="10"/><circle cx="250" cy="230" r="6"/><circle cx="400" cy="235" r="7"/></g>', 1, 'A bright, glowing light'],
+  water: ['day', lsCloud(140, 70, .9) + lsCloud(500, 90, .7) + '<path class="ls-drop" d="M320 40c16 24 24 36 24 48a24 24 0 0 1-48 0c0-12 8-24 24-48Z" fill="#4aa6e0"/>' + LS_SEA + '<path d="M330 262c0-30 10-46 30-52-4 20-14 34-30 40 4-26-6-40-22-44 10 18 14 34 12 56Z" fill="#4caf5a"/>', 0, 'Water, and a green plant growing'],
+  fire: ['dusk', '<circle class="ls-glow" cx="320" cy="220" r="150" fill="url(#lsf)"/><g class="ls-fl" style="transform-origin:320px 290px"><path d="M320 110c42 52 72 92 72 134a72 72 0 0 1-144 0c0-32 22-52 32-84 10 26 20 32 26 32 0-32 4-58 14-82Z" fill="#ff6a2b"/><path d="M320 186c22 26 36 46 36 68a36 36 0 0 1-72 0c0-22 14-42 36-68Z" fill="#ffd45a"/></g>', 1, 'A big fire'],
+  footprints: ['dawn', lsSun(500, 120, 34) + '<g fill="#8a5d3a">' + [0, 1, 2, 3, 4, 5].map((i) => `<ellipse class="ls-pop" style="animation-delay:${i * .35}s" cx="${150 + i * 66}" cy="${322 - i * 6 + (i % 2) * 14}" rx="14" ry="8"/>`).join('') + '</g>', 1, 'The first footprints on the earth'],
+  clay: ['day', lsSun(520, 80, 30) + '<path d="M180 300c30-70 250-70 280 0Z" fill="#a9643c"/><g class="ls-bob"><path d="M290 160h60l-6 22c24 10 32 32 26 54h-100c-6-22 2-44 26-54Z" fill="#c8794a"/><path d="M286 160h68" stroke="#8f4f2c" stroke-width="8" stroke-linecap="round"/></g>', 1, 'Clay from the earth'],
+  heart: ['dawn', '<circle class="ls-glow" cx="320" cy="170" r="140" fill="url(#lsg)"/><path class="ls-beat" style="transform-origin:320px 175px" d="M320 255s-92-56-92-118a50 50 0 0 1 92-28 50 50 0 0 1 92 28c0 62-92 118-92 118Z" fill="#e2435a"/>', 1, 'A glowing heart'],
+  book: ['night', LS_STARS + '<circle class="ls-glow" cx="320" cy="200" r="150" fill="url(#lsg)"/><g class="ls-bob"><path d="M320 150c-50-26-110-26-150-10v130c40-16 100-16 150 10Z" fill="#f6f0e2"/><path d="M320 150c50-26 110-26 150-10v130c-40-16-100-16-150 10Z" fill="#ece3cf"/><path d="M320 150v130M195 175h95M195 200h95M195 225h80M350 175h95M350 200h95M350 225h80" stroke="#c9b98f" stroke-width="4"/></g>', 0, 'An open book glowing in the night'],
+  garden: ['day', lsCloud(150, 70, .8) + lsTree(120, .9) + lsTree(520, 1.1) + lsTree(330, .7) + '<path d="M0 316C200 290 440 338 640 302V330C440 360 200 318 0 346Z" fill="#5fb8e8"/>', 1, 'A beautiful garden with a river', '#7cc56b'],
+  tree: ['day', lsSun(520, 70, 30) + lsTree(320, 1.4, '<g fill="#e2435a"><circle cx="-20" cy="-118" r="7"/><circle cx="18" cy="-100" r="7"/><circle cx="-38" cy="-86" r="6"/><circle cx="36" cy="-84" r="6"/></g>'), 1, 'One tree with fruit', '#7cc56b'],
+  shadow: ['dusk', '<g class="ls-sw" style="transform-origin:320px 170px" fill="none" stroke="#2b2440" stroke-linecap="round" opacity=".9"><path d="M320 90c64 0 94 42 72 84s-84 42-94 0 42-52 64-20" stroke-width="22"/><path d="M220 210c-30-40 0-80 40-70" stroke-width="12"/><path d="M430 120c40 20 30 70-10 74" stroke-width="12"/></g>', 1, 'A dark, swirling whisper'],
+  gifts: ['dusk', '<path class="ls-glow" d="M200 0h60l20 230h-100Z" fill="#fff3c4" opacity=".35"/><rect x="180" y="230" width="100" height="60" fill="#8d7a66"/><rect x="360" y="230" width="100" height="60" fill="#6c5d4f"/><path d="M190 230c10-24 70-24 80 0Z" fill="#e7c36a"/><path d="M370 230c10-24 70-24 80 0Z" fill="#9b8a5c"/>', 1, 'Two gifts, one lit by light from above'],
+  night: ['night', LS_STARS + LS_MOON, 1, 'A quiet night sky'],
+  crow: ['dusk', lsSun(140, 230, 30) + '<g class="ls-hop"><path d="M315 282v16M332 282v16" stroke="#15151c" stroke-width="4"/><ellipse cx="320" cy="262" rx="42" ry="23" fill="#15151c"/><path d="M284 256l-34-8 34 20Z" fill="#15151c"/><circle cx="362" cy="242" r="15" fill="#15151c"/><path d="M374 240l20 5-20 6Z" fill="#555"/><circle cx="366" cy="238" r="2.5" fill="#fff"/></g><path d="M380 300q20-14 50 0" stroke="#5a3a2a" stroke-width="6" fill="none"/>', 1, 'A crow scratching the ground'],
+  ark: ['storm', lsCloud(140, 60, 1, '#5d6678') + lsCloud(480, 50, 1.2, '#4f5869') + '<g class="ls-bob">' + LS_ARK + '</g>' + LS_SEA, 0, 'A big wooden ship on the waves'],
+  mountain: ['dawn', lsSun(150, 110, 30) + '<path d="M120 300L320 116 520 300Z" fill="#6b5b4b"/><g transform="translate(320 116) scale(.32) translate(-320 -284)">' + LS_ARK + '</g>' + lsWave(300, '#2f86c9', 'ls-wv'), 0, 'A ship resting on a mountain top'],
+  rain: ['storm', '<g class="ls-rain" stroke="#bcdcf5" stroke-width="3" stroke-linecap="round">' + Array.from({ length: 22 }, (_, i) => `<path d="M${30 + i * 28} ${110 + (i % 4) * 30}l-8 22"/>`).join('') + '</g>' + lsCloud(160, 70, 1.3, '#6b7487') + lsCloud(440, 64, 1.5, '#5d6678'), 1, 'Rain falling from clouds'],
+  pillars: ['dusk', lsSun(520, 140, 30) + [120, 210, 300, 390, 480].map((x, i) => `<rect x="${x}" y="${90 + (i % 2) * 30}" width="40" height="${210 - (i % 2) * 30}" fill="#c9a77d"/><rect x="${x - 8}" y="${82 + (i % 2) * 30}" width="56" height="14" fill="#e0c093"/>`).join(''), 1, 'A city of tall pillars'],
+  wind: ['storm', '<g class="ls-blow" fill="none" stroke="#e5edf5" stroke-linecap="round" stroke-width="6" opacity=".8"><path d="M40 120h300q40 0 40-30t-30-28"/><path d="M80 180h420q40 0 40 30t-30 28"/><path d="M20 240h260"/><path d="M360 90h200"/></g>', 1, 'A strong, cold wind'],
+  rock: ['dusk', '<path d="M40 300V130q70-46 150-22t170-4 240 34V300Z" fill="#b5784f"/>' + [120, 230, 340, 450].map((x, i) => `<path d="M${x} ${300 - (i % 2) * 40}v-60a26 26 0 0 1 52 0v60Z" fill="#5a3526"/>`).join(''), 1, 'Homes carved into rock'],
+  camel: ['dusk', lsSun(140, 220, 34) + '<g class="ls-bob" fill="#c8955c"><path d="M260 240v60M290 240v60M360 240v60M390 240v60" stroke="#a87743" stroke-width="12"/><ellipse cx="325" cy="230" rx="80" ry="34"/><ellipse cx="325" cy="196" rx="40" ry="30"/><path d="M395 222l30-70 18 6-22 72Z"/><ellipse cx="440" cy="150" rx="24" ry="13"/></g>', 1, 'A camel in the desert'],
+  quake: ['storm', '<g class="ls-shake"><path d="M0 290Q160 272 320 288T640 284V360H0Z" fill="#6f6a60"/><path d="M180 290l40 22-20 18 46 30M420 286l-30 26 34 14-20 34" stroke="#2a2622" stroke-width="7" fill="none"/></g>', 0, 'The ground shaking and cracking'],
+  idols: ['dusk', '<rect x="300" y="130" width="60" height="170" rx="6" fill="#8d8478"/><circle cx="330" cy="114" r="26" fill="#8d8478"/><rect x="170" y="220" width="40" height="80" fill="#9b9286"/><path d="M215 300l40-14 6 14Z" fill="#9b9286"/><rect transform="rotate(70 460 290)" x="430" y="270" width="40" height="70" fill="#9b9286"/><circle cx="520" cy="292" r="16" fill="#9b9286"/>', 1, 'Stone idols, most of them broken'],
+  sunset: ['dusk', lsSun(470, 260, 50), 1, 'The sun setting in the west'],
+  birds: ['day', lsCloud(130, 90, .8) + lsCloud(500, 70) + '<g class="ls-fly" fill="none" stroke="#2c2c38" stroke-width="5" stroke-linecap="round">' + [[220, 150], [300, 110], [370, 165], [440, 120]].map(([x, y]) => `<path d="M${x - 22} ${y}q11-12 22 0q11-12 22 0"/>`).join('') + '</g>', 1, 'Four birds flying'],
+  valley: ['day', lsSun(500, 80, 32) + '<path d="M0 300L120 150 230 300ZM400 300L520 130 640 300Z" fill="#9b6b44"/>', 1, 'A dry desert valley between mountains'],
+  hills: ['day', lsSun(320, 80, 30) + '<path d="M60 300q80-120 160 0ZM420 300q80-120 160 0Z" fill="#b08455"/><g fill="#fff3c4">' + [0, 1, 2, 3, 4, 5, 6].map((i) => `<circle class="ls-pop" style="animation-delay:${i * .3}s" cx="${210 + i * 36}" cy="296" r="5"/>`).join('') + '</g>', 1, 'Two hills with a path between them'],
+  spring: ['day', lsSun(520, 70, 30) + '<ellipse cx="320" cy="300" rx="120" ry="18" fill="#3a95d6"/><g class="ls-spray" fill="none" stroke="#7cc6f0" stroke-width="7" stroke-linecap="round"><path d="M320 296q-60-120-110-20"/><path d="M320 296q60-120 110-20"/><path d="M320 296v-110"/></g>', 1, 'A spring of water bursting from the ground'],
+  ram: ['dawn', lsSun(140, 140, 30) + '<g class="ls-bob"><path d="M280 260v38M300 262v36M350 262v36M370 260v38" stroke="#5a4a3a" stroke-width="8"/><g fill="#f4efe6"><circle cx="290" cy="235" r="28"/><circle cx="325" cy="225" r="32"/><circle cx="360" cy="235" r="28"/><circle cx="325" cy="250" r="30"/></g><ellipse cx="400" cy="214" rx="20" ry="16" fill="#5a4a3a"/><path d="M392 202a16 16 0 1 0 14 22" stroke="#c9a87a" stroke-width="7" fill="none"/></g>', 1, 'A ram with curled horns'],
+  eid: ['night', LS_STARS + '<path d="M300 60a60 60 0 1 0 60 92 50 50 0 1 1-60-92Z" fill="#ffd45a"/>' + [180, 450].map((x, i) => `<g class="ls-swing" style="transform-origin:${x}px 0;animation-delay:${i * .6}s"><path d="M${x} 0v120" stroke="#c9a87a" stroke-width="3"/><rect x="${x - 18}" y="120" width="36" height="50" rx="8" fill="#e2435a"/><rect x="${x - 10}" y="130" width="20" height="30" rx="4" fill="#ffe6a6"/></g>`).join(''), 1, 'A crescent moon and Eid lanterns'],
+  kaaba: ['night', LS_STARS + '<path d="M250 140l90-20 70 26v150l-70 10-90-14Z" fill="#141414"/><path d="M340 120v186" stroke="#2a2a2a" stroke-width="3"/><path d="M250 170l90-14 70 18" stroke="#d4a537" stroke-width="12" fill="none"/>', 1, 'The Kaaba at night', '#d9d4c7'],
+  well: ['dusk', '<path d="M240 140h160M260 140v70M380 140v70" stroke="#6e4426" stroke-width="10"/><path d="M250 128l70-36 70 36Z" fill="#8a5a33"/><path d="M320 140v40" stroke="#c9a87a" stroke-width="3"/><rect class="ls-bob" x="306" y="178" width="28" height="24" fill="#7a5233"/><path d="M240 210h160v80H240Z" fill="#8f8a80"/><path d="M240 236h160M240 262h160M290 210v26M350 236v26M300 262v28" stroke="#6d6860" stroke-width="3"/>', 1, 'An old stone well'],
+  shirt: ['dawn', '<path d="M140 110h360" stroke="#7a5233" stroke-width="5"/><g class="ls-swing" style="transform-origin:320px 110px"><path d="M280 110h80l60 40-24 34-26-16v120h-100V168l-26 16-24-34Z" fill="#efe6d4"/><path d="M300 110q20 22 40 0" stroke="#c9b98f" stroke-width="4" fill="none"/></g>', 1, 'A shirt hanging on a line'],
+  coins: ['day', lsSun(520, 70, 30) + '<g fill="#e7b73c" stroke="#b8862a" stroke-width="3">' + [0, 1, 2, 3].map((i) => `<ellipse cx="320" cy="${290 - i * 16}" rx="44" ry="12"/>`).join('') + '<ellipse class="ls-drop" cx="250" cy="120" rx="20" ry="20"/><ellipse class="ls-drop" style="animation-delay:.8s" cx="390" cy="100" rx="18" ry="18"/></g>', 1, 'A few gold coins'],
+  pyramids: ['gold', lsSun(480, 90, 34) + '<path d="M80 300L200 160 320 300ZM260 300L400 130 540 300Z" fill="#c8915a"/><path d="M200 160L320 300H230ZM400 130L540 300H430Z" fill="#a8743f"/>', 1, 'The pyramids of Egypt'],
+  prison: ['night', LS_STARS + LS_MOON + '<path d="M0 0h640v360H0ZM230 70v170h180V70Z" fill="#4a4540" fill-rule="evenodd"/><path d="M265 70v170M300 70v170M340 70v170M375 70v170" stroke="#262320" stroke-width="10"/><path d="M0 60h230M410 60h230M0 150h230M410 150h230M0 260h640" stroke="#3a3632" stroke-width="4"/>', 0, 'A prison window with bars'],
+  cows: ['day', lsCow(140, 1) + lsCow(300, 1) + lsCow(450, 0) + lsCow(560, 0), 1, 'Fat cows and thin cows', '#7cc56b'],
+  wheat: ['gold', lsSun(520, 80, 30) + '<g class="ls-sway" style="transform-origin:320px 300px">' + [200, 260, 320, 380, 440].map((x) => `<path d="M${x} 300V150" stroke="#b9862f" stroke-width="5"/>` + [0, 1, 2, 3, 4].map((j) => `<ellipse cx="${x + (j % 2 ? 9 : -9)}" cy="${160 + j * 16}" rx="7" ry="12" fill="#e6b54a"/>`).join('')).join('') + '</g>', 1, 'Golden wheat'],
+  scales: ['day', '<path d="M320 100v190M270 300h100" stroke="#6e4426" stroke-width="10"/><g class="ls-tilt" style="transform-origin:320px 110px"><path d="M190 110h260" stroke="#b8862a" stroke-width="8"/><path d="M200 110l-30 80h60ZM440 110l-30 80h60Z" fill="none" stroke="#b8862a" stroke-width="3"/><path d="M160 190h80a40 18 0 0 1-80 0ZM400 190h80a40 18 0 0 1-80 0Z" fill="#e7b73c"/></g>', 1, 'A balance scale for weighing fairly'],
+};
+function LearnScene({ k }){
+  const sc = LS_SCENES[k];
+  if (!sc) return null;
+  const [skyKey, fg, ground, alt, gc] = sc;
+  const [top, bottom, g] = LS_SKY[skyKey];
+  const svg = `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient><radialGradient id="lsg"><stop offset="0" stop-color="#fff6d0" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient><radialGradient id="lsf"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient></defs><rect width="640" height="360" fill="url(#lssky)"/><g class="ls-zoom">${ground ? `<path d="M0 300Q160 276 320 296T640 290V360H0Z" fill="${gc || g}"/>` : ''}${fg}${ground ? `<path d="M0 330Q200 312 400 330T640 326V360H0Z" fill="${gc || g}" opacity=".7"/>` : ''}</g></svg>`;
+  return html`<div class="lr-scene" role="img" aria-label=${alt} dangerouslySetInnerHTML=${{ __html: svg }}></div>`;
+}
 
 function LearnSection(){
   const ref = useReveal();
@@ -5262,6 +5327,7 @@ function LearnLesson({ idx, data, onFinish, onExit }){
   if (n === -1) return html`
     <section class="section shell lr-lesson">
       <div class="lr-card lr-center">
+        <${LearnScene} k=${qs[0].img} />
         <div class="lr-ar" lang="ar" dir="rtl">${data.ar}</div>
         <h2>Level ${idx + 1}: ${data.title}</h2>
         <p>${data.intro}</p>
@@ -5293,6 +5359,7 @@ function LearnLesson({ idx, data, onFinish, onExit }){
         </div>
       </div>
       <div class="lr-card">
+        <${LearnScene} key=${n} k=${q.img} />
         <p class="lr-muted">Question ${n + 1} of ${qs.length}</p>
         <h3 class="lr-q">${q.q}</h3>
         <div class="lr-opts">
