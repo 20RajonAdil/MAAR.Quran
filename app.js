@@ -5029,6 +5029,23 @@ const LEARN_LEVELS = [
       { q: 'Who did Allah create as Adam’s wife?', options: ['Hawwa (Eve)', 'Maryam', 'Khadijah', 'Asiyah'], answer: 0, why: 'Allah created Hawwa so Adam would have a partner (Qur’an 4:1).' },
     ],
   },
+  {
+    title: 'Adam in Jannah',
+    ar: 'آدم في الجنة',
+    intro: 'The story of Adam and Hawwa in Paradise, the trick of Shaytan, saying sorry to Allah, and coming down to earth.',
+    questions: [
+      { q: 'Allah told the angels He would place someone on earth to look after it. Who was it?', options: ['The angels', 'The jinn', 'Adam and his children', 'The animals'], answer: 2, why: 'Allah said He would place a khalifah (caretaker) on earth — Adam and his children (Qur’an 2:30).' },
+      { q: 'What did Allah teach Adam that even the angels did not know?', options: ['How to fly', 'The names of all things', 'How to build houses', 'How to swim'], answer: 1, why: 'Allah taught Adam the names of all things (Qur’an 2:31).' },
+      { q: 'Where did Adam and Hawwa live first?', options: ['In Jannah (Paradise)', 'In a desert', 'On the moon', 'In a cave'], answer: 0, why: 'Allah told Adam and his wife to live in Jannah (Qur’an 2:35).' },
+      { q: 'What was the one thing Allah told them not to do?', options: ['Not to sleep', 'Not to talk', 'Not to go near one tree', 'Not to walk'], answer: 2, why: 'They could eat freely, but not go near one tree (Qur’an 2:35).' },
+      { q: 'Why did Iblis refuse to bow to Adam?', options: ['He was asleep', 'He thought he was better, being made of fire', 'He did not hear', 'He was not asked'], answer: 1, why: 'Iblis said, “I am better than him: You made me from fire and him from clay” (Qur’an 7:12).' },
+      { q: 'Who tricked Adam and Hawwa into eating from the tree?', options: ['An angel', 'An animal', 'Shaytan', 'Each other'], answer: 2, why: 'Shaytan whispered to them and tricked them (Qur’an 7:20).' },
+      { q: 'What did Adam and Hawwa do after their mistake?', options: ['Blamed someone else', 'Said sorry and asked Allah to forgive them', 'Hid forever', 'Did nothing'], answer: 1, why: 'They said, “Our Lord, we have wronged ourselves… forgive us” (Qur’an 7:23).' },
+      { q: 'Did Allah forgive Adam?', options: ['Yes — Allah is the Most Forgiving, Most Merciful', 'No, never', 'Only after 100 years', 'We don’t know'], answer: 0, why: 'Allah accepted Adam’s repentance; He is the Accepting of repentance, the Most Merciful (Qur’an 2:37).' },
+      { q: 'Where did Allah send Adam and Hawwa to live after that?', options: ['Back to the clay', 'Under the sea', 'The earth', 'The stars'], answer: 2, why: 'Allah sent them down to live on the earth for a time (Qur’an 2:36).' },
+      { q: 'What does the Qur’an tell us Shaytan is to us?', options: ['A friend', 'A teacher', 'A clear enemy', 'A helper'], answer: 2, why: 'Shaytan is an enemy to us, so we should treat him as an enemy (Qur’an 35:6).' },
+    ],
+  },
 ];
 
 function LearnSection(){
