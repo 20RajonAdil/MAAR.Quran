@@ -5046,6 +5046,23 @@ const LEARN_LEVELS = [
       { q: 'What does the Qur’an tell us Shaytan is to us?', options: ['A friend', 'A teacher', 'A clear enemy', 'A helper'], answer: 2, why: 'Shaytan is an enemy to us, so we should treat him as an enemy (Qur’an 35:6).' },
     ],
   },
+  {
+    title: 'The Two Sons of Adam',
+    ar: 'ابنا آدم',
+    intro: 'Two brothers, two gifts to Allah, and a big lesson about jealousy, anger and the value of every life.',
+    questions: [
+      { q: 'What names do scholars give the two sons of Adam in this story?', options: ['Musa and Harun', 'Habil and Qabil', 'Yusuf and Binyamin', 'Ismail and Ishaq'], answer: 1, why: 'Scholars call them Habil (Abel) and Qabil (Cain). Their story is in Surah Al-Ma’idah (Qur’an 5:27–31).' },
+      { q: 'Each brother gave a gift (offering) to Allah. Whose gift did Allah accept?', options: ['Habil’s', 'Qabil’s', 'Both', 'Neither'], answer: 0, why: 'Allah accepted the gift of one brother, Habil, and not the other (Qur’an 5:27).' },
+      { q: 'Why did Allah accept Habil’s gift?', options: ['It was the biggest', 'He was the oldest', 'He was mindful of Allah (taqwa)', 'He shouted the loudest'], answer: 2, why: 'Allah only accepts from those who are mindful of Him (Qur’an 5:27).' },
+      { q: 'How did Qabil feel when his gift was not accepted?', options: ['Happy for his brother', 'Jealous and angry', 'Sleepy', 'Thankful'], answer: 1, why: 'Qabil became jealous and angry, and threatened his brother (Qur’an 5:27).' },
+      { q: 'When Qabil threatened him, what did Habil say?', options: ['“I will fight you first”', '“I will run away forever”', '“I will not raise my hand to hurt you — I fear Allah”', '“I will tell everyone”'], answer: 2, why: 'Habil said he would not raise his hand to kill him, because he feared Allah, Lord of the worlds (Qur’an 5:28).' },
+      { q: 'What terrible thing did Qabil do?', options: ['He killed his brother', 'He stole a sheep', 'He broke a tree', 'He ran away'], answer: 0, why: 'Qabil let his anger win and killed his brother — the first killing on earth (Qur’an 5:30).' },
+      { q: 'Which bird did Allah send to show Qabil how to bury his brother?', options: ['An eagle', 'A pigeon', 'A crow', 'A parrot'], answer: 2, why: 'Allah sent a crow scratching the ground to show him how to bury his brother (Qur’an 5:31).' },
+      { q: 'How did Qabil feel afterwards?', options: ['Proud', 'Full of regret', 'Nothing at all', 'Excited'], answer: 1, why: 'Qabil became one of the regretful (Qur’an 5:31).' },
+      { q: 'The Qur’an says saving one life is like…', options: ['Saving one tree', 'Saving all of mankind', 'Nothing special', 'Winning a game'], answer: 1, why: 'Whoever saves one life, it is as if he saved all of mankind (Qur’an 5:32).' },
+      { q: 'What does Allah love us to do when we feel angry?', options: ['Shout and hit', 'Control our anger and forgive', 'Break things', 'Stay angry forever'], answer: 1, why: 'Allah loves those who hold in their anger and forgive people (Qur’an 3:134).' },
+    ],
+  },
 ];
 
 function LearnSection(){
